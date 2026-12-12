@@ -8,10 +8,6 @@ async function main() {
   const report = await readJson(reportPath);
   const selected = (report.sectors || []).find((sector) => sector.id === sectorId);
   if (!selected) throw new Error("Sector ID was not found in the latest research report: " + sectorId);
-  if (!report.primaryTarget || report.primaryTarget.sectorId !== sectorId) {
-    throw new Error("The selected sector is not the report's top recommended primary target. Review the report and use the recommended primary sector, or create a documented manual override first.");
-  }
-
   const config = await loadProductionConfig();
   config.sectorFocus = {
     status: "APPROVED",
@@ -24,6 +20,9 @@ async function main() {
       productGaps: selected.productGaps,
       why: report.primaryTarget.why,
       approvedAt: nowIsoInTimezone("Europe/Istanbul"),
+      recommendationOverride: !report.primaryTarget || report.primaryTarget.sectorId !== sectorId,
+      recommendedPrimarySectorId: report.primaryTarget ? report.primaryTarget.sectorId : null,
+      approvalMethod: "manual-user-confirmation",
       researchFile: "content-system/research/sector-selection-research.json",
     },
     candidateSectors: (report.sectors || []).map((sector) => sector.id),
