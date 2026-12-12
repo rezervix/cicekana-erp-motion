@@ -36,7 +36,7 @@ Google Drive OAuth kimlikleri şimdilik gerekli değil. Üretilen MP4, senaryo, 
 
 - Sağlık kontrolü: https://github.com/rezervix/cicekana-erp-motion/actions/workflows/sunum-erp-healthcheck.yml
 - Bu workflow Gemini anahtarını ve model erişimini gerçek bir kısa API isteğiyle, ElevenLabs anahtarını/karakter kotasını/seçili sesi gerçek API istekleriyle, ayrıca canlı demo adresini test eder. Anahtar değerleri loglara yazılmaz.
-- Sağlık kontrolü her pazar 00.00 Türkiye saatinde çalışır. Bir kontrol başarısızsa workflow başarısız olarak işaretlenir.\n- 12 Aralık 2026 kontrolünde `https://sunumerp.vercel.app` adresi HTTP 404 döndürdü. `SUNUM_ERP_BASE_URL` adresini Vercel'deki gerçek Production Domain ile eşleştirmeden canlı demo taraması başarılı olmayacak.
+- Sağlık kontrolü her pazar 00.00 Türkiye saatinde çalışır. Bir kontrol başarısızsa workflow başarısız olarak işaretlenir.\n- 12 Aralık 2026 kontrolünde `https://sunumerp.vercel.app` adresi HTTP 404 döndürdü. Vercel'deki gerçek Production Domain farklıysa, GitHub Secrets içine `SUNUM_ERP_BASE_URL` adlı secret ekleyerek tam adresi (https:// ile) kaydet. Sağlık kontrolü ve modül keşif workflow'u bu adresi kullanır.
 - GitHub e-posta bildirimi için https://github.com/settings/notifications sayfasında System > Actions seçeneğini Email yap. Kendi hesabının oluşturduğu depolar normalde otomatik izlenir; bu depoda Actions e-posta bildirimleri alırsın. GitHub profilinde görünen hesap e-postası: rezervixiletisim@gmail.com.
 - GitHub, manuel başlattığın iş akışlarının tamamlanma durumunu e-posta ile gönderebilir; zamanlanmış iş akışları ise onları ilk oluşturan ya da cron ayarını son değiştiren kullanıcıya bildirim gönderir.
 
