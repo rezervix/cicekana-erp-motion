@@ -28,7 +28,7 @@ async function main() {
   console.log("Folder:", result.folder.name, "date:", date);
   console.log("Video:", result.uploaded.name, "duration:", manifest.durationSeconds, "seconds");
   console.log("Drive file ID:", result.uploaded.id);
-  console.log("Manifest uploaded:", uploadedManifest.uploaded[0].id);
+  console.log("Manifest uploaded:", uploadedManifest.id);
 }
 
 main().catch((error) => {
