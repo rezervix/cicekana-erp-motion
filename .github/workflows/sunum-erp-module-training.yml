@@ -53,6 +53,7 @@ jobs:
           node --check scripts/content-system/discover-training-module.mjs
           node --check scripts/content-system/capture-training-module.mjs
           node --check scripts/content-system/generate-training-module.mjs
+          node --check scripts/content-system/validate-training-output.mjs
           node --check scripts/content-system/deliver-module-training.mjs
           node --check scripts/content-system/complete-training-module.mjs
 
@@ -94,6 +95,10 @@ jobs:
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_VOICE_NAME: Mustafa Silici - Energetic Commercial
         run: npm run content:training:generate
+
+      - name: Validate complete route, screenshot, voiceover and subtitle coverage
+        if: steps.discover.outputs.render == 'true'
+        run: npm run content:training:validate
 
       - name: Render the module training video
         id: render
