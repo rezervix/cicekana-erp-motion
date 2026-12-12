@@ -11,31 +11,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  preflight:
-    name: Check Google Drive delivery credentials before rendering
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Check Drive credentials
-        env:
-          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
-          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
-          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          missing=()
-          for name in GOOGLE_DRIVE_CLIENT_ID GOOGLE_DRIVE_CLIENT_SECRET GOOGLE_DRIVE_REFRESH_TOKEN; do
-            if [ -z "${!name:-}" ]; then missing+=("$name"); fi
-          done
-          if [ "${#missing[@]}" -gt 0 ]; then
-            echo "Missing required repository secrets: ${missing[*]}"
-            echo "Render was not started. Add the Drive OAuth secrets first."
-            exit 1
-          fi
-
   render-chunks:
     name: Render master video chunk ${{ matrix.chunk }}
-    needs: preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -146,7 +123,23 @@ jobs:
           echo "Final file size:"
           du -h "$FILE"
 
+      - name: Check whether Google Drive delivery is configured
+        id: drivecheck
+        shell: bash
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+        run: |
+          if [[ -n "$GOOGLE_DRIVE_CLIENT_ID" && -n "$GOOGLE_DRIVE_CLIENT_SECRET" && -n "$GOOGLE_DRIVE_REFRESH_TOKEN" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Google Drive credentials are not ready. The final video will still be saved as a GitHub artifact."
+          fi
+
       - name: Upload the complete video and manifest to Google Drive
+        if: steps.drivecheck.outputs.configured == 'true'
         env:
           GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
           GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
@@ -155,11 +148,12 @@ jobs:
         run: node scripts/content-system/deliver-training.mjs out/SunumERPGenel-Full.mp4
 
       - name: Upload final video artifact for backup download
+        if: always() && hashFiles('out/SunumERPGenel-Full.mp4') != ''
         uses: actions/upload-artifact@v4
         with:
           name: SunumERPGenel-Full-YouTube
           path: |
             out/SunumERPGenel-Full.mp4
             out/SunumERPGenel-training-manifest.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 7
