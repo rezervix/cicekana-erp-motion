@@ -36,16 +36,16 @@ Her pazar 00.30 Europe/Istanbul saatinde çalışacak şekilde ayarlanmıştır.
 
 1. rezervix/sunumerp deposunun güncel main kodunu buluta alır.
 2. app/dashboard/layout.tsx içinden gerçek sidebar kategori ve sayfa bağlantılarını okur.
-3. Her sayfanın kaynak dosyasını ve yerel bileşen/import zincirini inceler; sekme, modal başlığı ve güvenli açma tetikleyicilerini toplar.
+3. Her sayfanın kaynak dosyasını ve yerel bileşen/import zincirini inceler; sekme, modal başlığı, güvenli açma tetikleyicileri ve buton/form işlem işleyicilerini toplar.
 4. Sunum ERP demo oturumunu açar ve Playwright ile gerçek arayüzü gezer.
 5. Sayfa görünümlerini, kaydırma konumlarını, sekmeleri ve kaynak koduyla doğrulanan modal/menü açılışlarını ekran görüntüsü olarak kaydeder.
 6. Ekranda görünen metinleri ve kaynak kanıtlarını Gemini'ye vererek her sayfa için Türkçe öğretici anlatım üretir.
 7. ElevenLabs'ten güncel karakter kotasını kontrol eder; yeterli bakiye varsa seçili Mustafa Silici ses profiliyle seslendirmeyi oluşturur.
 8. Her route için bir Remotion sahnesi hazırlar; o sayfanın yakalanan tüm arayüz durumlarını ilgili sahneye bağlar.
 9. MP4, ses, altyazı, senaryo, kaynak/ekran raporu ve kapsam manifestini doğrular.
-10. Başarılı render'dan sonra bölüm durumunu COMPLETED olarak kaydeder.
+10. Başarılı render'dan sonra bölüm durumunu kaydeder. Tüm kaynak sayfaları ve ekranları yakalanmışsa COMPLETED; erişilemeyen veya kaynak eşleşmesi bulunmayan rota varsa PARTIAL_REVIEW işaretler. Böylece eksik kapsam tamamlanmış gibi gösterilmez.
 
-**Salt-okunur güvenlik sınırı:** Demo oturumu açıldıktan sonra tarayıcı yalnızca GET/HEAD/OPTIONS API isteklerine izin verir. Formlar doldurulup gönderilmez; sipariş, müşteri, stok, ödeme, silme veya ayar değişikliği yapılmaz. Form ve modal alanları yalnızca okunur/görüntülenir. Erişilemeyen sayfalar sessizce atlanmaz; rapora yazılır.
+**Salt-okunur güvenlik sınırı:** Demo oturumu açıldıktan sonra tarayıcı yalnızca GET/HEAD/OPTIONS API isteklerine izin verir. Formlar doldurulup gönderilmez; sipariş, müşteri, stok, ödeme, silme veya ayar değişikliği yapılmaz. Form ve modal alanları yalnızca okunur/görüntülenir. Erişilemeyen sayfalar sessizce atlanmaz; rapora yazılır. Eksik rota varsa video üretilebilir ancak bölüm PARTIAL_REVIEW olarak kalır ve otomatik biçimde tam eğitim sayılmaz.
 
 ### Üretilen dosyalar
 
