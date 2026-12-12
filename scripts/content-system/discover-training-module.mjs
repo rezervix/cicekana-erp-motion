@@ -134,7 +134,7 @@ function isSafeStateOpener(handler) {
 
 function extractFileEvidence(filePath, sourceText) {
   const source = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, filePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-  const evidence = { tabs: [], modalComponents: [], modalTitles: [], stateOpeners: [], buttons: [], headings: [] };
+  const evidence = { tabs: [], modalComponents: [], modalTitles: [], modalTriggers: [], stateOpeners: [], buttons: [], headings: [] };
   const add = (array, value) => {
     const normalized = String(value || "").replace(/\s+/g, " ").trim();
     if (normalized && normalized.length <= 180 && !array.includes(normalized)) array.push(normalized);
@@ -148,6 +148,9 @@ function extractFileEvidence(filePath, sourceText) {
       if (/(^|\.)(TabsTrigger|TabTrigger)$/.test(tag)) add(evidence.tabs, label || aria || title);
       if (/(DialogTitle|SheetTitle|DrawerTitle|AlertDialogTitle)$/.test(tag)) add(evidence.modalTitles, label);
       if (/(Dialog|Sheet|Drawer|Modal|AlertDialog|Popover|DropdownMenu)$/.test(tag)) add(evidence.modalComponents, tag);
+      if (/(DialogTrigger|SheetTrigger|DrawerTrigger|AlertDialogTrigger|PopoverTrigger|DropdownMenuTrigger)$/.test(tag)) {
+        add(evidence.modalTriggers, label || aria || title);
+      }
       if (/(^|\.)(h1|h2|h3)$/.test(tag)) add(evidence.headings, label);
       if (/(^|\.)(button|Button|DialogTrigger|SheetTrigger|DrawerTrigger|AlertDialogTrigger|PopoverTrigger)$/.test(tag)) {
         const handlerNode = jsxAttribute(node.openingElement, "onClick");
@@ -162,6 +165,9 @@ function extractFileEvidence(filePath, sourceText) {
       const tag = node.tagName.getText(source);
       const aria = attributeText(jsxAttribute(node, "aria-label"));
       const title = attributeText(jsxAttribute(node, "title"));
+      if (/(DialogTrigger|SheetTrigger|DrawerTrigger|AlertDialogTrigger|PopoverTrigger|DropdownMenuTrigger)$/.test(tag)) {
+        add(evidence.modalTriggers, aria || title);
+      }
       if (/(Dialog|Sheet|Drawer|Modal|AlertDialog|Popover|DropdownMenu)$/.test(tag)) add(evidence.modalComponents, tag);
       if (/(^|\.)(button|Button|DialogTrigger|SheetTrigger|DrawerTrigger|AlertDialogTrigger|PopoverTrigger)$/.test(tag)) {
         const handler = attributeText(jsxAttribute(node, "onClick"));
@@ -201,7 +207,7 @@ function fsSyncStat(file) {
 async function collectSourceBundle(entryFile, limit = 90) {
   const visited = new Set();
   const queue = [entryFile];
-  const combined = { tabs: [], modalComponents: [], modalTitles: [], stateOpeners: [], buttons: [], headings: [], sourceFiles: [] };
+  const combined = { tabs: [], modalComponents: [], modalTitles: [], modalTriggers: [], stateOpeners: [], buttons: [], headings: [], sourceFiles: [] };
   while (queue.length && visited.size < limit) {
     const file = queue.shift();
     if (!file || visited.has(file)) continue;
@@ -210,7 +216,7 @@ async function collectSourceBundle(entryFile, limit = 90) {
     try { sourceText = await fs.readFile(file, "utf8"); } catch { continue; }
     combined.sourceFiles.push(path.relative(SOURCE_ROOT, file).replace(/\\/g, "/"));
     const evidence = extractFileEvidence(file, sourceText);
-    for (const key of ["tabs", "modalComponents", "modalTitles", "stateOpeners", "buttons", "headings"]) {
+    for (const key of ["tabs", "modalComponents", "modalTitles", "modalTriggers", "stateOpeners", "buttons", "headings"]) {
       for (const value of evidence[key]) {
         if (!combined[key].includes(value)) combined[key].push(value);
       }
