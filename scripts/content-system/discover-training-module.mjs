@@ -167,16 +167,58 @@ function attributeText(initializer) {
   return "";
 }
 
-function isSafeStateOpener(handler) {
-  if (!handler || !/set[A-Za-z0-9_$]*(?:Open|Modal|Drawer|Dialog|Popover|Expanded|Visible)[A-Za-z0-9_$]*\s*\(\s*true\s*\)/.test(handler)) return false;
-  if (/\b(fetch|axios|router|navigate|delete|remove|submit|save|create|update|post|put|patch|handle[A-Z][A-Za-z0-9_$]*)\b/i.test(handler)) return false;
-  const calls = [...handler.matchAll(/\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)].map((m) => m[1]);
-  return calls.length > 0 && calls.every((name) => name.startsWith("set"));
+function extractLocalFunctionMap(source) {
+  const functions = new Map();
+  function visit(node) {
+    if (ts.isFunctionDeclaration(node) && node.name && node.body) {
+      functions.set(node.name.text, node.body.getText(source));
+    }
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer &&
+      (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer))) {
+      functions.set(node.name.text, node.initializer.body.getText(source));
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+  return functions;
+}
+
+function isSafeStateOpener(handler, localFunctions) {
+  if (!handler) return false;
+  const visited = new Set();
+  let hasOpeningSetter = false;
+
+  function inspect(text, depth = 0) {
+    if (!text || depth > 5) return false;
+    if (/\b(fetch|axios|router|navigate|delete|remove|submit|save|create|update|post|put|patch|mutate|request|toast|confirm|alert)\b/i.test(text)) {
+      return false;
+    }
+    if (/\bset[A-Za-z0-9_$]*(?:Open|Modal|Drawer|Dialog|Popover|Expanded|Visible)[A-Za-z0-9_$]*\s*\(\s*true\s*\)/.test(text)) {
+      hasOpeningSetter = true;
+    }
+    const calls = [...text.matchAll(/\b([A-Za-z_$][A-Za-z0-9_$]*)\s*\(/g)].map((m) => m[1]);
+    for (const name of calls) {
+      if (name.startsWith("set")) continue;
+      if (!localFunctions.has(name) || visited.has(name)) return false;
+      visited.add(name);
+      if (!inspect(localFunctions.get(name), depth + 1)) return false;
+    }
+    const directIdentifier = text.trim().match(/^([A-Za-z_$][A-Za-z0-9_$]*)$/);
+    if (directIdentifier && !directIdentifier[1].startsWith("set")) {
+      const name = directIdentifier[1];
+      if (!localFunctions.has(name) || visited.has(name)) return false;
+      visited.add(name);
+      if (!inspect(localFunctions.get(name), depth + 1)) return false;
+    }
+    return calls.length > 0 || Boolean(directIdentifier);
+  }
+  return inspect(handler) && hasOpeningSetter;
 }
 
 function extractFileEvidence(filePath, sourceText) {
   const source = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, filePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const evidence = { tabs: [], modalComponents: [], modalTitles: [], modalTriggers: [], stateOpeners: [], buttons: [], headings: [] };
+  const localFunctions = extractLocalFunctionMap(source);
   const add = (array, value) => {
     const normalized = String(value || "").replace(/\s+/g, " ").trim();
     if (normalized && normalized.length <= 180 && !array.includes(normalized)) array.push(normalized);
@@ -199,7 +241,7 @@ function extractFileEvidence(filePath, sourceText) {
         const handler = attributeText(handlerNode);
         const buttonLabel = label || aria || title;
         if (buttonLabel) add(evidence.buttons, buttonLabel);
-        if (buttonLabel && isSafeStateOpener(handler)) {
+        if (buttonLabel && isSafeStateOpener(handler, localFunctions)) {
           add(evidence.stateOpeners, buttonLabel);
         }
       }
