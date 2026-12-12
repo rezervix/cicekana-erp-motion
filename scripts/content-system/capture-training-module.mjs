@@ -220,10 +220,11 @@ async function main() {
       // Capture meaningful scroll positions without clicking controls or changing data.
       const maxScroll = Math.max(0, facts.scrollHeight - VIEWPORT.height);
       if (maxScroll > 420) {
-        const positions = unique([
-          Math.round(maxScroll * 0.45),
-          maxScroll,
-        ]).slice(0, MAX_SCROLL_STATES_PER_ROUTE - 1);
+        const scrollStops = Math.max(1, MAX_SCROLL_STATES_PER_ROUTE - 1);
+        const positions = unique(Array.from(
+          { length: scrollStops },
+          (_, index) => Math.round(maxScroll * (index + 1) / scrollStops)
+        ));
         for (let i = 0; i < positions.length; i++) {
           await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), positions[i]);
           await sleep(300);
