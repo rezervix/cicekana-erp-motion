@@ -15,7 +15,7 @@ import {
   getReelSceneStarts,
   REEL_TRANSITION_FRAMES,
   SUNUM_REELS_SCREENSHOTS,
-  SunumReelProps,
+  type SunumReelProps,
 } from "./schema";
 
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
