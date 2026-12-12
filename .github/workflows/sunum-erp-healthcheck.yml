@@ -1,0 +1,51 @@
+name: Sunum ERP Automation Health Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every Sunday at 00:00 Europe/Istanbul (21:00 UTC Saturday).
+    - cron: "0 21 * * 6"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sunum-erp-healthcheck
+  cancel-in-progress: false
+
+jobs:
+  healthcheck:
+    name: Verify API credentials and production demo
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the video project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Test Gemini, ElevenLabs and Sunum ERP demo
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_VOICE_NAME: ${{ secrets.ELEVENLABS_VOICE_NAME }}
+          SUNUM_ERP_BASE_URL: https://sunumerp.vercel.app
+        run: node scripts/content-system/healthcheck-training.mjs
+
+      - name: Preserve diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SunumERP-Automation-Health-Check
+          path: out/training/healthcheck-report.md
+          if-no-files-found: ignore
+          retention-days: 30
