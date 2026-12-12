@@ -244,9 +244,12 @@ async function main() {
     headline: introHeadline,
     ...(safeHighlight ? { highlightWord: safeHighlight } : {}),
     subheadline: mustString(intro.subheadline, "intro.subheadline", 240),
-    painPoints: Array.isArray(intro.painPoints)
-      ? intro.painPoints.map((item) => normalize(item)).filter(Boolean).slice(0, 4)
-      : ["Dağınık ekranlar ve takip edilmesi zor iş akışları"],
+    painPoints: (() => {
+      const points = Array.isArray(intro.painPoints)
+        ? intro.painPoints.map((item) => normalize(item)).filter(Boolean).slice(0, 4)
+        : [];
+      return points.length ? points : ["Dağınık ekranlar ve takip edilmesi zor iş akışları"];
+    })(),
   });
   console.log("Voiceover: intro (" + introResult.characters + " characters).");
 
