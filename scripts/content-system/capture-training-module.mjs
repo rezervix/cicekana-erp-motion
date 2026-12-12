@@ -10,9 +10,9 @@ const TRAINING_DIR_FOR_REPORT = path.join(ROOT, "out/training");
 const SCREEN_ROOT = path.join(ROOT, "public/screens/training");
 const BASE_URL = (process.env.SUNUM_ERP_BASE_URL || "https://sunumerp.vercel.app").replace(/\/+$/, "");
 const VIEWPORT = { width: 1920, height: 1080 };
-const MAX_TABS_PER_ROUTE = Number(process.env.TRAINING_MAX_TABS_PER_ROUTE || 16);
-const MAX_MODAL_OPENERS_PER_ROUTE = Number(process.env.TRAINING_MAX_MODAL_OPENERS_PER_ROUTE || 8);
-const MAX_SCROLL_STATES_PER_ROUTE = Number(process.env.TRAINING_MAX_SCROLL_STATES_PER_ROUTE || 3);
+const MAX_TABS_PER_ROUTE = Number(process.env.TRAINING_MAX_TABS_PER_ROUTE || 24);
+const MAX_MODAL_OPENERS_PER_ROUTE = Number(process.env.TRAINING_MAX_MODAL_OPENERS_PER_ROUTE || 40);
+const MAX_SCROLL_STATES_PER_ROUTE = Number(process.env.TRAINING_MAX_SCROLL_STATES_PER_ROUTE || 5);
 const PAGE_TIMEOUT = Number(process.env.TRAINING_PAGE_TIMEOUT_MS || 35000);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -395,9 +395,20 @@ async function main() {
     successfulRouteCount: pageResults.filter((item) => item.success).length,
     failedRouteCount: pageResults.filter((item) => !item.success).length,
     captureCount: routeCaptures.length,
+    coverageComplete: pageResults.every((item) => item.success && item.sourcePageFound),
+    inaccessibleRoutes: pageResults.filter((item) => !item.success).map((item) => ({
+      route: item.route,
+      sidebarName: item.sidebarName,
+      adminOnly: item.adminOnly,
+      devOnly: item.devOnly,
+      reason: item.error || "unavailable",
+    })),
+    sourceRoutesMissing: pageResults.filter((item) => !item.sourcePageFound).map((item) => item.route),
     pages: pageResults,
     captures: routeCaptures,
-    warnings: pageResults.filter((item) => !item.success).map((item) => item.route + ": " + (item.error || "unavailable")),
+    warnings: pageResults.filter((item) => !item.success || !item.sourcePageFound).map((item) =>
+      item.route + ": " + (!item.sourcePageFound ? "source page not discovered; " : "") + (item.error || (!item.success ? "unavailable" : ""))
+    ),
   };
   await writeJson(CAPTURE_FILE, output);
   const reportLines = [
