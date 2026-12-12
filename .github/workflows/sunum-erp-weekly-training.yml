@@ -57,7 +57,7 @@ jobs:
           --codec=h264
           --crf=18
           --pixel-format=yuv420p
-          --concurrency=1
+          --concurrency=2
           --disallow-parallel-encoding
 
       - name: Verify rendered chunk
