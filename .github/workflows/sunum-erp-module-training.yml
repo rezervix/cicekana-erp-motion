@@ -1,0 +1,191 @@
+name: Sunum ERP Weekly Module Training
+
+on:
+  schedule:
+    # 00:30 every Sunday in Europe/Istanbul (UTC+3).
+    - cron: "30 21 * * 6"
+  workflow_dispatch:
+    inputs:
+      module_id:
+        description: "Optional module ID (leave empty to use the next due episode)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sunum-erp-module-training
+  cancel-in-progress: false
+
+jobs:
+  build-course:
+    name: Discover, capture, narrate and render the next module
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Check out the Remotion production repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check out the current Sunum ERP source
+        uses: actions/checkout@v4
+        with:
+          repository: rezervix/sunumerp
+          ref: main
+          path: sunumerp-source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install Remotion and automation dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Chromium for read-only demo capture
+        run: npx playwright install --with-deps chromium
+
+      - name: Ensure Remotion render browser is ready
+        run: npx remotion browser ensure
+
+      - name: Prepare the current Sunum ERP logo
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s sunumerp-source/public/images/logo.png
+          mkdir -p public/assets/logo
+          cp sunumerp-source/public/images/logo.png public/assets/logo/sunum-erp-logo.png
+
+      - name: Discover the next due sidebar module from source code
+        id: discover
+        env:
+          TRAINING_MODULE_ID: ${{ inputs.module_id }}
+        run: npm run content:training:discover
+
+      - name: Capture real UI screens, tabs and safe modal states
+        if: steps.discover.outputs.render == 'true'
+        env:
+          SUNUM_ERP_BASE_URL: https://sunumerp.vercel.app
+          TRAINING_MAX_TABS_PER_ROUTE: "16"
+          TRAINING_MAX_MODAL_OPENERS_PER_ROUTE: "8"
+          TRAINING_MAX_SCROLL_STATES_PER_ROUTE: "3"
+        run: npm run content:training:capture
+
+      - name: Generate evidence-based Turkish course and narration audio
+        if: steps.discover.outputs.render == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_VOICE_NAME: Mustafa Silici - Energetic Commercial
+        run: npm run content:training:generate
+
+      - name: Render the module training video
+        id: render
+        if: steps.discover.outputs.render == 'true'
+        shell: bash
+        env:
+          MODULE_ID: ${{ steps.discover.outputs.module_id }}
+        run: |
+          set -euo pipefail
+          VIDEO_FILE="out/training/SunumERP-$MODULE_ID.mp4"
+          npx remotion render src/index.ts SunumERPModuleTraining "$VIDEO_FILE" \
+            --props=out/training/remotion-props.json \
+            --codec=h264 \
+            --crf=18 \
+            --pixel-format=yuv420p \
+            --concurrency=2 \
+            --disallow-parallel-encoding
+          test -s "$VIDEO_FILE"
+          echo "video_path=$VIDEO_FILE" >> "$GITHUB_OUTPUT"
+
+      - name: Verify video and all supporting deliverables
+        if: steps.discover.outputs.render == 'true' && steps.render.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE="${{ steps.render.outputs.video_path }}"
+          test -s "$FILE"
+          test -s out/training/subtitles.srt
+          test -s out/training/training-script.md
+          test -s out/training/module-manifest.json
+          test -s out/training/captures.json
+          ffprobe -v error \
+            -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height,r_frame_rate \
+            -of default=noprint_wrappers=1 "$FILE"
+          echo "Final video size:"
+          du -h "$FILE"
+
+      - name: Check whether Google Drive delivery is configured
+        id: drivecheck
+        if: steps.discover.outputs.render == 'true' && steps.render.outcome == 'success'
+        shell: bash
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+        run: |
+          if [[ -n "$GOOGLE_DRIVE_CLIENT_ID" && -n "$GOOGLE_DRIVE_CLIENT_SECRET" && -n "$GOOGLE_DRIVE_REFRESH_TOKEN" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Google Drive is not connected. The video and source package will be kept as a GitHub artifact."
+          fi
+
+      - name: Upload the video and course package to Google Drive
+        if: steps.drivecheck.outputs.configured == 'true'
+        continue-on-error: true
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+          GOOGLE_DRIVE_ROOT_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID }}
+        run: node scripts/content-system/deliver-module-training.mjs "${{ steps.render.outputs.video_path }}"
+
+      - name: Mark this episode complete in the series registry
+        if: steps.discover.outputs.render == 'true' && steps.render.outcome == 'success'
+        env:
+          TRAINING_MODULE_ID: ${{ steps.discover.outputs.module_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: node scripts/content-system/complete-training-module.mjs "$TRAINING_MODULE_ID"
+
+      - name: Commit the completed episode status
+        if: steps.discover.outputs.render == 'true' && steps.render.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content-system/training-series.json
+          if git diff --cached --quiet; then
+            echo "No training registry changes to commit."
+          else
+            git commit -m "chore: mark ${{ steps.discover.outputs.module_id }} training complete"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload the completed course and evidence as an artifact
+        if: always() && steps.discover.outputs.render == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SunumERP-Training-${{ steps.discover.outputs.module_id }}
+          path: |
+            out/training/
+            public/screens/training/${{ steps.discover.outputs.module_id }}/
+            public/audio/training/${{ steps.discover.outputs.module_id }}/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Report that no episode is due yet
+        if: steps.discover.outputs.render != 'true'
+        run: echo "No PENDING_DISCOVERY training episode is scheduled for today. No capture, AI, TTS or render work was performed."
