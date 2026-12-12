@@ -1,12 +1,52 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import ts from "typescript";
-import { readJson, writeJson, ensureDir, safeSlug } from "./lib/common.mjs";
+import { readJson, writeJson, ensureDir, dateInTimezone } from "./lib/common.mjs";
 
 const ROOT = process.cwd();
 const SOURCE_ROOT = path.resolve(process.env.SUNUM_ERP_SOURCE_DIR || "sunumerp-source");
 const SERIES_PATH = path.join(ROOT, "content-system/training-series.json");
 const OUTPUT_DIR = path.join(ROOT, "out/training");
+
+const ROUTE_LABELS = {
+  "/dashboard": "Genel Özet",
+  "/dashboard/takvim": "Takvim",
+  "/dashboard/todos": "Yapılacaklar ve Görevler",
+  "/dashboard/notes": "Notlar",
+  "/dashboard/orders": "Siparişler",
+  "/dashboard/b2b": "B2B Satış ve İş Ortakları",
+  "/dashboard/customers": "Müşteriler",
+  "/dashboard/leads": "Potansiyel Müşteriler",
+  "/dashboard/cargo": "Kargo ve Lojistik",
+  "/dashboard/stok": "Stok Kartları ve Envanter",
+  "/dashboard/wms": "Depo Operasyonları ve Sayım (WMS)",
+  "/dashboard/satinalma": "Satın Alma ve Tedarik",
+  "/dashboard/omnichannel": "Çok Kanallı Satış ve Sevkiyat",
+  "/dashboard/stok-ai": "Stok AI Analiz ve Ayarlar",
+  "/dashboard/projects": "Projeler",
+  "/dashboard/tasks": "Görevler",
+  "/dashboard/personel-denetim": "Personel Denetimi",
+  "/dashboard/personel-denetim/gun-sonu": "Gün Sonu Raporu",
+  "/dashboard/personel-denetim/musteri-talepleri": "Müşteri Talepleri",
+  "/dashboard/files": "Dosyalar",
+  "/dashboard/sosyal-medya": "Sosyal Medya",
+  "/dashboard/icerik-takvimi": "İçerik Takvimi",
+  "/dashboard/ajans-kutuphanesi": "Ajans Kütüphanesi",
+  "/dashboard/icerik-magazasi": "İçerik Mağazası",
+  "/dashboard/finance": "Finans",
+  "/dashboard/hesaplama-araci": "Hesaplama Aracı",
+  "/dashboard/hr": "İnsan Kaynakları",
+  "/dashboard/personel-talepleri": "Personel Talepleri",
+  "/dashboard/chat": "İletişim ve Sohbet",
+  "/dashboard/announcements": "Duyurular",
+  "/dashboard/sss": "SSS ve Yardım",
+  "/dashboard/branches": "Şubeler",
+  "/dashboard/users": "Kullanıcılar",
+  "/dashboard/support-tickets": "Destek Talepleri",
+  "/dashboard/trash": "Geri Dönüşüm Kutusu",
+  "/dashboard/developer-console": "Geliştirici Konsolu",
+  "/dashboard/settings": "Sistem Ayarları",
+};
 
 function readString(node) {
   if (!node) return "";
@@ -63,7 +103,9 @@ function extractSidebarCategories(layoutText) {
     const itemsNode = propertyValue(category, "items");
     const items = itemsNode && ts.isArrayLiteralExpression(itemsNode)
       ? itemsNode.elements.filter(ts.isObjectLiteralExpression).map((item) => ({
-          name: readString(propertyValue(item, "name")) || propertyValue(item, "name")?.getText(source) || "",
+          name: readString(propertyValue(item, "name")) ||
+            ROUTE_LABELS[readString(propertyValue(item, "href"))] ||
+            propertyValue(item, "name")?.getText(source) || "",
           href: readString(propertyValue(item, "href")),
           adminOnly: propertyValue(item, "adminOnly")?.kind === ts.SyntaxKind.TrueKeyword,
           devOnly: propertyValue(item, "devOnly")?.kind === ts.SyntaxKind.TrueKeyword,
@@ -237,7 +279,7 @@ async function collectSourceBundle(entryFile, limit = 90) {
 async function main() {
   const series = await readJson(SERIES_PATH);
   const requestedId = process.env.TRAINING_MODULE_ID || "";
-  const today = process.env.CONTENT_DATE || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+  const today = process.env.CONTENT_DATE || dateInTimezone("Europe/Istanbul");
   const episode = requestedId
     ? series.episodes.find((item) => item.moduleId === requestedId)
     : series.episodes.find((item) => item.status === "PENDING_DISCOVERY" && item.targetSunday <= today);
