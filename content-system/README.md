@@ -1,6 +1,6 @@
 # Sunum ERP Automated Content Studio
 
-Bu repo, Sunum ERP için tek seferlik render projesinden sürekli çalışan içerik üretim sistemine dönüştürülmektedir. Geçerli ürün kaynağı rezervix/sunumerp reposudur; eski Çiçekana ERP bilgi belgesi kullanılmaz.
+Bu repo, Sunum ERP için sürekli çalışan içerik üretim sistemidir. İlk bağlantılar için content-system/SETUP.md dosyasını izle. Geçerli ürün kaynağı rezervix/sunumerp reposudur; eski Çiçekana ERP bilgi belgesi kullanılmaz.
 
 ## Üretim takvimi (Europe/Istanbul)
 
@@ -9,7 +9,7 @@ Bu repo, Sunum ERP için tek seferlik render projesinden sürekli çalışan iç
 | Pazartesi–Cumartesi | 1 | 1 | — |
 | Pazar | — | — | 1 uzun eğitim videosu |
 
-Reels iş akışı her gün 02.00'de çalışacak şekilde planlandı; teslim hedefi 08.30'dan öncedir. GitHub zamanlanmış işleri yoğunluk nedeniyle gecikebilir; bu nedenle 08.30 bir hedef saattir, garantili yayın SLA'i değildir. İçerikler sosyal hesaplara otomatik yayımlanmaz.
+Reels iş akışı pazartesi–cumartesi 02.00'de çalışacak şekilde planlandı; teslim hedefi 08.30'dan öncedir. GitHub zamanlanmış işleri yoğunluk nedeniyle gecikebilir; bu nedenle 08.30 bir hedef saattir, garantili yayın SLA'i değildir. İçerikler sosyal hesaplara otomatik yayımlanmaz.
 
 ## 1) Uzun eğitim hattı
 
@@ -21,7 +21,7 @@ Workflow: .github/workflows/sunum-erp-weekly-training.yml
 - Altı ayrı chunk, en fazla iki eşzamanlı Linux runner ile render edilir.
 - FFmpeg parçaları yeniden kodlamadan birleştirir; tek ana kompozisyonun global kare/ses zaman çizgisi kullanılır.
 - Son MP4 ve manifest Google Drive'da 01-Uzun-Egitim/YYYY-MM-DD/ klasörüne yüklenir. GitHub artifact yedi gün yedek olarak tutulur.
-- Pazar 00.30 (Europe/Istanbul) ve manuel çalıştırma desteklenir.
+- Manuel çalıştırılır; pazar günü yeni eğitim içeriği hazır olduğunda başlatılır. İlk Genel Modül videosu aynı eğitim videosunun her hafta tekrar üretilmesini önlemek için otomatik haftalık zamanlamaya bağlanmadı.
 
 ## 2) Günlük Reels hattı
 
