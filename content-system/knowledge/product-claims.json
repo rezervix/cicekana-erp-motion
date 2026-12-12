@@ -1,0 +1,69 @@
+{
+  "product": "Sunum ERP",
+  "sourceRepository": "https://github.com/rezervix/sunumerp",
+  "evidencePolicy": "Use the current repository and verified product screenshots as the source of truth. The legacy product knowledge document is deprecated.",
+  "verifiedAreas": [
+    {
+      "area": "Stok ve Envanter",
+      "screenshots": [
+        "assets/screenshots/Stok Kartları & Envanter Yönetimi.png"
+      ],
+      "evidence": "Current repo includes InventoryItem, StockBalance, LotSerialRecord, CostLayer, StockMovement, UnitConversion, AlternativeProduct models and stock UI."
+    },
+    {
+      "area": "WMS / Depo",
+      "screenshots": [
+        "assets/screenshots/Depo Yönetim Sistemi (WMS).png"
+      ],
+      "evidence": "Current repo includes WmsTask, WmsTaskLine, Warehouse, WarehouseZone, StorageBin, LicensePlate, InventoryCountSession, InventoryCountLine and implemented WMS route/actions."
+    },
+    {
+      "area": "Satın Alma",
+      "screenshots": [
+        "assets/screenshots/Akıllı Satın Alma & Tedarik Yönetimi.png"
+      ],
+      "evidence": "Current repo includes Supplier, ReorderPolicy, LowStockAlert, PurchaseRequisition, PurchaseRequisitionLine and ConsignmentStock."
+    },
+    {
+      "area": "Omnichannel operasyon",
+      "screenshots": [
+        "assets/screenshots/Omnichannel Sipariş, Lojistik & E-Dönüşüm.png"
+      ],
+      "evidence": "Current repo includes OmnichannelOrder, OrderShipmentLine, ReturnRmaRecord, LogisticsAdapterConfig and webhook routes; provider-specific live connections still require end-to-end verification."
+    },
+    {
+      "area": "Finans",
+      "screenshots": [
+        "assets/screenshots/Finans.png"
+      ],
+      "evidence": "Current repo includes Finance and CalculationHistory models and finance/calculator screens."
+    },
+    {
+      "area": "Müşteri ilişkileri",
+      "screenshots": [
+        "assets/screenshots/müşterilergenel.png",
+        "assets/screenshots/müşterileriliskilikisiler.png"
+      ],
+      "evidence": "Current repo includes Customer, Lead, CustomerNote, CustomerChat, CustomerDocument and customer/lead screens."
+    },
+    {
+      "area": "İçerik ve sosyal medya",
+      "screenshots": [],
+      "evidence": "Current repo includes ContentCalendar, ContentItem, ProductionShoot, ContentMedia and social media/content calendar modules."
+    }
+  ],
+  "blockedClaims": [
+    "Do not say Trendyol, Hepsiburada, Shopify or any carrier API integration is live until credentials and successful end-to-end tests prove it.",
+    "Do not treat seeded/demo metrics as real customer results, uptime, productivity gains, revenues or production volumes.",
+    "Do not invent customer logos, testimonials, case studies, ROI, time savings or operational results.",
+    "Do not claim GİB e-invoice/e-waybill production is active unless provider credentials, certificates and test submissions are verified.",
+    "Do not claim hotel PMS, rent-a-car or tourism workflows are production-ready solely from a dashboard mockup or demo data."
+  ],
+  "claimChecklist": [
+    "Is each feature present in the current code?",
+    "Does the supplied screenshot show the feature that the narration claims?",
+    "Is the feature operational or merely seeded/demo data?",
+    "Does the ad imply a third-party integration that has not been verified?",
+    "Are numeric claims backed by verified, non-demo evidence?"
+  ]
+}
