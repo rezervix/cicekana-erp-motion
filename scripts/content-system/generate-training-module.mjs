@@ -96,7 +96,9 @@ function buildPrompt(discovery, capture, claims, usage) {
     tableHeaders: page.facts?.tableHeaders || [],
     sourceTabs: page.sourceEvidence?.tabs || [],
     sourceModalTitles: page.sourceEvidence?.modalTitles || [],
+    sourceModalTriggers: page.sourceEvidence?.modalTriggers || [],
     sourceFiles: (page.sourceEvidence?.sourceFiles || []).slice(0, 35),
+    visibleFormFields: page.facts?.formFields || [],
     buttons: (page.facts?.buttons || []).slice(0, 45),
     captures: page.captures.map((item) => ({
       id: item.id,
