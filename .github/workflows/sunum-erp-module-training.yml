@@ -79,7 +79,7 @@ jobs:
       - name: Discover the next due sidebar module from source code
         id: discover
         env:
-          TRAINING_MODULE_ID: ${{ inputs.module_id }}
+          TRAINING_MODULE_ID: ${{ github.event.inputs.module_id || '' }}
         run: npm run content:training:discover
 
       - name: Capture real UI screens, tabs and safe modal states
