@@ -125,7 +125,7 @@ async function createOneCreative(creative, date, voiceProfile, workDir) {
     screenshotKey: creative.screenshotKey,
     moduleLabel: creative.moduleLabel,
     proofPoints: creative.proofPoints,
-    proofDisclaimer: creative.proofDisclaimer || "",
+    proofDisclaimer: creative.proofDisclaimer || "Görüntüler demo ortamından alınmıştır; veriler örnektir.",
     cta: creative.cta,
     website: "Sunum ERP",
     voiceoverFiles: voiceFiles,
