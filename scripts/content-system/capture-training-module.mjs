@@ -265,6 +265,8 @@ async function main() {
         const candidate = page.getByRole("button", { name: label, exact: false }).first();
         if (!(await candidate.isVisible().catch(() => false))) continue;
         const beforeDialogs = await page.locator('[role="dialog"],[role="alertdialog"]').count().catch(() => 0);
+        const bodyBefore = normalize(await page.locator("body").innerText().catch(() => ""));
+        const fieldsBefore = await collectPageFacts(page).then((value) => value.formFields || []).catch(() => []);
         const didClick = await candidate.click({ timeout: 5000 }).then(() => true).catch(() => false);
         if (!didClick) continue;
         await sleep(450);
@@ -303,12 +305,20 @@ async function main() {
           const fieldSummary = visibleFields.length
             ? " | Görünen alanlar: " + JSON.stringify(visibleFields.slice(-24))
             : "";
+          const visibleChange = bodyText !== bodyBefore || JSON.stringify(visibleFields) !== JSON.stringify(fieldsBefore);
+          const stateKind = afterDialogs > beforeDialogs ? "modal" : visibleChange ? "panel" : "action";
+          const stateLabel = afterDialogs > beforeDialogs
+            ? "Pencere / Panel: "
+            : visibleChange ? "Açılan arayüz durumu: " : "Tıklanan işlem (görünür değişiklik yok): ";
+          const stateDetail = visibleChange
+            ? bodyText.slice(-520) + fieldSummary
+            : "Kaynak kodunda tanımlı güvenli arayüz tetikleyicisi tıklandı; tarayıcıda görünür metin veya form alanı değişikliği saptanmadı." + fieldSummary;
           await saveScreenshot(
             page, episodeId, safeRouteKey, "panel-" + (i + 1) + "-" + safeSlug(label),
-            (afterDialogs > beforeDialogs ? "Pencere / Panel: " : "Açılan arayüz durumu: ") + label,
-            (bodyText.slice(-520) + fieldSummary).slice(0, 900),
+            stateLabel + label,
+            stateDetail.slice(0, 900),
             captureItems,
-            afterDialogs > beforeDialogs ? "modal" : "panel"
+            stateKind
           );
         }
         await page.keyboard.press("Escape").catch(() => {});
