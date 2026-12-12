@@ -4,18 +4,19 @@ import { readJson, writeJson, ensureDir, safeSlug, nowIsoInTimezone } from "./li
 
 const ROOT = process.cwd();
 const candidates = [
-  { id: "wholesale-distribution", name: "Toptan ticaret, distribütörler ve bölgesel toptancılar", codeFit: 9.5, fitEvidence: ["Stok kartları, lot/seri, maliyet katmanları, çoklu depo, WMS, satın alma, ROP, tedarikçi, depo transferi"] },
-  { id: "warehouse-ecommerce", name: "Kendi deposu olan e-ticaret markaları ve çok kanallı satıcılar", codeFit: 8.5, fitEvidence: ["Stok, satın alma, WMS, omnichannel sipariş, iade/RMA, stok rezervasyonu; sağlayıcı API bağlantıları canlı olarak henüz doğrulanmadı"] },
-  { id: "agencies-services", name: "Reklam ajansları ve proje bazlı hizmet işletmeleri", codeFit: 8.2, fitEvidence: ["CRM, lead, proje, görev, personel, içerik takvimi, sosyal medya, finans"] },
-  { id: "hospitality-hotels", name: "Otel, pansiyon ve konaklama işletmeleri", codeFit: 6.5, fitEvidence: ["Turizm/hospitality modül ekranları ve demo akışları var; production PMS/KBS/kanal entegrasyonlarının kapsamı ayrıca teyit edilmeli"] },
-  { id: "tourism-rentacar", name: "Tur operatörleri ve rent-a-car işletmeleri", codeFit: 7.0, fitEvidence: ["Turizm dashboard, tur planlama, araç/fleet, rezervasyon ve operasyon tanıtım modülleri; gerçek entegrasyonlar ve yasal akışlar ayrıca doğrulanmalı"] },
+  { id: "wholesale-distribution", name: "Toptan ticaret, distribütörler ve bölgesel toptancılar", codeFit: 9.2, fitEvidence: ["Stok kartları, lot/seri, maliyet katmanları, çoklu depo, WMS, satın alma, ROP, tedarikçi, depo transferi"] },
+  { id: "warehouse-ecommerce", name: "Kendi deposu olan e-ticaret markaları ve çok kanallı satıcılar", codeFit: 7.8, fitEvidence: ["Stok, satın alma, WMS, omnichannel sipariş, iade/RMA, stok rezervasyonu; sağlayıcı API bağlantıları canlı olarak henüz doğrulanmadı"] },
+  { id: "agencies-services", name: "Reklam ajansları ve proje bazlı hizmet işletmeleri", codeFit: 8.0, fitEvidence: ["CRM, lead, proje, görev, personel, içerik takvimi, sosyal medya, finans"] },
+  { id: "hospitality-hotels", name: "Otel, pansiyon ve konaklama işletmeleri", codeFit: 2.5, fitEvidence: ["Güncel dashboard menüsünde ayrı bir otel/konaklama sayfası ve Prisma PMS modeli doğrulanmadı. Yalnızca konsept/demo varlıkları gerçek operasyon kabiliyeti sayılmamalı."] },
+  { id: "tourism-rentacar", name: "Tur operatörleri ve rent-a-car işletmeleri", codeFit: 2.0, fitEvidence: ["Güncel dashboard menüsünde ayrı turizm/rent-a-car operasyon sayfası ve rezervasyon/fleet API akışı doğrulanmadı. Turizm tanıtım videosu veya konsept ekranı gerçek ürün modülü sayılmamalı."] },
 ];
 
 const claims = await readJson(path.join(ROOT, "content-system/knowledge/product-claims.json"));
 const prompt = [
   "Türkiye pazarı için Sunum ERP'nin ilk satış nişini seçmeye yönelik kapsamlı, güncel ve kaynaklı bir araştırma yap.",
   "Bugünün tarihi: " + nowIsoInTimezone("Europe/Istanbul") + " (Europe/Istanbul). Pazar verilerinde yayın tarihi ile verinin kapsadığı dönemi ayrı ayrı belirt.",
-  "Sunum ERP'nin en güncel yazılım kaynağı rezarvix/sunumerp deposudur. Eski Çiçekana ERP ürün bilgi belgesini kaynak alma.",
+  "Sunum ERP'nin en güncel yazılım kaynağı rezervix/sunumerp deposudur. Eski Çiçekana ERP ürün bilgi belgesini kaynak alma.",
+  "Önemli kod inceleme notu: güncel dashboard menüsünde stok, WMS, satın alma, omnichannel, CRM/lead, proje/görev, finance ve sosyal/içerik sayfaları var. app/dashboard/turizm/page.tsx ve app/dashboard/rentacar/page.tsx bulunamadı; Prisma model listesinde konaklama/rezervasyon ve fleet/rentacar modelleri de doğrulanmadı. Bu nedenle hospitality ve rent-a-car için sadece konsept ekranları varsa bunları production özellik gibi sayma; codeFit en fazla 2.5/10 olsun.",
   "Aday sektörler:",
   JSON.stringify(candidates, null, 2),
   "Ürünün doğrulanmış alanları:",
@@ -57,6 +58,20 @@ const candidateMap = new Map(candidates.map((candidate) => [candidate.id, candid
 if (!Array.isArray(json.sectors) || json.sectors.length !== candidates.length) {
   throw new Error("Sector research must include all five candidate sectors. The report was not accepted.");
 }
+if (result.sources.length < 5) {
+  throw new Error("Gemini grounding returned fewer than five source links. The sector report was not accepted.");
+}
+const groundedUrls = new Set(result.sources.map((source) => source.url));
+for (const sector of json.sectors) {
+  if (!Array.isArray(sector.sources) || sector.sources.length < 2) {
+    throw new Error("The sector report must include at least two sources for " + sector.id);
+  }
+  for (const source of sector.sources) {
+    if (!groundedUrls.has(source.url)) {
+      throw new Error("The sector report cited an ungrounded or hallucinated URL: " + source.url);
+    }
+  }
+}
 for (const sector of json.sectors) {
   const candidate = candidateMap.get(sector.id);
   if (!candidate) throw new Error("Gemini returned an unknown sector ID: " + sector.id);
@@ -77,6 +92,24 @@ for (const sector of json.sectors) {
   ).toFixed(2));
 }
 json.sectors.sort((a, b) => b.weightedScore - a.weightedScore);
+const topSector = json.sectors[0];
+const secondSector = json.sectors[1];
+if (topSector) {
+  const modelPrimary = json.primaryTarget || {};
+  json.primaryTarget = {
+    sectorId: topSector.id,
+    subsegment: topSector.targetSubsegment,
+    why: "Ağırlıklı puanlama sonucunda " + topSector.weightedScore + "/10 ile ilk sırada. " + (topSector.scoreRationale || ""),
+    firstOffer: modelPrimary.firstOffer || topSector.salesMotion || "Ürünün doğrulanmış stok, WMS ve satın alma modüllerine dayalı ihtiyaç analizi ve kısa uygulama demosu.",
+    firstBuyer: topSector.buyer,
+  };
+}
+if (secondSector) {
+  json.secondaryTarget = {
+    sectorId: secondSector.id,
+    why: "Ağırlıklı puanlamada " + secondSector.weightedScore + "/10 ile ikinci sırada. " + (secondSector.scoreRationale || ""),
+  };
+}
 json.scoringWeights = weightMap;
 json.highestWeightedSector = json.sectors[0] ? {
   sectorId: json.sectors[0].id,
