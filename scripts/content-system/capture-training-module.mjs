@@ -6,6 +6,7 @@ import { ensureDir, readJson, safeSlug, writeJson } from "./lib/common.mjs";
 const ROOT = process.cwd();
 const DISCOVERY_FILE = path.join(ROOT, "out/training/discovery.json");
 const CAPTURE_FILE = path.join(ROOT, "out/training/captures.json");
+const TRAINING_DIR_FOR_REPORT = path.join(ROOT, "out/training");
 const SCREEN_ROOT = path.join(ROOT, "public/screens/training");
 const BASE_URL = (process.env.SUNUM_ERP_BASE_URL || "https://sunumerp.vercel.app").replace(/\/+$/, "");
 const VIEWPORT = { width: 1920, height: 1080 };
@@ -78,6 +79,20 @@ async function collectPageFacts(page) {
       tabs: pick('[role="tab"]', 40),
       buttons: pick("button,[role=button]", 100),
       tableHeaders: pick("th,[role=columnheader]", 60),
+      formFields: Array.from(document.querySelectorAll("input,textarea,select,[role=combobox]"))
+        .filter(visible).slice(0, 80).map((el) => {
+          const label = el.labels?.[0] ? text(el.labels[0]) : "";
+          const options = el instanceof HTMLSelectElement
+            ? Array.from(el.options).map((option) => text(option)).filter(Boolean).slice(0, 20)
+            : [];
+          return {
+            label: label.slice(0, 100),
+            placeholder: (el.getAttribute("placeholder") || "").slice(0, 100),
+            type: el.getAttribute("type") || el.tagName.toLowerCase(),
+            required: Boolean(el.required || el.getAttribute("aria-required") === "true"),
+            options,
+          };
+        }),
       links,
       bodyText,
       scrollHeight: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight),
@@ -241,7 +256,7 @@ async function main() {
       }
 
       // Only click source-verified state setters. Form submits and mutations stay blocked.
-      const safeOpeners = (source?.stateOpeners || []).slice(0, MAX_MODAL_OPENERS_PER_ROUTE);
+      const safeOpeners = unique([...(source?.stateOpeners || []), ...(source?.modalTriggers || [])]).slice(0, MAX_MODAL_OPENERS_PER_ROUTE);
       for (let i = 0; i < safeOpeners.length; i++) {
         const label = safeOpeners[i];
         const candidate = page.getByRole("button", { name: label, exact: false }).first();
@@ -251,14 +266,31 @@ async function main() {
         await sleep(450);
         const dialog = page.locator('[role="dialog"]:visible,[role="alertdialog"]:visible').first();
         const dialogVisible = await dialog.isVisible().catch(() => false);
+        const flyout = page.locator('[role="menu"]:visible,[role="listbox"]:visible,[data-radix-popper-content-wrapper]:visible').first();
+        const flyoutVisible = await flyout.isVisible().catch(() => false);
         if (dialogVisible) {
           const dialogText = normalize(await dialog.innerText().catch(() => ""));
           const modalLabel = normalize(await dialog.locator("h1,h2,h3,[role=heading]").first().innerText().catch(() => "")) || label;
+          const fields = await dialog.locator("input,textarea,select,[role=combobox]").evaluateAll((elements) =>
+            elements.map((el) => ({
+              placeholder: el.getAttribute("placeholder") || "",
+              type: el.getAttribute("type") || el.tagName.toLowerCase(),
+              required: Boolean(el.required || el.getAttribute("aria-required") === "true"),
+            }))
+          ).catch(() => []);
           await saveScreenshot(
             page, episodeId, safeRouteKey, "modal-" + (i + 1) + "-" + safeSlug(modalLabel),
             "Pencere: " + modalLabel,
-            dialogText.slice(0, 420),
+            (dialogText + (fields.length ? " | Form alanları: " + JSON.stringify(fields) : "")).slice(0, 600),
             captureItems, "modal"
+          );
+        } else if (flyoutVisible) {
+          const flyoutText = normalize(await flyout.innerText().catch(() => ""));
+          await saveScreenshot(
+            page, episodeId, safeRouteKey, "flyout-" + (i + 1) + "-" + safeSlug(label),
+            "Menü / Seçenek: " + label,
+            flyoutText.slice(0, 420),
+            captureItems, "flyout"
           );
         } else {
           const afterDialogs = await page.locator('[role="dialog"],[role="alertdialog"]').count().catch(() => 0);
@@ -326,6 +358,7 @@ async function main() {
         tabs: facts.tabs,
         buttons: facts.buttons,
         tableHeaders: facts.tableHeaders,
+        formFields: facts.formFields,
         links: facts.links.slice(0, 40),
         bodyText: facts.bodyText.slice(0, 9000),
         scrollHeight: facts.scrollHeight,
@@ -335,6 +368,7 @@ async function main() {
         tabs: source.tabs || [],
         modalTitles: source.modalTitles || [],
         modalComponents: source.modalComponents || [],
+        modalTriggers: source.modalTriggers || [],
         safeOpeners: source.stateOpeners || [],
         headings: source.headings || [],
         buttons: source.buttons || [],
@@ -364,6 +398,26 @@ async function main() {
     warnings: pageResults.filter((item) => !item.success).map((item) => item.route + ": " + (item.error || "unavailable")),
   };
   await writeJson(CAPTURE_FILE, output);
+  const reportLines = [
+    "# Live UI capture report — " + discovery.episode.sidebarTitle,
+    "",
+    "Demo: " + BASE_URL,
+    "Mode: read-only (GET/HEAD/OPTIONS requests only after authentication)",
+    "Captured: " + routeCaptures.length + " UI states across " + output.successfulRouteCount + "/" + routeList.length + " routes",
+    "",
+  ];
+  for (const item of pageResults) {
+    reportLines.push("## " + item.sidebarName + " — " + item.route);
+    reportLines.push("");
+    reportLines.push("- Result: " + (item.success ? "captured" : "skipped / inaccessible"));
+    if (item.error) reportLines.push("- Note: " + item.error);
+    reportLines.push("- Live tabs: " + ((item.facts?.tabs || []).join(", ") || "not detected"));
+    reportLines.push("- Source tabs: " + ((item.sourceEvidence?.tabs || []).join(", ") || "not detected"));
+    reportLines.push("- Modal titles: " + ((item.sourceEvidence?.modalTitles || []).join(", ") || "not detected"));
+    reportLines.push("- Opened UI states: " + item.captures.map((capture) => capture.label).join("; "));
+    reportLines.push("");
+  }
+  await fs.writeFile(path.join(TRAINING_DIR_FOR_REPORT, "capture-report.md"), reportLines.join("\n"), "utf8");
   if (output.successfulRouteCount === 0) {
     throw new Error("Hiçbir modül ekranı yakalanamadı. Canlı demo erişimini ve demo oturumunu kontrol et.");
   }
