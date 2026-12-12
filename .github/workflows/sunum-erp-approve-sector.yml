@@ -26,7 +26,7 @@ jobs:
 
       - name: Validate and apply the selected sector
         env:
-          SECTOR_ID: \${{ inputs.sector_id }}
+          SECTOR_ID: ${{ inputs.sector_id }}
         run: node scripts/content-system/approve-sector.mjs "$SECTOR_ID"
 
       - name: Commit the approved sector configuration
