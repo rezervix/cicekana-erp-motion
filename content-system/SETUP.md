@@ -21,6 +21,8 @@ Bu dosya yalnızca ilk bağlantıları kurmak içindir. API anahtarlarını veya
 3. Anahtarı GitHub Secrets alanına ELEVENLABS_API_KEY adıyla ekle.
 4. ELEVENLABS_VOICE_ID isteğe bağlıdır. Boş bırakılırsa sistem hesabındaki Mustafa Silici - Energetic Commercial sesini tam adıyla arar. Bulamazsa veya birden fazla eşleşme bulursa yanlış ses üretmemek için durur. Bu durumda ElevenLabs My Voices bölümünde ilgili sesin menüsünden Copy Voice ID ile kimliği alıp ELEVENLABS_VOICE_ID secret'ına ekleyebilirsin.
 
+Eleven v4 API kullanımı, metin karakteri başına 1 kredi tüketir. Dolayısıyla toplam iki videonun beşer sahneye ayrılmış seslendirme metinlerinin karakter uzunluğu günlük kredi tüketimini belirler. Sistem gerçek bakiyeyi her çalışmada kontrol eder ve günlük iki videonun tamamına yetmiyorsa seslendirmeye hiç başlamaz.
+
 Sistem her günlük çalışmada ElevenLabs'in güncel karakter kotasını API üzerinden okur. İki videonun seslendirmesi için kota yetmiyorsa hiçbir ses dosyası üretmez. Kullanıcının daha önce belirttiği 8.423 kredi sabit bakiye olarak kabul edilmez; her seferinde gerçek API kotası esas alınır.
 
 Kullanılacak ses profili:
@@ -81,4 +83,4 @@ Hiçbir sosyal medya hesabına otomatik paylaşım yapılmaz. Son kontrol ve pay
 
 ## F. Bulut kullanım sınırı
 
-GitHub Free planında özel depolar için aylık dahil Actions compute kullanımı para karşılığı bir kotadır; standart 2-core Linux runner kullanımı dakika başına ücretlendirilir ve dahil kotadan düşer. Dahil kullanımın üzerinde ücret doğabileceği için GitHub Billing bölümünde Stop usage when budget limit is reached davranışı olan bir bütçe sınırı ayarla. Böylece içerik üretiminde beklenmeyen ek GitHub ücreti riski azalır.
+GitHub Free planında özel depolar için aylık 12 USD değerinde dahil Actions compute kullanımı bulunur. Standart 2-core Linux runner dakikası 0,006 USD'dir; kullanım, depodaki diğer Actions işleriyle ortak kotadan düşer. Dahil kullanımın üzerinde ücret doğabileceği için GitHub Billing bölümünde Stop usage when budget limit is reached davranışı olan bir bütçe sınırı ayarla. Böylece içerik üretiminde beklenmeyen ek GitHub ücreti riski azalır.
