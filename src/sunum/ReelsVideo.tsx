@@ -1,11 +1,8 @@
 import React from "react";
 import { Audio } from "@remotion/media";
-import { fade } from "@remotion/transitions/fade";
-import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import {
   AbsoluteFill,
   Easing,
-  Html5Audio,
   Img,
   Sequence,
   interpolate,
@@ -154,26 +151,59 @@ const OutroScene: React.FC<{ p: SunumReelProps }> = ({ p }) => {
   );
 };
 
-export const SunumReelVideo: React.FC<{ project: SunumReelProps }> = ({ project:p }) => {
-  const starts=getReelSceneStarts(p.sceneDurations);
-  const timing=linearTiming({durationInFrames:REEL_TRANSITION_FRAMES});
-  const sceneNodes=[
-    <HookScene p={p}/>,
-    <ProblemScene p={p}/>,
-    <ProductScene p={p}/>,
-    <ProofScene p={p}/>,
-    <OutroScene p={p}/>,
+const SceneCrossfade: React.FC<{ durationInFrames: number; children: React.ReactNode }> = ({ durationInFrames, children }) => {
+  const frame = useCurrentFrame();
+  const fadeIn = interpolate(frame, [0, REEL_TRANSITION_FRAMES], [0, 1], CLAMP);
+  const fadeOut = interpolate(
+    frame,
+    [Math.max(0, durationInFrames - REEL_TRANSITION_FRAMES), durationInFrames],
+    [1, 0],
+    CLAMP
+  );
+  return <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>{children}</AbsoluteFill>;
+};
+
+export const SunumReelVideo: React.FC<{ project: SunumReelProps }> = ({ project: p }) => {
+  const starts = getReelSceneStarts(p.sceneDurations);
+  const totalFrames = p.sceneDurations.reduce((sum, value) => sum + value, 0) -
+    (p.sceneDurations.length - 1) * REEL_TRANSITION_FRAMES;
+
+  const scenes = [
+    <HookScene p={p} />,
+    <ProblemScene p={p} />,
+    <ProductScene p={p} />,
+    <ProofScene p={p} />,
+    <OutroScene p={p} />,
   ];
+
   return (
-    <AbsoluteFill style={{background:"#05090D"}}>
-      {p.musicFile?<Html5Audio src={staticFile(p.musicFile)} volume={p.musicVolume}/>:null}
-      {p.voiceoverFiles.map((file,i)=><Sequence key={file} from={starts[i]} durationInFrames={p.sceneDurations[i]}><Audio src={staticFile(file)} volume={1}/></Sequence>)}
-      <TransitionSeries>
-        {sceneNodes.map((node,i)=><React.Fragment key={i}>
-          <TransitionSeries.Sequence durationInFrames={p.sceneDurations[i]} name={["Kanca","Problem","Ürün Kanıtı","Fayda","CTA"][i]}>{node}</TransitionSeries.Sequence>
-          {i<sceneNodes.length-1?<TransitionSeries.Transition presentation={fade()} timing={timing}/>:null}
-        </React.Fragment>)}
-      </TransitionSeries>
+    <AbsoluteFill style={{ background: "#05090D" }}>
+      {p.musicFile ? (
+        <Sequence from={0} durationInFrames={totalFrames}>
+          <Audio src={staticFile(p.musicFile)} volume={p.musicVolume} />
+        </Sequence>
+      ) : null}
+      {p.voiceoverFiles.map((file, index) => (
+        <Sequence
+          key={file}
+          from={starts[index]}
+          durationInFrames={p.sceneDurations[index]}
+        >
+          <Audio src={staticFile(file)} volume={1} />
+        </Sequence>
+      ))}
+      {scenes.map((scene, index) => (
+        <Sequence
+          key={index}
+          from={starts[index]}
+          durationInFrames={p.sceneDurations[index]}
+          name={["Kanca", "Problem", "Ürün Kanıtı", "Fayda", "CTA"][index]}
+        >
+          <SceneCrossfade durationInFrames={p.sceneDurations[index]}>
+            {scene}
+          </SceneCrossfade>
+        </Sequence>
+      ))}
     </AbsoluteFill>
   );
 };
