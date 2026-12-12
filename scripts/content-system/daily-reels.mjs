@@ -131,6 +131,7 @@ async function createOneCreative(creative, date, voiceProfile, workDir) {
     cta: creative.cta,
     website: "Sunum ERP",
     voiceoverFiles: voiceFiles,
+    voiceScenes: creative.voiceScenes,
     sceneDurations: durations,
     musicFile: "assets/audio/v4/music/bg_tech_full.mp3",
     musicVolume: 0.07,
