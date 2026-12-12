@@ -52,6 +52,11 @@ jobs:
       - name: Install project dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Install FFmpeg for cover and media validation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
       - name: Ensure Remotion browser is installed
         run: npx remotion browser ensure
 
