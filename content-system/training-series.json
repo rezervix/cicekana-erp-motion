@@ -186,6 +186,7 @@
   "futureEpisodeProductionPipeline": [
     "Check out the latest public rezervix/sunumerp main branch into the GitHub Actions runner.",
     "Parse the live sidebar category and discover page routes, nested pages and imported UI components from the current source code.",
+    "Extract bounded and redacted button/form event-handler source code so the narration can teach verifiable business workflows without executing mutations.",
     "Use an authenticated demo session and read-only Playwright browsing to capture page states, scroll positions, tabs and source-verified modal/panel openers.",
     "Compare captured interface labels and content with source evidence; record unavailable pages and coverage gaps.",
     "Generate one complete Turkish training section for every successfully captured page, preserving all captured tabs, modal states and route coverage.",
@@ -200,7 +201,7 @@
     "productSourceRepository": "https://github.com/rezervix/sunumerp",
     "sourceCheckoutDirectory": "sunumerp-source",
     "demoBaseUrl": "https://sunumerp.vercel.app",
-    "discovery": "TypeScript AST reads current sidebar categories, page routes, local imports, visible tab/modal labels and safe state-only openers.",
+    "discovery": "TypeScript AST reads current sidebar categories, page routes, local imports, visible tab/modal labels and safe state-only openers. It also extracts bounded, secret-redacted onClick and onSubmit handler source snippets for workflow explanations.",
     "capture": "Playwright Chromium opens the public demo session, verifies auth, blocks all non-GET requests, captures page states, scrolls, tabs and source-verified state-only modals.",
     "narration": "Gemini generates Turkish teaching narration from source and captured DOM evidence; ElevenLabs synthesizes the selected voice after live quota preflight.",
     "rendering": "Remotion VideoFactory using the SunumERPModuleTraining composition and evidence-backed screenshots.",
@@ -223,6 +224,7 @@
       "No form submissions or business-data mutations during capture",
       "Unavailable routes recorded in a coverage report",
       "Demo metrics must never be presented as real customer results"
-    ]
+    ],
+    "qualityGate": "A rendered episode is COMPLETED only when every discovered sidebar/nested route has both source evidence and a successful live UI capture; otherwise it is PARTIAL_REVIEW with explicit inaccessible route records."
   }
 }
