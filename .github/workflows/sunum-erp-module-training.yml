@@ -86,9 +86,9 @@ jobs:
         if: steps.discover.outputs.render == 'true'
         env:
           SUNUM_ERP_BASE_URL: https://sunumerp.vercel.app
-          TRAINING_MAX_TABS_PER_ROUTE: "24"
-          TRAINING_MAX_MODAL_OPENERS_PER_ROUTE: "40"
-          TRAINING_MAX_SCROLL_STATES_PER_ROUTE: "5"
+          TRAINING_MAX_TABS_PER_ROUTE: "64"
+          TRAINING_MAX_MODAL_OPENERS_PER_ROUTE: "100"
+          TRAINING_MAX_SCROLL_STATES_PER_ROUTE: "6"
         run: npm run content:training:capture
 
       - name: Generate evidence-based Turkish course and narration audio
