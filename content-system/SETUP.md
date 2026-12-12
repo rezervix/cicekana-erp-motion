@@ -32,12 +32,20 @@ Uzun eğitim üretimi için gerekli olanlar yalnızca:
 
 Google Drive OAuth kimlikleri şimdilik gerekli değil. Üretilen MP4, senaryo, altyazı, kaynak raporu, ekran görüntüleri ve ses dosyaları GitHub Actions artifact'ında 30 gün saklanır. İleride Drive'a otomatik kopyalama da istenirse şu isteğe bağlı secrets eklenebilir: GOOGLE_DRIVE_CLIENT_ID, GOOGLE_DRIVE_CLIENT_SECRET, GOOGLE_DRIVE_REFRESH_TOKEN. GOOGLE_DRIVE_ROOT_FOLDER_ID ayrıca isteğe bağlıdır.
 
-## 4. Çalıştırma
+## 4. Otomatik sağlık kontrolü ve e-posta bildirimi
+
+- Sağlık kontrolü: https://github.com/rezervix/cicekana-erp-motion/actions/workflows/sunum-erp-healthcheck.yml
+- Bu workflow Gemini anahtarını ve model erişimini gerçek bir kısa API isteğiyle, ElevenLabs anahtarını/karakter kotasını/seçili sesi gerçek API istekleriyle, ayrıca canlı demo adresini test eder. Anahtar değerleri loglara yazılmaz.
+- Sağlık kontrolü her pazar 00.00 Türkiye saatinde çalışır. Bir kontrol başarısızsa workflow başarısız olarak işaretlenir.
+- GitHub e-posta bildirimi için https://github.com/settings/notifications sayfasında System > Actions seçeneğini Email yap. Kendi hesabının oluşturduğu depolar normalde otomatik izlenir; bu depoda Actions e-posta bildirimleri alırsın. GitHub profilinde görünen hesap e-postası: rezervixiletisim@gmail.com.
+- GitHub, manuel başlattığın iş akışlarının tamamlanma durumunu e-posta ile gönderebilir; zamanlanmış iş akışları ise onları ilk oluşturan ya da cron ayarını son değiştiren kullanıcıya bildirim gönderir.
+
+## 5. Çalıştırma
 
 - İlk Genel bölüm: https://github.com/rezervix/cicekana-erp-motion/actions/workflows/sunum-erp-weekly-training.yml — Run workflow ile manuel başlatılır. Bu render için Gemini, ElevenLabs veya Drive API anahtarı gerekmez; ses dosyaları ve ekranlar önceden hazırlanmıştır. Artifact 7 gün saklanır.
 - Sonraki modüller: https://github.com/rezervix/cicekana-erp-motion/actions/workflows/sunum-erp-module-training.yml — her pazar 00.30 Türkiye saatiyle otomatik çalışır. İlk bekleyen bölüm 20 Aralık 2026 tarihli Satış / Operasyon'dur. İstersen Run workflow ile module_id alanına bir bölüm kimliği girerek elle de başlatabilirsin.
 
-## 5. Üretim güvenliği
+## 6. Üretim güvenliği
 
 - Browser demo oturumunu otomatik başlatır; kullanıcı parolasını sohbetten istemez.
 - İlk oturumdan sonra tarayıcı yalnızca GET/HEAD/OPTIONS API isteklerine izin verir.
