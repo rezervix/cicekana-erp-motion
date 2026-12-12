@@ -1,0 +1,60 @@
+name: Remotion cloud preview
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-preview:
+    name: Render a short preview on GitHub
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out the private video project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Remotion's browser is installed
+        run: npx remotion browser ensure
+
+      - name: Render the first 3 seconds of the master composition
+        run: >-
+          npx remotion render src/index.ts SunumERPGenelYouTube
+          out/SunumERPGenel-preview.mp4
+          --frames=0-89
+          --codec=h264
+          --crf=23
+          --pixel-format=yuv420p
+          --concurrency=1
+          --disallow-parallel-encoding
+
+      - name: Check the rendered video
+        run: |
+          if [ ! -s out/SunumERPGenel-preview.mp4 ]; then
+            echo "Preview video was not created."
+            exit 1
+          fi
+          if command -v ffprobe >/dev/null 2>&1; then
+            ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/SunumERPGenel-preview.mp4
+          else
+            echo "ffprobe is not available; the render file exists and is non-empty."
+          fi
+
+      - name: Upload preview for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: SunumERPGenel-preview
+          path: out/SunumERPGenel-preview.mp4
+          if-no-files-found: error
+          retention-days: 3
