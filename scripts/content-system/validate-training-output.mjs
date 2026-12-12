@@ -78,6 +78,9 @@ async function main() {
   if (manifest.routeCount !== successfulPages.length || manifest.screenshotCount !== capture.captureCount) {
     throw new Error("Course manifest route/screenshot counters are inconsistent.");
   }
+  if (Boolean(manifest.coverageComplete) !== Boolean(capture.coverageComplete)) {
+    throw new Error("Course manifest does not accurately reflect the route capture coverage status.");
+  }
 
   console.log(JSON.stringify({
     moduleId: manifest.moduleId,
