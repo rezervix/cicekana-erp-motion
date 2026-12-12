@@ -1,5 +1,5 @@
 import path from "node:path";
-import { deliverFiles, uploadTrainingVideo } from "./lib/google-drive.mjs";
+import { uploadResumable, uploadTrainingVideo } from "./lib/google-drive.mjs";
 import { dateInTimezone, durationSeconds, ffprobe, writeJson, nowIsoInTimezone } from "./lib/common.mjs";
 
 async function main() {
@@ -23,9 +23,7 @@ async function main() {
   };
   const manifestPath = path.resolve("out/SunumERPGenel-training-manifest.json");
   await writeJson(manifestPath, manifest);
-  const uploadedManifest = await deliverFiles(date, "Uzun-Egitim-Metadata", [
-    { path: manifestPath, mimeType: "application/json" },
-  ]);
+  const uploadedManifest = await uploadResumable(manifestPath, result.folder.id, "application/json");
   console.log("Training video uploaded to Google Drive.");
   console.log("Folder:", result.folder.name, "date:", date);
   console.log("Video:", result.uploaded.name, "duration:", manifest.durationSeconds, "seconds");
