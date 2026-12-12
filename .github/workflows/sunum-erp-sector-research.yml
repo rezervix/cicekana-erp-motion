@@ -17,7 +17,7 @@ jobs:
 
       - name: Check Gemini API key before research
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         shell: bash
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
@@ -27,8 +27,8 @@ jobs:
 
       - name: Run Turkey-first sector research
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: \${{ secrets.GEMINI_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
         run: node scripts/content-system/sector-research.mjs
 
       - name: Upload the sector comparison report
