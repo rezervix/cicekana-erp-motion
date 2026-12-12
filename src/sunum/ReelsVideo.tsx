@@ -151,6 +151,53 @@ const OutroScene: React.FC<{ p: SunumReelProps }> = ({ p }) => {
   );
 };
 
+const SceneCaption: React.FC<{ text: string; accent: string }> = ({ text, accent }) => {
+  const frame = useCurrentFrame();
+  const cleanText = text.replace(/\[[^\]]+\]/g, "").trim();
+  const opacity = interpolate(frame, [0, 7], [0, 1], CLAMP);
+  const lift = interpolate(frame, [0, 7], [16, 0], CLAMP);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 58,
+        right: 58,
+        bottom: 128,
+        display: "flex",
+        justifyContent: "center",
+        opacity,
+        transform: \`translateY(\${lift}px)\`,
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 960,
+          borderRadius: 20,
+          border: "1px solid rgba(255,255,255,.22)",
+          borderBottom: \`4px solid \${accent}\`,
+          background: "rgba(3,8,14,.90)",
+          padding: "18px 26px",
+          boxShadow: "0 14px 40px rgba(0,0,0,.38)",
+        }}
+      >
+        <div
+          style={{
+            color: "#FFFFFF",
+            fontFamily: FONT,
+            fontSize: 30,
+            fontWeight: 800,
+            lineHeight: 1.22,
+            textAlign: "center",
+            textShadow: "0 2px 8px rgba(0,0,0,.45)",
+          }}
+        >
+          {cleanText}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const SceneCrossfade: React.FC<{ durationInFrames: number; children: React.ReactNode }> = ({ durationInFrames, children }) => {
   const frame = useCurrentFrame();
   const fadeIn = interpolate(frame, [0, REEL_TRANSITION_FRAMES], [0, 1], CLAMP);
@@ -200,7 +247,10 @@ export const SunumReelVideo: React.FC<{ project: SunumReelProps }> = ({ project:
           name={["Kanca", "Problem", "Ürün Kanıtı", "Fayda", "CTA"][index]}
         >
           <SceneCrossfade durationInFrames={p.sceneDurations[index]}>
-            {scene}
+            <>
+              {scene}
+              <SceneCaption text={p.voiceScenes[index]} accent={p.accentColor} />
+            </>
           </SceneCrossfade>
         </Sequence>
       ))}
