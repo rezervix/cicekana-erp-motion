@@ -217,11 +217,47 @@ function isSafeStateOpener(handler, localFunctions) {
 
 function extractFileEvidence(filePath, sourceText) {
   const source = ts.createSourceFile(filePath, sourceText, ts.ScriptTarget.Latest, true, filePath.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-  const evidence = { tabs: [], modalComponents: [], modalTitles: [], modalTriggers: [], stateOpeners: [], buttons: [], headings: [] };
+  const evidence = { tabs: [], modalComponents: [], modalTitles: [], modalTriggers: [], stateOpeners: [], buttons: [], headings: [], workflowEvidence: [] };
   const localFunctions = extractLocalFunctionMap(source);
   const add = (array, value) => {
     const normalized = String(value || "").replace(/\s+/g, " ").trim();
     if (normalized && normalized.length <= 180 && !array.includes(normalized)) array.push(normalized);
+  };
+  const addWorkflowEvidence = (initializer, event, label) => {
+    if (!initializer || !ts.isJsxExpression(initializer) || !initializer.expression) return;
+    const expression = initializer.expression;
+    let handlerName = "";
+    let handlerBody = "";
+    if (ts.isIdentifier(expression)) {
+      handlerName = expression.text;
+      handlerBody = localFunctions.get(handlerName) || "";
+    } else if (ts.isPropertyAccessExpression(expression)) {
+      handlerName = expression.name.text;
+      handlerBody = localFunctions.get(handlerName) || "";
+    } else if (ts.isArrowFunction(expression) || ts.isFunctionExpression(expression)) {
+      handlerBody = expression.body.getText(source);
+    } else {
+      handlerBody = expression.getText(source);
+    }
+    if (!handlerBody && !handlerName) return;
+    const safeSnippet = handlerBody
+      .replace(/\/\*[\s\S]*?\*\//g, " ")
+      .replace(/\/\/.*$/gm, " ")
+      .replace(/(["']?(?:api[_-]?key|secret|password|authorization|access[_-]?token|refresh[_-]?token)["']?\s*[:=]\s*)[^,;\n}]+/ig, '$1"[REDACTED]"')
+      .replace(/\b(?:AIza[0-9A-Za-z_-]{20,}|ghp_[0-9A-Za-z]{20,}|github_pat_[0-9A-Za-z_]{20,}|sk-[0-9A-Za-z_-]{20,})\b/g, "[REDACTED]")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 1200);
+    const key = event + "|" + handlerName + "|" + label;
+    if (!evidence.workflowEvidence.some((item) => item.key === key)) {
+      evidence.workflowEvidence.push({
+        key,
+        event,
+        label: String(label || "").slice(0, 140),
+        handlerName: handlerName || "inline handler",
+        source: safeSnippet,
+      });
+    }
   };
   function visit(node) {
     if (ts.isJsxElement(node)) {
@@ -236,14 +272,18 @@ function extractFileEvidence(filePath, sourceText) {
         add(evidence.modalTriggers, label || aria || title);
       }
       if (/(^|\.)(h1|h2|h3)$/.test(tag)) add(evidence.headings, label);
-      if (/(^|\.)(button|Button|DialogTrigger|SheetTrigger|DrawerTrigger|AlertDialogTrigger|PopoverTrigger)$/.test(tag)) {
+      if (/(^|\.)(button|Button|DialogTrigger|SheetTrigger|DrawerTrigger|AlertDialogTrigger|PopoverTrigger|DropdownMenuItem)$/.test(tag)) {
         const handlerNode = jsxAttribute(node.openingElement, "onClick");
         const handler = attributeText(handlerNode);
         const buttonLabel = label || aria || title;
         if (buttonLabel) add(evidence.buttons, buttonLabel);
+        if (buttonLabel) addWorkflowEvidence(handlerNode, "onClick", buttonLabel);
         if (buttonLabel && isSafeStateOpener(handler, localFunctions)) {
           add(evidence.stateOpeners, buttonLabel);
         }
+      }
+      if (/(^|\.)form$/.test(tag)) {
+        addWorkflowEvidence(jsxAttribute(node.openingElement, "onSubmit"), "onSubmit", label || "Form gönderimi");
       }
     } else if (ts.isJsxSelfClosingElement(node)) {
       const tag = node.tagName.getText(source);
@@ -253,10 +293,12 @@ function extractFileEvidence(filePath, sourceText) {
         add(evidence.modalTriggers, aria || title);
       }
       if (/(Dialog|Sheet|Drawer|Modal|AlertDialog|Popover|DropdownMenu)$/.test(tag)) add(evidence.modalComponents, tag);
-      if (/(^|\.)(button|Button|DialogTrigger|SheetTrigger|DrawerTrigger|AlertDialogTrigger|PopoverTrigger)$/.test(tag)) {
-        const handler = attributeText(jsxAttribute(node, "onClick"));
+      if (/(^|\.)(button|Button|DialogTrigger|SheetTrigger|DrawerTrigger|AlertDialogTrigger|PopoverTrigger|DropdownMenuItem)$/.test(tag)) {
+        const handlerNode = jsxAttribute(node, "onClick");
+        const handler = attributeText(handlerNode);
         const buttonLabel = aria || title;
         if (buttonLabel) add(evidence.buttons, buttonLabel);
+        if (buttonLabel) addWorkflowEvidence(handlerNode, "onClick", buttonLabel);
         if (buttonLabel && isSafeStateOpener(handler, localFunctions)) add(evidence.stateOpeners, buttonLabel);
       }
     }
@@ -291,7 +333,7 @@ function fsSyncStat(file) {
 async function collectSourceBundle(entryFile, limit = 90) {
   const visited = new Set();
   const queue = [entryFile];
-  const combined = { tabs: [], modalComponents: [], modalTitles: [], modalTriggers: [], stateOpeners: [], buttons: [], headings: [], sourceFiles: [] };
+  const combined = { tabs: [], modalComponents: [], modalTitles: [], modalTriggers: [], stateOpeners: [], buttons: [], headings: [], workflowEvidence: [], sourceFiles: [] };
   while (queue.length && visited.size < limit) {
     const file = queue.shift();
     if (!file || visited.has(file)) continue;
@@ -303,6 +345,12 @@ async function collectSourceBundle(entryFile, limit = 90) {
     for (const key of ["tabs", "modalComponents", "modalTitles", "modalTriggers", "stateOpeners", "buttons", "headings"]) {
       for (const value of evidence[key]) {
         if (!combined[key].includes(value)) combined[key].push(value);
+      }
+    }
+    for (const item of evidence.workflowEvidence) {
+      if (combined.workflowEvidence.length < 40 &&
+        !combined.workflowEvidence.some((existing) => existing.key === item.key)) {
+        combined.workflowEvidence.push(item);
       }
     }
     const source = ts.createSourceFile(file, sourceText, ts.ScriptTarget.Latest, true, file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
