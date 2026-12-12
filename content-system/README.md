@@ -1,75 +1,86 @@
 # Sunum ERP Automated Content Studio
 
-Bu depo artık iki üretim hattının ortak prodüksiyon altyapısıdır.
+Bu repo, Sunum ERP için tek seferlik render projesinden sürekli çalışan içerik üretim sistemine dönüştürülmektedir. Geçerli ürün kaynağı rezarvix/sunumerp reposudur; eski Çiçekana ERP bilgi belgesi kullanılmaz.
 
-## Üretim takvimi (Türkiye saati)
+## Üretim takvimi (Europe/Istanbul)
 
-| Gün | Organik Reels | Meta reklam Reels | Eğitim videosu |
+| Gün | Organik Reels | Meta reklam Reels | Eğitim |
 |---|---:|---:|---|
 | Pazartesi–Cumartesi | 1 | 1 | — |
 | Pazar | — | — | 1 uzun eğitim videosu |
 
-Kısa videoların Google Drive'a 08.30'dan önce teslim edilmesi hedeflenir. Üretim 08.30'da başlatılmaz; teslimat payı bırakmak için gece çalıştırılır. İçerikler sosyal hesaplara otomatik yayımlanmaz.
+Reels iş akışı her gün 02.00'de çalışacak şekilde planlandı; teslim hedefi 08.30'dan öncedir. GitHub zamanlanmış işleri yoğunluk nedeniyle gecikebilir; bu nedenle 08.30 bir hedef saattir, garantili yayın SLA'i değildir. İçerikler sosyal hesaplara otomatik yayımlanmaz.
 
 ## 1) Uzun eğitim hattı
 
-`.github/workflows/sunum-erp-weekly-training.yml` tek bir master Remotion kompozisyonunu altı kare aralığında paralel render eder. Ardından FFmpeg parçaları yeniden kodlamadan birleştirir. Böylece bölüm başına müzik parçasını yeniden başlatmak yerine tek master zaman çizgisi korunur.
+Workflow: .github/workflows/sunum-erp-weekly-training.yml
 
-- Kompozisyon: `SunumERPGenelYouTube`
+- Kompozisyon: SunumERPGenelYouTube
 - Çıkış: 1920×1080, 30 FPS, H.264
 - Kare aralığı: 0–50.978 (50.979 kare, yaklaşık 28:19)
-- Çalışma: Pazar 00.30 (Europe/Istanbul) ve manuel tetikleme
-- Teslim: GitHub Actions artifact; Google Drive yükleme adımı OAuth bağlantısı eklendiğinde aynı iş akışına bağlanacak.
+- Altı ayrı chunk, en fazla iki eşzamanlı Linux runner ile render edilir.
+- FFmpeg parçaları yeniden kodlamadan birleştirir; tek ana kompozisyonun global kare/ses zaman çizgisi kullanılır.
+- Son MP4 ve manifest Google Drive'da 01-Uzun-Egitim/YYYY-MM-DD/ klasörüne yüklenir. GitHub artifact yedi gün yedek olarak tutulur.
+- Pazar 00.30 (Europe/Istanbul) ve manuel çalıştırma desteklenir.
 
-## 2) Reels hattı
+## 2) Günlük Reels hattı
 
-Reels hattı iki bağımsız içerik üretir:
+Workflow: .github/workflows/sunum-erp-daily-reels.yml
+
+Her gün iki bağımsız 9:16 içerik oluşturulur:
 - **Organik:** işletme sahipleri ve karar vericilerden nitelikli takipçi kazanımı, güven ve uzmanlık.
-- **Reklam:** soğuk kitleye tek bir acı noktası, somut ürün kanıtı ve net bir dönüşüm çağrısı.
+- **Meta reklam:** soğuk/sıcak kitlede tek bir acı noktası, somut ürün kanıtı ve demo/site çağrısı.
 
-Her çıktı için MP4, senaryo, açıklama/metin, altyazı, kapak görseli ve kaynak/iddia kontrol raporu saklanır. Hiçbir içerik kendiliğinden yayımlanmaz.
+Her video: 1080×1920, 30 FPS, 20–45 saniye. Beş sahne, beş ayrı ElevenLabs ses parçası, gerçek ürün ekran görüntüsü, müzik, kapak, SRT, açıklama ve kaynak manifesti içerir.
 
-## 3) Gizli anahtarlar
+Drive klasörleri:
+- 03-Reels/YYYY-MM-DD/Organik/
+- 03-Reels/YYYY-MM-DD/Meta-Reklam/
 
-Hiçbir anahtar kaynak koda yazılmaz. GitHub deposunda **Settings → Secrets and variables → Actions** altında aşağıdaki secret'lar tanımlanacaktır:
+Günlük üretim, hedef sektör production.json içinde kullanıcı tarafından onaylanmadan başlamaz. İlk araştırma .github/workflows/sunum-erp-sector-research.yml ile çalışır; rapor sector-selection-research.json artifact olarak gelir. Seçilen sektör .github/workflows/sunum-erp-approve-sector.yml üzerinden açık kullanıcı onayıyla kaydedilir.
 
-- `GEMINI_API_KEY` — Gemini Developer API anahtarı.
-- `GEMINI_MODEL` — kullanılacak model adı (ilk tercih: `gemini-3.8-flash`; API projesinde erişim doğrulanarak kesinleştirilecek).
-- `ELEVENLABS_API_KEY` — ElevenLabs API anahtarı.
-- `ELEVENLABS_VOICE_ID` — Mustafa Silici - Energetic Commercial sesinin hesap içindeki ID'si.
-- `GOOGLE_DRIVE_CLIENT_ID`, `GOOGLE_DRIVE_CLIENT_SECRET`, `GOOGLE_DRIVE_REFRESH_TOKEN` — Drive OAuth bağlantısı.
-- `GOOGLE_DRIVE_ROOT_FOLDER_ID` — Drive'da teslimat klasörünün kimliği.
+## 3) GitHub Secrets
 
-Bu secret'lar sohbet mesajına yazılmamalıdır. Kullanıcı anahtarları kendi GitHub ayarlarından ekler.
+GitHub deposunda Settings → Secrets and variables → Actions bölümüne eklenir. Anahtarlar sohbet mesajına yazılmamalıdır.
 
-## 4) ElevenLabs ses profili
+| Secret | Gerekli mi? | Açıklama |
+|---|---|---|
+| GEMINI_API_KEY | Evet | Gemini Developer API anahtarı |
+| GEMINI_MODEL | Hayır | Varsayılan gemini-3.8-flash |
+| ELEVENLABS_API_KEY | Evet | ElevenLabs API anahtarı |
+| ELEVENLABS_VOICE_ID | Hayır | Boş bırakılırsa tam ses adıyla arama yapar |
+| GOOGLE_DRIVE_CLIENT_ID | Evet | Google OAuth istemci kimliği |
+| GOOGLE_DRIVE_CLIENT_SECRET | Evet | Google OAuth istemci sırrı |
+| GOOGLE_DRIVE_REFRESH_TOKEN | Evet | Drive OAuth yenileme anahtarı |
+| GOOGLE_DRIVE_ROOT_FOLDER_ID | Hayır | Boş bırakılırsa Sunum ERP İçerik Stüdyosu klasörü oluşturulur |
+
+Drive OAuth bağlantısı için yalnızca gerekli Drive dosya erişimini veren drive.file kapsamı tercih edilir. OAuth yenileme belirteci GitHub Secret olarak saklanır.
+
+## 4) ElevenLabs ses profili ve kredi koruması
 
 - Voice: Mustafa Silici - Energetic Commercial
-- Model: `eleven_v4`
-- Stability: `0.50`
-- Similarity: `0.75`
-- Clone strength: `0.25` (yalnızca ses, Eleven v4 için fine-tuned Professional Voice Clone ise)
-- Turkish language; script içinde bağlama uygun doğal ses etiketleri.
+- Model: eleven_v4
+- Stability: 0.50
+- Similarity: 0.75
+- Clone strength: 0.25 (yalnızca voice settings yanıtı desteklediğini gösterirse)
+- Voice ID, API'de tam adla otomatik aranır; eşleşme belirsizse durur.
 
-Eleven v4'te Style, Speed ve SSML ayarlarını API'de kullanmayacağız; duygu ve tempo senaryo metni, noktalama ve v4 ses etiketleriyle yönlendirilecek.
+Üretim başlamadan önce ElevenLabs abonelik endpoint'i üzerinden güncel karakter bakiyesi alınır. İki Reels için gereken toplam karakter, kalan bakiyeden yüksekse hiçbir ses dosyası üretilmez. Her sahne sesinin gerçek süresi ölçülür; 20–45 saniye sınırına uymayan video render'a gönderilmez.
 
-## 5) Maliyet kontrolü
+## 5) Gemini ve maliyet kontrolü
 
-Google AI Pro tüketici aboneliğini Gemini Developer API kullanımına otomatik olarak eşdeğer saymıyoruz. Gemini API'de ücretsiz katman, ücretli katman, model erişimi ve Google Search grounding için geçerli koşullar ayrı kontrol edilir. Üretim hattı model adını yapılandırmadan alır; API anahtarı eklenmeden otomatik üretim başlatılmaz.
+Google AI Pro tüketici aboneliği Gemini Developer API kullanımını otomatik olarak kapsamaz. Gemini API için API anahtarı ve ilgili proje/ücretlendirme ayarları ayrıca gereklidir. İçerik araştırmasında Google Search grounding kullanılır; Gemini Developer API fiyatlandırmasında Search grounding kotası ve ücretleri model/plan türüne göre değişir. Resmî güncel fiyatlar: https://ai.google.dev/gemini-api/docs/pricing
 
-GitHub Actions özel depolarda hesaba göre aylık dahil işlem süresi ve depolama kotası kullanır. Uzun render parçaları altı paralel Linux işine bölünür; toplam runner dakikaları yine hesaptan düşer. Kota ve harcama sınırları açılmadan önce GitHub Billing ekranından kontrol edilmelidir.
+Varsayılan metin modeli gemini-3.8-flash olarak belirlenmiştir. Model erişimi/ücretlendirme sorununda GEMINI_MODEL Secret ile API hesabının desteklediği bir modele geçilebilir.
 
 ## 6) Gerçek ürün iddiaları
 
-İçerik motoru yalnızca kodu, gerçek ekran görüntülerini ve doğrulanmış ürün kabiliyetleri kaydını kanıt olarak kullanır. Statik örnek veri, sahte bağlantı veya demo ekranı gerçek müşteri/gerçek zamanlı entegrasyon gibi sunulmaz. Özellikle Trendyol, Hepsiburada, Shopify ve kargo bağlantıları, her sağlayıcı için gerçek API kimlik bilgileri ve uçtan uca test doğrulanana kadar reklam iddiası olarak kullanılmaz.
+content-system/knowledge/product-claims.json yalnızca güncel kod ve varlıklarla doğrulanmış ürün alanlarını listeler. Statik örnek veri, sahte entegrasyon, uydurma müşteri logoları/testimonial, ROI, zaman tasarrufu veya gerçek olmayan kullanım rakamı içerik iddiası olamaz. Trendyol, Hepsiburada, Shopify ve kargo bağlantıları provider credentials ile uçtan uca test edilene kadar canlı entegrasyon gibi anlatılmaz. Demo ekranı sayıları örnek veri olarak belirtilir.
 
-## 7) Aşamalı devreye alma
+## 7) Çalıştırma komutları
 
-1. Uzun eğitim videosunun bulut render hattı.
-2. Google Drive OAuth ve otomatik teslimat.
-3. ElevenLabs API ile ses profilini doğrulama.
-4. Güncel ürün kabiliyetlerinden sektör önceliklendirme araştırması.
-5. Reels senaryo/kreatif üretimi ve günlük zamanlama.
-6. İlk haftanın çıktılarını ölçme; ardından sürekli üretim.
+- Araştırma: npm run content:sector-research
+- Reels üretimi: npm run content:reels
+- Eğitim videosu teslimi: npm run content:deliver-training
 
-Otomatik zamanlama, tüm zorunlu secret'lar ve teslimat kontrolü doğrulandıktan sonra açılır.
+Üretim öncesi zorunlu API ve Drive Secret'ları eklenmelidir. Günlük Reels ayrıca sektör onayı bekler. Hiçbir sosyal hesapta otomatik paylaşım yapılmaz.
