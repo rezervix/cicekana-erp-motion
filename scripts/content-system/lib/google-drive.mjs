@@ -205,7 +205,8 @@ export async function uploadResumable(filePath, folderId, mimeType) {
 
 export async function createDeliveryFolders(dateString, format) {
   const root = await getDeliveryRoot();
-  const dateFolder = await ensureFolder(dateString, root.id);
+  const reelsRoot = await ensureFolder("03-Reels", root.id);
+  const dateFolder = await ensureFolder(dateString, reelsRoot.id);
   const formatFolderName = format === "organic" ? "Organik" : format === "paid" ? "Meta-Reklam" : format;
   const formatFolder = await ensureFolder(formatFolderName, dateFolder.id);
   return { root, dateFolder, formatFolder };
@@ -223,7 +224,7 @@ export async function deliverFiles(dateString, format, files) {
 
 export async function uploadTrainingVideo(dateString, filePath) {
   const root = await getDeliveryRoot();
-  const folder = await ensureFolder("Uzun-Egitim", root.id);
+  const folder = await ensureFolder("01-Uzun-Egitim", root.id);
   const dateFolder = await ensureFolder(dateString, folder.id);
   const item = await uploadResumable(filePath, dateFolder.id, "video/mp4");
   return { folder: dateFolder, uploaded: item };
