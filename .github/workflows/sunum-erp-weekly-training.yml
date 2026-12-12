@@ -1,0 +1,128 @@
+name: Sunum ERP Weekly Training Render
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Sunday 00:30, Türkiye time. Start early so the final video is ready for review in the morning.
+    - cron: "30 0 * * 0"
+      timezone: "Europe/Istanbul"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sunum-erp-weekly-training
+  cancel-in-progress: false
+
+jobs:
+  render-chunks:
+    name: Render master video chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - chunk: "01"
+            frames: "0-8495"
+          - chunk: "02"
+            frames: "8496-16992"
+          - chunk: "03"
+            frames: "16993-25488"
+          - chunk: "04"
+            frames: "25489-33985"
+          - chunk: "05"
+            frames: "33986-42481"
+          - chunk: "06"
+            frames: "42482-50978"
+
+    steps:
+      - name: Check out the video project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Ensure Remotion browser is installed
+        run: npx remotion browser ensure
+
+      - name: Render master timeline frames ${{ matrix.frames }}
+        run: >-
+          npx remotion render src/index.ts SunumERPGenelYouTube
+          out/SunumERPGenel-part-${{ matrix.chunk }}.mp4
+          --frames=${{ matrix.frames }}
+          --codec=h264
+          --crf=18
+          --pixel-format=yuv420p
+          --concurrency=1
+          --disallow-parallel-encoding
+
+      - name: Verify rendered chunk
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE="out/SunumERPGenel-part-${{ matrix.chunk }}.mp4"
+          test -s "$FILE"
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$FILE"
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$FILE"
+
+      - name: Upload rendered chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: SunumERPGenel-part-${{ matrix.chunk }}
+          path: out/SunumERPGenel-part-${{ matrix.chunk }}.mp4
+          if-no-files-found: error
+          retention-days: 1
+
+  assemble-and-deliver:
+    name: Assemble the six chunks into one YouTube video
+    needs: render-chunks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Download all six rendered chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: SunumERPGenel-part-*
+          path: out/parts
+          merge-multiple: true
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Join chunks without re-encoding
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in 01 02 03 04 05 06; do
+            test -s "out/parts/SunumERPGenel-part-${i}.mp4"
+            printf "file '%s/out/parts/SunumERPGenel-part-%s.mp4'\\n" "$PWD" "$i" >> out/concat-list.txt
+          done
+          ffmpeg -hide_banner -y -f concat -safe 0 -i out/concat-list.txt -c copy -movflags +faststart out/SunumERPGenel-Full.mp4
+
+      - name: Verify final video
+        shell: bash
+        run: |
+          set -euo pipefail
+          FILE="out/SunumERPGenel-Full.mp4"
+          test -s "$FILE"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$FILE"
+          echo "Final file size:"
+          du -h "$FILE"
+
+      - name: Upload the complete training video
+        uses: actions/upload-artifact@v4
+        with:
+          name: SunumERPGenel-Full-YouTube
+          path: out/SunumERPGenel-Full.mp4
+          if-no-files-found: error
+          retention-days: 7
