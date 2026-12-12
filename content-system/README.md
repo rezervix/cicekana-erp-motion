@@ -31,7 +31,7 @@ Her gün iki bağımsız 9:16 içerik oluşturulur:
 - **Organik:** işletme sahipleri ve karar vericilerden nitelikli takipçi kazanımı, güven ve uzmanlık.
 - **Meta reklam:** soğuk/sıcak kitlede tek bir acı noktası, somut ürün kanıtı ve demo/site çağrısı.
 
-Her video: 1080×1920, 30 FPS, 20–45 saniye. Beş sahne, beş ayrı ElevenLabs ses parçası, gerçek ürün ekran görüntüsü, müzik, kapak, SRT, açıklama ve kaynak manifesti içerir.
+Her video: 1080×1920, 30 FPS, 20–45 saniye. Beş sahne, beş ayrı ElevenLabs ses parçası, gerçek ürün ekran görüntüsü, sahne geçişleri, videonun içine işlenmiş Türkçe altyazı, ayrıca SRT dosyası, müzik, kapak, açıklama ve kaynak manifesti içerir.
 
 Drive klasörleri:
 - 03-Reels/YYYY-MM-DD/Organik/
