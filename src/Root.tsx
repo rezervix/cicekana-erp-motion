@@ -71,6 +71,8 @@ import {
   DEFAULT_SCENE_DURATIONS_HOTEL,
 } from "./cicekana/hotel/timing";
 import { TurFirmasiTanitimV5 } from "./cicekana/tour/TurFirmasiTanitimV5";
+import { SunumReelVideo } from "./sunum/ReelsVideo";
+import { getReelDurationInFrames, SunumReelSchema } from "./sunum/schema";
 import {
   calculateTourAdMetadata,
   DEFAULT_TOUR_AD_PROPS,
@@ -80,6 +82,32 @@ import {
   computeTotalTourFrames,
   DEFAULT_SCENE_DURATIONS_TOUR,
 } from "./cicekana/tour/timing";
+
+const defaultSunumReelProject = SunumReelSchema.parse({
+  id: "sunum-reel-preview",
+  format: "organic",
+  title: "Sunum ERP Reels Önizleme",
+  hook: "Stoklarınızı tahmin ederek mi yönetiyorsunuz?",
+  problem: "Stok bilgisi farklı dosyalarda kaldığında, kritik ürünleri ve siparişleri zamanında takip etmek zorlaşır.",
+  solution: "Stok, depo ve tedarik süreçlerini tek bir operasyon akışında takip edin.",
+  screenshotKey: "inventory",
+  moduleLabel: "Stok ve Envanter",
+  proofPoints: ["Stok kartları ve depo bakiyeleri", "Lot, seri ve maliyet takibi", "Satın alma ve depo iş akışları"],
+  proofDisclaimer: "Görüntü ve örnek kayıtlar demo ortamındandır.",
+  cta: "İşletmenizin operasyonunu daha net yönetin.",
+  website: "Sunum ERP",
+  voiceoverFiles: [
+    "audio/genel/s01.mp3",
+    "audio/genel/s02.mp3",
+    "audio/genel/s03.mp3",
+    "audio/genel/s04.mp3",
+    "audio/genel/s05.mp3"
+  ],
+  sceneDurations: [180, 210, 300, 210, 180],
+  musicFile: "assets/audio/v4/music/bg_tech_full.mp3",
+  musicVolume: 0.07,
+  accentColor: "#22C55E"
+});
 
 export const RemotionRoot: React.FC = () => {
   const defaultFactoryProject = VideoProjectSchema.parse(turFirmasiRaw);
@@ -114,6 +142,20 @@ export const RemotionRoot: React.FC = () => {
           calculateMetadata={calculateVideoFactoryMetadata}
         />
       ))}
+      <Composition
+        id="SunumReel9x16"
+        component={SunumReelVideo}
+        durationInFrames={getReelDurationInFrames(defaultSunumReelProject.sceneDurations)}
+        fps={30}
+        width={1080}
+        height={1920}
+        schema={z.object({ project: SunumReelSchema })}
+        defaultProps={{ project: defaultSunumReelProject }}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: getReelDurationInFrames(props.project.sceneDurations),
+          props,
+        })}
+      />
       <Composition
         id="VideoFactory-16x9"
         component={VideoFactory}
