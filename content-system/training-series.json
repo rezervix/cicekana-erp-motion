@@ -8,7 +8,7 @@
     "platform": "YouTube",
     "resolution": "1920x1080",
     "fps": 30,
-    "visualStyle": "White background, Sunum ERP blue accents, premium SaaS motion design, close-up screen walkthroughs, cursor guidance, readable kinetic typography, Turkish narration, synchronized music and SFX",
+    "visualStyle": "White background, Sunum ERP blue accents, premium SaaS motion design, close-up UI walkthroughs, cursor guidance, readable kinetic typography, Turkish narration, synchronized music and SFX",
     "narration": "Gemini drafts and ElevenLabs Mustafa Silici - Energetic Commercial synthesizes after evidence review",
     "render": "Remotion",
     "delivery": "Google Drive when OAuth is configured; GitHub Actions artifact remains a temporary fallback"
@@ -34,7 +34,7 @@
       "status": "READY_FOR_CLOUD_RENDER",
       "rendererWorkflow": ".github/workflows/sunum-erp-weekly-training.yml",
       "composition": "SunumERPGenelYouTube",
-      "source": "Covers the previously prepared six JSON parts and all 45 matching narration MP3 files.",
+      "source": "Previously prepared six JSON parts and 45 matching narration MP3 files.",
       "routes": [
         "/dashboard",
         "/dashboard/takvim",
@@ -42,7 +42,7 @@
         "/dashboard/notes",
         "/dashboard/beyaz-tahta"
       ],
-      "notes": "The existing 60-screenshot preparation and six-part narration plan are retained. Whiteboard is included because it was part of the previously prepared General module course."
+      "notes": "The existing 60-screenshot preparation and six-part narration plan are retained. Whiteboard remains included because it was part of the prepared General course."
     },
     {
       "order": 2,
@@ -148,7 +148,7 @@
         "/dashboard/developer-console",
         "/dashboard/settings"
       ],
-      "notes": "Administrator/developer-only pages are included only when the authorized demo account has permission. Logout is excluded."
+      "notes": "Admin/developer-only pages are included only when the authenticated demo account has permission. Logout is excluded."
     }
   ],
   "futureEpisodeProductionPipeline": [
