@@ -1,0 +1,40 @@
+name: Approve Sunum ERP First Target Sector
+
+on:
+  workflow_dispatch:
+    inputs:
+      sector_id:
+        description: "Sector ID from the latest sector research report"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  approve:
+    name: Record the selected first market
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the production repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validate and apply the selected sector
+        env:
+          SECTOR_ID: \${{ inputs.sector_id }}
+        run: node scripts/content-system/approve-sector.mjs "$SECTOR_ID"
+
+      - name: Commit the approved sector configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content-system/config/production.json
+          git commit -m "Approve first Sunum ERP target sector: $SECTOR_ID"
+          git push
