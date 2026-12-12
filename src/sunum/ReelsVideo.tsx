@@ -100,7 +100,7 @@ const ProductScene: React.FC<{ p: SunumReelProps }> = ({ p }) => {
           <span style={{color:"#7F98AA"}}>{p.moduleLabel}</span>
         </div>
         <div style={{ position:"relative", width:"100%", height:736, overflow:"hidden", background:"#fff" }}>
-          <Img src={staticFile(image)} style={{ position:"absolute", width:"100%", height:"100%", objectFit:"cover", objectPosition:"center", transform:`scale(${zoom})`, transformOrigin:"center center" }} />
+          <Img src={staticFile(image)} style={{ position:"absolute", width:"100%", height:"100%", objectFit:"contain", objectPosition:"center", transform:`scale(${zoom})`, transformOrigin:"center center" }} />
         </div>
       </div>
       <div style={{ position:"absolute", top:1430, left:62, right:62, display:"flex", gap:14, flexWrap:"wrap" }}>
