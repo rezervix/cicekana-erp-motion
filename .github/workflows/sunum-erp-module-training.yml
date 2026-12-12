@@ -85,7 +85,7 @@ jobs:
       - name: Capture real UI screens, tabs and safe modal states
         if: steps.discover.outputs.render == 'true'
         env:
-          SUNUM_ERP_BASE_URL: https://sunumerp.vercel.app
+          SUNUM_ERP_BASE_URL: ${{ secrets.SUNUM_ERP_BASE_URL || 'https://sunumerp.vercel.app' }}
           TRAINING_MAX_TABS_PER_ROUTE: "64"
           TRAINING_MAX_MODAL_OPENERS_PER_ROUTE: "100"
           TRAINING_MAX_SCROLL_STATES_PER_ROUTE: "6"
