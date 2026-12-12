@@ -45,6 +45,43 @@ json.researchMeta = {
   tokenUsage: result.usage,
   candidateList: candidates,
 };
+const weightMap = {
+  codeFit: 0.30,
+  painUrgency: 0.20,
+  abilityToPay: 0.15,
+  competitiveWhitespace: 0.15,
+  timeToFirstSale: 0.15,
+  reachableOnMeta: 0.05,
+};
+const candidateMap = new Map(candidates.map((candidate) => [candidate.id, candidate]));
+if (!Array.isArray(json.sectors) || json.sectors.length !== candidates.length) {
+  throw new Error("Sector research must include all five candidate sectors. The report was not accepted.");
+}
+for (const sector of json.sectors) {
+  const candidate = candidateMap.get(sector.id);
+  if (!candidate) throw new Error("Gemini returned an unknown sector ID: " + sector.id);
+  sector.codeFit = candidate.codeFit;
+  const scores = ["painUrgency", "abilityToPay", "competitiveWhitespace", "timeToFirstSale", "reachableOnMeta"];
+  for (const key of scores) {
+    const value = Number(sector[key]);
+    if (!Number.isFinite(value) || value < 0 || value > 10) throw new Error("Invalid " + key + " score for " + sector.id);
+    sector[key] = value;
+  }
+  sector.weightedScore = Number((
+    sector.codeFit * weightMap.codeFit +
+    sector.painUrgency * weightMap.painUrgency +
+    sector.abilityToPay * weightMap.abilityToPay +
+    sector.competitiveWhitespace * weightMap.competitiveWhitespace +
+    sector.timeToFirstSale * weightMap.timeToFirstSale +
+    sector.reachableOnMeta * weightMap.reachableOnMeta
+  ).toFixed(2));
+}
+json.sectors.sort((a, b) => b.weightedScore - a.weightedScore);
+json.scoringWeights = weightMap;
+json.highestWeightedSector = json.sectors[0] ? {
+  sectorId: json.sectors[0].id,
+  weightedScore: json.sectors[0].weightedScore,
+} : null;
 const outputDir = path.join(ROOT, "content-system/research");
 await ensureDir(outputDir);
 const outputPath = path.join(outputDir, "sector-selection-research.json");
