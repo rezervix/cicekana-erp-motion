@@ -55,5 +55,7 @@ const lines = [
   ""
 ].join("\n");
 console.log(lines);
+await fs.mkdir("out/training", { recursive: true });
+await fs.writeFile("out/training/healthcheck-report.md", lines + "\n");
 if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, lines + "\n");
 if (checks.some((item) => item.status !== "PASS")) process.exitCode = 1;
