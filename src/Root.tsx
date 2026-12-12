@@ -96,6 +96,13 @@ const defaultSunumReelProject = SunumReelSchema.parse({
   proofDisclaimer: "Görüntü ve örnek kayıtlar demo ortamındandır.",
   cta: "İşletmenizin operasyonunu daha net yönetin.",
   website: "Sunum ERP",
+  voiceScenes: [
+    "Yalnızca stok bakiyesini bilmek, depo yönetimi için yeterli mi?",
+    "Kritik ürünler farklı tablolarda kaldığında, yanlış karar riski artar.",
+    "Sunum ERP, stok kartları ve depo bakiyelerini aynı yapı içinde izler.",
+    "Lot, seri, maliyet ve satın alma akışlarını birlikte takip edebilirsiniz.",
+    "İşletmenizin operasyonunu daha net görmek için Sunum ERP'yi inceleyin."
+  ],
   voiceoverFiles: [
     "audio/genel/s01.mp3",
     "audio/genel/s02.mp3",
