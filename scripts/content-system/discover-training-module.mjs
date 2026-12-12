@@ -257,7 +257,7 @@ function extractFileEvidence(filePath, sourceText) {
         const handler = attributeText(jsxAttribute(node, "onClick"));
         const buttonLabel = aria || title;
         if (buttonLabel) add(evidence.buttons, buttonLabel);
-        if (buttonLabel && isSafeStateOpener(handler)) add(evidence.stateOpeners, buttonLabel);
+        if (buttonLabel && isSafeStateOpener(handler, localFunctions)) add(evidence.stateOpeners, buttonLabel);
       }
     }
     ts.forEachChild(node, visit);
@@ -363,10 +363,20 @@ async function main() {
   const routeRecords = [];
   for (const item of pageTargets) {
     const baseFile = item.pageFile ? path.join(SOURCE_ROOT, item.pageFile) : null;
+    const nestedPages = [];
+    for (const nested of item.nestedPages) {
+      const nestedFile = path.join(SOURCE_ROOT, nested.pageFile);
+      const nestedSource = await collectSourceBundle(nestedFile);
+      nestedPages.push({
+        ...nested,
+        sourcePageFound: true,
+        source: nestedSource,
+      });
+    }
     if (!baseFile) {
       routeRecords.push({
         route: item.route, sidebarName: item.sidebarName, adminOnly: item.adminOnly,
-        devOnly: item.devOnly, sourcePageFound: false, source: null, nestedPages: item.nestedPages,
+        devOnly: item.devOnly, sourcePageFound: false, source: null, nestedPages,
       });
       continue;
     }
@@ -379,7 +389,7 @@ async function main() {
       sourcePageFound: true,
       sourcePage: item.pageFile,
       source,
-      nestedPages: item.nestedPages,
+      nestedPages,
     });
   }
   const output = {
