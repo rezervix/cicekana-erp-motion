@@ -21,24 +21,24 @@ jobs:
     steps:
       - name: Check Drive credentials
         env:
-          GOOGLE_DRIVE_CLIENT_ID: \${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
-          GOOGLE_DRIVE_CLIENT_SECRET: \${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
-          GOOGLE_DRIVE_REFRESH_TOKEN: \${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
           missing=()
           for name in GOOGLE_DRIVE_CLIENT_ID GOOGLE_DRIVE_CLIENT_SECRET GOOGLE_DRIVE_REFRESH_TOKEN; do
-            if [ -z "\${!name:-}" ]; then missing+=("$name"); fi
+            if [ -z "${!name:-}" ]; then missing+=("$name"); fi
           done
-          if [ "\${#missing[@]}" -gt 0 ]; then
-            echo "Missing required repository secrets: \${missing[*]}"
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "Missing required repository secrets: ${missing[*]}"
             echo "Render was not started. Add the Drive OAuth secrets first."
             exit 1
           fi
 
   render-chunks:
-    name: Render master video chunk \${{ matrix.chunk }}
+    name: Render master video chunk ${{ matrix.chunk }}
     needs: preflight
     runs-on: ubuntu-24.04
     timeout-minutes: 350
@@ -76,11 +76,11 @@ jobs:
       - name: Ensure Remotion browser is installed
         run: npx remotion browser ensure
 
-      - name: Render master timeline frames \${{ matrix.frames }}
+      - name: Render master timeline frames ${{ matrix.frames }}
         run: >-
           npx remotion render src/index.ts SunumERPGenelYouTube
-          out/SunumERPGenel-part-\${{ matrix.chunk }}.mp4
-          --frames=\${{ matrix.frames }}
+          out/SunumERPGenel-part-${{ matrix.chunk }}.mp4
+          --frames=${{ matrix.frames }}
           --codec=h264
           --crf=18
           --pixel-format=yuv420p
@@ -91,7 +91,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          FILE="out/SunumERPGenel-part-\${{ matrix.chunk }}.mp4"
+          FILE="out/SunumERPGenel-part-${{ matrix.chunk }}.mp4"
           test -s "$FILE"
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$FILE"
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$FILE"
@@ -99,8 +99,8 @@ jobs:
       - name: Upload rendered chunk
         uses: actions/upload-artifact@v4
         with:
-          name: SunumERPGenel-part-\${{ matrix.chunk }}
-          path: out/SunumERPGenel-part-\${{ matrix.chunk }}.mp4
+          name: SunumERPGenel-part-${{ matrix.chunk }}
+          path: out/SunumERPGenel-part-${{ matrix.chunk }}.mp4
           if-no-files-found: error
           retention-days: 1
 
@@ -135,7 +135,7 @@ jobs:
         run: |
           set -euo pipefail
           for i in 01 02 03 04 05 06; do
-            test -s "out/parts/SunumERPGenel-part-\${i}.mp4"
+            test -s "out/parts/SunumERPGenel-part-${i}.mp4"
             printf "file '%s/out/parts/SunumERPGenel-part-%s.mp4'\\n" "$PWD" "$i" >> out/concat-list.txt
           done
           ffmpeg -hide_banner -y -f concat -safe 0 -i out/concat-list.txt -c copy -movflags +faststart out/SunumERPGenel-Full.mp4
@@ -152,10 +152,10 @@ jobs:
 
       - name: Upload the complete video and manifest to Google Drive
         env:
-          GOOGLE_DRIVE_CLIENT_ID: \${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
-          GOOGLE_DRIVE_CLIENT_SECRET: \${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
-          GOOGLE_DRIVE_REFRESH_TOKEN: \${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
-          GOOGLE_DRIVE_ROOT_FOLDER_ID: \${{ secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID }}
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+          GOOGLE_DRIVE_ROOT_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID }}
         run: node scripts/content-system/deliver-training.mjs out/SunumERPGenel-Full.mp4
 
       - name: Upload final video artifact for backup download
