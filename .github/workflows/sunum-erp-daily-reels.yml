@@ -25,20 +25,20 @@ jobs:
 
       - name: Check required service credentials before doing billable work
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          ELEVENLABS_API_KEY: \${{ secrets.ELEVENLABS_API_KEY }}
-          GOOGLE_DRIVE_CLIENT_ID: \${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
-          GOOGLE_DRIVE_CLIENT_SECRET: \${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
-          GOOGLE_DRIVE_REFRESH_TOKEN: \${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
           missing=()
           for name in GEMINI_API_KEY ELEVENLABS_API_KEY GOOGLE_DRIVE_CLIENT_ID GOOGLE_DRIVE_CLIENT_SECRET GOOGLE_DRIVE_REFRESH_TOKEN; do
-            if [ -z "\${!name:-}" ]; then missing+=("$name"); fi
+            if [ -z "${!name:-}" ]; then missing+=("$name"); fi
           done
-          if [ "\${#missing[@]}" -gt 0 ]; then
-            echo "Missing required repository secrets: \${missing[*]}"
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "Missing required repository secrets: ${missing[*]}"
             echo "No Gemini research, ElevenLabs synthesis or video render was started."
             exit 1
           fi
@@ -57,22 +57,22 @@ jobs:
 
       - name: Run daily content research, organic and paid Reels production
         env:
-          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: \${{ secrets.GEMINI_MODEL }}
-          ELEVENLABS_API_KEY: \${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: \${{ secrets.ELEVENLABS_VOICE_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_VOICE_NAME: Mustafa Silici - Energetic Commercial
-          GOOGLE_DRIVE_CLIENT_ID: \${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
-          GOOGLE_DRIVE_CLIENT_SECRET: \${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
-          GOOGLE_DRIVE_REFRESH_TOKEN: \${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
-          GOOGLE_DRIVE_ROOT_FOLDER_ID: \${{ secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID }}
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+          GOOGLE_DRIVE_ROOT_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID }}
         run: node scripts/content-system/daily-reels.mjs
 
       - name: Upload production manifests for audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: SunumERP-Reels-run-\${{ github.run_id }}
+          name: SunumERP-Reels-run-${{ github.run_id }}
           path: |
             content-system/research/*-daily-plan.json
             content-system/research/*-delivery-manifest.json
