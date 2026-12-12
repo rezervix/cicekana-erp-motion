@@ -20,10 +20,10 @@ async function check(name, operation) {
 }
 await check("Gemini API key and configured model", async () => {
   const result = await generateGroundedJson("Return exactly: OK", {
-    googleSearch: false, temperature: 0, maxOutputTokens: 16,
+    googleSearch: false, temperature: 0, maxOutputTokens: 1024,
     system: "Return only the exact word OK."
   });
-  if (!result.text) throw new Error("Gemini returned an empty response.");
+  if (!result.text) throw new Error("Gemini returned no text. finishReason=" + (result.finishReason || "unknown") + "; model=" + result.model + ".");
   return "Model " + result.model + " responded successfully.";
 });
 await check("ElevenLabs API key and subscription quota", async () => {
