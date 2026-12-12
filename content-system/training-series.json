@@ -1,0 +1,165 @@
+{
+  "seriesName": "Sunum ERP — Kapsamlı Modül Eğitim Serisi",
+  "language": "tr-TR",
+  "market": "Türkiye",
+  "timezone": "Europe/Istanbul",
+  "cadence": "Her pazar bir ana sidebar kategorisi; o kategorinin tüm sayfaları, alt görünümleri, sekmeleri, modalları ve önemli iş akışları",
+  "output": {
+    "platform": "YouTube",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "visualStyle": "White background, Sunum ERP blue accents, premium SaaS motion design, close-up screen walkthroughs, cursor guidance, readable kinetic typography, Turkish narration, synchronized music and SFX",
+    "narration": "Gemini drafts and ElevenLabs Mustafa Silici - Energetic Commercial synthesizes after evidence review",
+    "render": "Remotion",
+    "delivery": "Google Drive when OAuth is configured; GitHub Actions artifact remains a temporary fallback"
+  },
+  "rules": {
+    "includeEverySidebarPage": true,
+    "includeInnerTabsAndSubViews": true,
+    "includeNestedRoutes": true,
+    "inspectSourceBeforeNarration": true,
+    "captureRealUiScreenshots": true,
+    "doNotInventFeatures": true,
+    "doNotTreatDemoDataAsReal": true,
+    "restrictedPagesRequireAuthorizedAdminSession": true,
+    "validateScreenshotsAndNarrationBeforeFinalRender": true,
+    "noSocialAutoPublishing": true
+  },
+  "episodes": [
+    {
+      "order": 1,
+      "moduleId": "genel",
+      "sidebarTitle": "Genel",
+      "targetSunday": "2026-12-13",
+      "status": "READY_FOR_CLOUD_RENDER",
+      "rendererWorkflow": ".github/workflows/sunum-erp-weekly-training.yml",
+      "composition": "SunumERPGenelYouTube",
+      "source": "Covers the previously prepared six JSON parts and all 45 matching narration MP3 files.",
+      "routes": [
+        "/dashboard",
+        "/dashboard/takvim",
+        "/dashboard/todos",
+        "/dashboard/notes",
+        "/dashboard/beyaz-tahta"
+      ],
+      "notes": "The existing 60-screenshot preparation and six-part narration plan are retained. Whiteboard is included because it was part of the previously prepared General module course."
+    },
+    {
+      "order": 2,
+      "moduleId": "satis-operasyon",
+      "sidebarTitle": "Satış / Operasyon",
+      "targetSunday": "2026-12-20",
+      "status": "PENDING_DISCOVERY",
+      "routes": [
+        "/dashboard/orders",
+        "/dashboard/b2b",
+        "/dashboard/customers",
+        "/dashboard/leads",
+        "/dashboard/cargo"
+      ]
+    },
+    {
+      "order": 3,
+      "moduleId": "stok-depo",
+      "sidebarTitle": "Stok ve Depo Yönetimi",
+      "targetSunday": "2026-12-27",
+      "status": "PENDING_DISCOVERY",
+      "routes": [
+        "/dashboard/stok",
+        "/dashboard/wms",
+        "/dashboard/satinalma",
+        "/dashboard/omnichannel",
+        "/dashboard/stok-ai"
+      ]
+    },
+    {
+      "order": 4,
+      "moduleId": "proje-gorev",
+      "sidebarTitle": "Proje & Görevler",
+      "targetSunday": "2027-01-03",
+      "status": "PENDING_DISCOVERY",
+      "routes": [
+        "/dashboard/projects",
+        "/dashboard/tasks",
+        "/dashboard/personel-denetim",
+        "/dashboard/personel-denetim/gun-sonu",
+        "/dashboard/personel-denetim/musteri-talepleri",
+        "/dashboard/files"
+      ]
+    },
+    {
+      "order": 5,
+      "moduleId": "pazarlama-icerik",
+      "sidebarTitle": "Pazarlama & İçerik",
+      "targetSunday": "2027-01-10",
+      "status": "PENDING_DISCOVERY",
+      "routes": [
+        "/dashboard/sosyal-medya",
+        "/dashboard/icerik-takvimi",
+        "/dashboard/ajans-kutuphanesi",
+        "/dashboard/icerik-magazasi"
+      ]
+    },
+    {
+      "order": 6,
+      "moduleId": "finans-hesaplama",
+      "sidebarTitle": "Finans & Hesaplama",
+      "targetSunday": "2027-01-17",
+      "status": "PENDING_DISCOVERY",
+      "routes": [
+        "/dashboard/finance",
+        "/dashboard/hesaplama-araci"
+      ]
+    },
+    {
+      "order": 7,
+      "moduleId": "insan-kaynaklari",
+      "sidebarTitle": "İnsan Kaynakları",
+      "targetSunday": "2027-01-24",
+      "status": "PENDING_DISCOVERY",
+      "routes": [
+        "/dashboard/hr",
+        "/dashboard/personel-talepleri"
+      ]
+    },
+    {
+      "order": 8,
+      "moduleId": "iletisim-destek",
+      "sidebarTitle": "İletişim & Destek",
+      "targetSunday": "2027-01-31",
+      "status": "PENDING_DISCOVERY",
+      "routes": [
+        "/dashboard/chat",
+        "/dashboard/announcements",
+        "/dashboard/sss"
+      ]
+    },
+    {
+      "order": 9,
+      "moduleId": "sistem",
+      "sidebarTitle": "Sistem",
+      "targetSunday": "2027-02-07",
+      "status": "PENDING_DISCOVERY",
+      "routes": [
+        "/dashboard/branches",
+        "/dashboard/users",
+        "/dashboard/support-tickets",
+        "/dashboard/trash",
+        "/dashboard/developer-console",
+        "/dashboard/settings"
+      ],
+      "notes": "Administrator/developer-only pages are included only when the authorized demo account has permission. Logout is excluded."
+    }
+  ],
+  "futureEpisodeProductionPipeline": [
+    "Read the latest sidebar category and all child links from the current Sunum ERP source repository.",
+    "Inspect every route's source code, tabs, modals, nested drawers and workflows.",
+    "Use Playwright in the authenticated demo session to capture every meaningful real UI state without modifying business data.",
+    "Compare source implementation with live demo behaviour; flag unsupported or demo-only behaviour.",
+    "Generate a complete Turkish training outline and narration with evidence references.",
+    "Generate narration audio through ElevenLabs using the saved voice profile after quota preflight.",
+    "Generate modular Remotion scene JSON and render a white-background master course.",
+    "Validate video, audio, captions, scene coverage and demo claims.",
+    "Deliver video, chapters, subtitles, source report and course files to Google Drive."
+  ]
+}
