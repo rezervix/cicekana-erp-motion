@@ -28,7 +28,8 @@ await check("Gemini API key and configured model", async () => {
 });
 await check("ElevenLabs API key and subscription quota", async () => {
   const usage = await getElevenLabsUsage();
-  return "Subscription " + usage.tier + "; remaining " +
+  if (usage.remainingCharacters < 450) throw new Error("ElevenLabs remaining quota is below the 450-character minimum.");
+  return "Subscription " + usage.tier + "; remaining "
     usage.remainingCharacters.toLocaleString("en-US") + " / " +
     usage.characterLimit.toLocaleString("en-US") + " characters.";
 });
