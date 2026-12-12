@@ -48,6 +48,14 @@ jobs:
       - name: Install Remotion and automation dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Validate automation script syntax
+        run: |
+          node --check scripts/content-system/discover-training-module.mjs
+          node --check scripts/content-system/capture-training-module.mjs
+          node --check scripts/content-system/generate-training-module.mjs
+          node --check scripts/content-system/deliver-module-training.mjs
+          node --check scripts/content-system/complete-training-module.mjs
+
       - name: Install Chromium for read-only demo capture
         run: npx playwright install --with-deps chromium
 
