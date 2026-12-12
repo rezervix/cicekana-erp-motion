@@ -55,7 +55,8 @@
     "content:deliver-training": "node scripts/content-system/deliver-training.mjs",
     "content:training:discover": "node scripts/content-system/discover-training-module.mjs",
     "content:training:capture": "node scripts/content-system/capture-training-module.mjs",
-    "content:training:generate": "node scripts/content-system/generate-training-module.mjs"
+    "content:training:generate": "node scripts/content-system/generate-training-module.mjs",
+    "content:training:validate": "node scripts/content-system/validate-training-output.mjs"
   },
   "allowScripts": {
     "esbuild": false
