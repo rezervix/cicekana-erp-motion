@@ -373,6 +373,7 @@ async function main() {
         modalComponents: source.modalComponents || [],
         modalTriggers: source.modalTriggers || [],
         safeOpeners: source.stateOpeners || [],
+        workflowEvidence: source.workflowEvidence || [],
         headings: source.headings || [],
         buttons: source.buttons || [],
       } : null,
@@ -428,6 +429,9 @@ async function main() {
     reportLines.push("- Live tabs: " + ((item.facts?.tabs || []).join(", ") || "not detected"));
     reportLines.push("- Source tabs: " + ((item.sourceEvidence?.tabs || []).join(", ") || "not detected"));
     reportLines.push("- Modal titles: " + ((item.sourceEvidence?.modalTitles || []).join(", ") || "not detected"));
+    reportLines.push("- Source action handlers: " + ((item.sourceEvidence?.workflowEvidence || []).map((entry) =>
+      entry.label + " [" + entry.event + " → " + entry.handlerName + "]"
+    ).join("; ") || "not detected"));
     reportLines.push("- Opened UI states: " + item.captures.map((capture) => capture.label).join("; "));
     reportLines.push("");
   }
