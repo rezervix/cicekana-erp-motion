@@ -1,0 +1,40 @@
+name: Sunum ERP Turkey Sector Research
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    name: Compare Turkish sectors for first customer acquisition
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the current production repository
+        uses: actions/checkout@v4
+
+      - name: Check Gemini API key before research
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "Missing required repository secret: GEMINI_API_KEY"
+            exit 1
+          fi
+
+      - name: Run Turkey-first sector research
+        env:
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: \${{ secrets.GEMINI_MODEL }}
+        run: node scripts/content-system/sector-research.mjs
+
+      - name: Upload the sector comparison report
+        uses: actions/upload-artifact@v4
+        with:
+          name: SunumERP-Turkey-Sector-Research
+          path: content-system/research/sector-selection-research.json
+          if-no-files-found: error
+          retention-days: 30
