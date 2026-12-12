@@ -166,7 +166,7 @@ const SceneCaption: React.FC<{ text: string; accent: string }> = ({ text, accent
         display: "flex",
         justifyContent: "center",
         opacity,
-        transform: \`translateY(\${lift}px)\`,
+        transform: `translateY(${lift}px)`,
       }}
     >
       <div
@@ -174,7 +174,7 @@ const SceneCaption: React.FC<{ text: string; accent: string }> = ({ text, accent
           maxWidth: 960,
           borderRadius: 20,
           border: "1px solid rgba(255,255,255,.22)",
-          borderBottom: \`4px solid \${accent}\`,
+          borderBottom: `4px solid ${accent}`,
           background: "rgba(3,8,14,.90)",
           padding: "18px 26px",
           boxShadow: "0 14px 40px rgba(0,0,0,.38)",
