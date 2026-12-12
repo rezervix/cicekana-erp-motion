@@ -24,6 +24,7 @@ export const SunumReelSchema = z.object({
   cta: z.string().min(4).max(90),
   website: z.string().max(80).default("Sunum ERP"),
   voiceoverFiles: z.array(z.string().min(1)).length(5),
+  voiceScenes: z.array(z.string().min(1).max(240)).length(5),
   sceneDurations: z.array(z.number().int().min(60).max(900)).length(5),
   musicFile: z.string().default("assets/audio/v4/music/bg_tech_full.mp3"),
   musicVolume: z.number().min(0).max(0.25).default(0.075),
