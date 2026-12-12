@@ -17,8 +17,6 @@ import {
 import {
   getReelSceneStarts,
   REEL_TRANSITION_FRAMES,
-  REEL_HEIGHT,
-  REEL_WIDTH,
   SUNUM_REELS_SCREENSHOTS,
   SunumReelProps,
 } from "./schema";
@@ -158,7 +156,6 @@ const OutroScene: React.FC<{ p: SunumReelProps }> = ({ p }) => {
 
 export const SunumReelVideo: React.FC<{ project: SunumReelProps }> = ({ project:p }) => {
   const starts=getReelSceneStarts(p.sceneDurations);
-  const total=p.sceneDurations.reduce((sum,value)=>sum+value,0)-(p.sceneDurations.length-1)*REEL_TRANSITION_FRAMES;
   const timing=linearTiming({durationInFrames:REEL_TRANSITION_FRAMES});
   const sceneNodes=[
     <HookScene p={p}/>,
