@@ -84,3 +84,9 @@ content-system/knowledge/product-claims.json yalnızca güncel kod ve varlıklar
 - Eğitim videosu teslimi: npm run content:deliver-training
 
 Üretim öncesi zorunlu API ve Drive Secret'ları eklenmelidir. Günlük Reels ayrıca sektör onayı bekler. Hiçbir sosyal hesapta otomatik paylaşım yapılmaz.
+
+## Sunday module-by-module training series
+
+The official sequence and the current Sunum ERP sidebar route inventory are recorded in content-system/training-series.json. The first episode is the already prepared Genel course, targeted for Sunday 13 December 2026. The next sidebar categories are Satış / Operasyon, Stok ve Depo Yönetimi, Proje & Görevler, Pazarlama & İçerik, Finans & Hesaplama, İnsan Kaynakları, İletişim & Destek and Sistem. Each later episode must inspect every child route, nested page, tab, modal and meaningful workflow. The full automatic page-discovery and screenshot-capture pipeline for later modules is not yet complete; do not treat the route registry alone as a completed episode generator.
+
+The General video render can run without Google Drive secrets. When Drive OAuth is not configured, the finished MP4 remains available as a GitHub Actions artifact for seven days. Google Drive upload is optional until the OAuth setup is complete.
