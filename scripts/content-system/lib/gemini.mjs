@@ -17,6 +17,7 @@ export async function generateGroundedJson(prompt, options = {}) {
       generationConfig: {
         temperature: options.temperature === undefined ? 0.35 : options.temperature,
         maxOutputTokens: options.maxOutputTokens || 8192,
+        thinkingConfig: options.thinkingConfig || undefined,
       },
     }),
   });
