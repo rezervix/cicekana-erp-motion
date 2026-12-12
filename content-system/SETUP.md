@@ -8,7 +8,7 @@ Bu dosya yalnızca ilk bağlantıları kurmak içindir. API anahtarlarını veya
 2. Anahtarı GitHub deposunda Settings → Secrets and variables → Actions → New repository secret yoluyla GEMINI_API_KEY adıyla kaydet.
 3. GEMINI_MODEL isteğe bağlıdır. Boş bırakılırsa sistem gemini-3.8-flash kullanır. API projenin eriştiği başka bir model istersen bu secret ile model adını değiştirebilirsin.
 
-**Önemli:** Google AI Pro tüketici aboneliği, Gemini Developer API kullanım ücretlerini otomatik olarak kapsamaz. API kullanımı ayrı projeye ve API faturalandırmasına bağlıdır. Google Search grounding için geçerli model/plan ve ücret koşullarını başlamadan önce kontrol et; Google Cloud tarafında bütçe bildirimi ve harcama sınırı ayarla.
+**Önemli:** Google AI Pro tüketici aboneliği, Gemini Developer API kullanım ücretlerini otomatik olarak kapsamaz. API kullanımı ayrı projeye ve API faturalandırmasına bağlıdır. Gemini 3.8 Flash için Google Search grounding ücretsiz API katmanında kullanılamaz; ücretli katmanda aylık 5.000 grounding araması dahil edilir, sonrasında 1.000 arama başına 14 USD uygulanır. Modelin token ücretleri ayrıca hesaplanır ve 1 Ocak 2027'de değişecek fiyatlar vardır. Güncel tabloyu başlamadan önce kontrol et: https://ai.google.dev/gemini-api/docs/pricing . Google Cloud tarafında bütçe bildirimi ve harcama sınırı ayarla.
 
 ## B. ElevenLabs — Mustafa Silici ses profili
 
@@ -52,7 +52,7 @@ Drive bağlantısı için Google OAuth yenileme anahtarı gerekir. Tek seferlik 
     - GOOGLE_DRIVE_CLIENT_SECRET
     - GOOGLE_DRIVE_REFRESH_TOKEN
 
-GOOGLE_DRIVE_ROOT_FOLDER_ID isteğe bağlıdır. Boş bırakılırsa otomasyon Google Drive içinde Sunum ERP İçerik Stüdyosu adlı ana klasörü kendisi oluşturur. İlk kurulumda bu alanı boş bırakmak en kolay seçenektir.
+GOOGLE_DRIVE_ROOT_FOLDER_ID isteğe bağlıdır. Boş bırakılırsa otomasyon Google Drive içinde Sunum ERP İçerik Stüdyosu adlı ana klasörü kendisi oluşturur. İlk kurulumda bu alanı boş bırak. Bir klasör kimliği gireceksen bunun bu uygulama tarafından daha önce oluşturulmuş veya uygulamaya erişim verilmiş bir klasör olması gerekir; drive.file kapsamı tüm Drive'ını tarama izni vermez.
 
 drive.file kapsamı, uygulamanın oluşturduğu veya kullanıcı tarafından uygulamayla açılıp paylaşılan dosyalarla sınırlıdır; tüm Drive arşivine genel erişim talep etmez. OAuth yenileme anahtarı kaybolur, iptal edilir veya sona ererse aynı akışla yeniden oluşturup GitHub Secret'ını güncellemek gerekir.
 
@@ -83,4 +83,4 @@ Hiçbir sosyal medya hesabına otomatik paylaşım yapılmaz. Son kontrol ve pay
 
 ## F. Bulut kullanım sınırı
 
-GitHub Free planında özel depolar için aylık 12 USD değerinde dahil Actions compute kullanımı bulunur. Standart 2-core Linux runner dakikası 0,006 USD'dir; kullanım, depodaki diğer Actions işleriyle ortak kotadan düşer. Dahil kullanımın üzerinde ücret doğabileceği için GitHub Billing bölümünde Stop usage when budget limit is reached davranışı olan bir bütçe sınırı ayarla. Böylece içerik üretiminde beklenmeyen ek GitHub ücreti riski azalır.
+GitHub Free planında özel depolar için aylık 12 USD değerinde dahil Actions compute kullanımı bulunur. Standart 2-core Linux runner dakikası 0,006 USD'dir; kullanım, hesabındaki diğer özel depo Actions işleriyle ortak kotadan düşer. 12 USD, standart Linux runner'da yaklaşık 2.000 dakika eder. Ek ücret riskini önlemek için Billing → Budgets and alerts bölümünde bütçe sınırına gelince kullanımı durduran seçeneği aç. Dahil kullanımın üzerinde ücret doğabileceği için GitHub Billing bölümünde Stop usage when budget limit is reached davranışı olan bir bütçe sınırı ayarla. Böylece içerik üretiminde beklenmeyen ek GitHub ücreti riski azalır.
