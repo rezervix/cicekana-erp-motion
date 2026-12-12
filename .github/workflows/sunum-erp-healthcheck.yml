@@ -41,7 +41,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
           ELEVENLABS_VOICE_NAME: ${{ secrets.ELEVENLABS_VOICE_NAME }}
-          SUNUM_ERP_BASE_URL: https://sunumerp.vercel.app
+          SUNUM_ERP_BASE_URL: ${{ secrets.SUNUM_ERP_BASE_URL || 'https://sunumerp.vercel.app' }}
         run: node scripts/content-system/healthcheck-training.mjs
 
       - name: Preserve diagnostic report
