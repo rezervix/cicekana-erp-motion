@@ -12,8 +12,11 @@ async function main() {
   const series = await readJson(seriesPath);
   const episode = series.episodes.find((item) => item.moduleId === moduleId);
   if (!episode) throw new Error("Training episode was not found in training-series.json: " + moduleId);
-  episode.status = "COMPLETED";
+  episode.status = manifest.coverageComplete ? "COMPLETED" : "PARTIAL_REVIEW";
   episode.completedAt = new Date().toISOString();
+  episode.coverageComplete = Boolean(manifest.coverageComplete);
+  episode.inaccessibleRoutes = manifest.inaccessibleRoutes || [];
+  episode.sourceRoutesMissing = manifest.sourceRoutesMissing || [];
   episode.workflowRunUrl = process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID
     ? process.env.GITHUB_SERVER_URL + "/" + process.env.GITHUB_REPOSITORY + "/actions/runs/" + process.env.GITHUB_RUN_ID
     : null;
@@ -25,7 +28,12 @@ async function main() {
     videoTitle: manifest.title,
   };
   await writeJson(seriesPath, series);
-  console.log("Marked episode as COMPLETED:", moduleId);
+  console.log(
+    manifest.coverageComplete
+      ? "Marked episode as COMPLETED:"
+      : "Marked episode as PARTIAL_REVIEW (some source/UI routes could not be captured):",
+    moduleId
+  );
 }
 
 main().catch((error) => {
