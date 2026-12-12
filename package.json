@@ -49,7 +49,10 @@
     "lint": "eslint src && tsc",
     "transcribe": "node scripts/transcribe.mjs",
     "capture": "node scripts/capture-screens.mjs",
-    "render:all": "npx remotion render VideoFactory-16x9 out/video-16x9.mp4 && npx remotion render VideoFactory-1x1 out/video-1x1.mp4 && npx remotion render VideoFactory-9x16 out/video-9x16.mp4"
+    "render:all": "npx remotion render VideoFactory-16x9 out/video-16x9.mp4 && npx remotion render VideoFactory-1x1 out/video-1x1.mp4 && npx remotion render VideoFactory-9x16 out/video-9x16.mp4",
+    "content:sector-research": "node scripts/content-system/sector-research.mjs",
+    "content:reels": "node scripts/content-system/daily-reels.mjs",
+    "content:deliver-training": "node scripts/content-system/deliver-training.mjs"
   },
   "allowScripts": {
     "esbuild": false
