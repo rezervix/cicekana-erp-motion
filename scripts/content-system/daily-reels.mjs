@@ -31,13 +31,15 @@ function validateCreative(creative, expectedFormat, groundedUrls) {
   creative.voiceScenes.forEach((text, index) => {
     assert(typeof text === "string" && text.trim().length >= 8 && text.length <= 520, "Narration scene " + (index + 1) + " is empty or too long.");
   });
+  assert(typeof creative.topic === "string" && creative.topic.length >= 3, "Creative topic is missing.");
+  assert(typeof creative.moduleLabel === "string" && creative.moduleLabel.length >= 2, "Module label is missing.");
   assert(typeof creative.cta === "string" && creative.cta.length >= 4 && creative.cta.length <= 90, "CTA is missing.");
   assert(Array.isArray(creative.sources) && creative.sources.length >= 2, "Creative must cite at least two research sources.");
   creative.sources.forEach((source) => {
     assert(/^https?:\/\//i.test(source.url || ""), "Invalid source URL in " + expectedFormat + " creative.");
     assert(groundedUrls.has(source.url), "Creative cited a URL not returned by Gemini grounding: " + source.url);
   });
-  const combined = [creative.hook, creative.problem, creative.solution, ...(creative.proofPoints || []), creative.cta].join(" ").toLowerCase();
+  const combined = [creative.hook, creative.problem, creative.solution, ...(creative.proofPoints || []), ...(creative.voiceScenes || []), creative.cta, creative.caption, creative.primaryText, creative.headline].join(" ").toLowerCase();
   assert(!/trendyol|hepsiburada|shopify|ar[aâ]s kargo|yurti[cç]i kargo|mng kargo/.test(combined), "Unverified third-party integrations are not allowed in the Reels script.");
   assert(!/garanti eder|%100 verim|sıfır hata|kesinlikle kâr|ciro(nuzu)? ikiye katla/i.test(combined), "Creative contains an absolute or unsupported marketing promise.");
 }
@@ -69,7 +71,7 @@ function makeSrt(voiceScenes, durations) {
   for (let i = 0; i < voiceScenes.length; i++) {
     const duration = durations[i] / 30;
     const start = cursor;
-    const end = cursor + duration;
+    const end = cursor + Math.max(1, duration - 0.45);
     const stamp = (seconds) => {
       const ms = Math.round(seconds * 1000);
       const h = String(Math.floor(ms / 3600000)).padStart(2, "0");
@@ -222,7 +224,7 @@ async function main() {
     temperature: 0.45,
     maxOutputTokens: 10000,
   });
-  const plan = JSON.parse(planning.text);
+  const plan = parseJsonFromModel(planning.text);
   assert(planning.sources.length >= 2, "Gemini did not return enough grounded web sources. No script or voiceover was generated.");
   assert(Array.isArray(plan.creatives) && plan.creatives.length === 2, "Gemini must return two separate Reels creatives.");
   const organic = plan.creatives.find((item) => item.format === "organic");
