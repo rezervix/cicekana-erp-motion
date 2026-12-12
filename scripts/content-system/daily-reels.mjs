@@ -20,7 +20,7 @@ const SCREENSHOT_PATHS = {
   hr: "assets/screenshots/İnsan Kaynakları.png",
 };
 
-function validateCreative(creative, expectedFormat) {
+function validateCreative(creative, expectedFormat, groundedUrls) {
   assert(creative && creative.format === expectedFormat, "Gemini did not return the expected creative format: " + expectedFormat);
   assert(typeof creative.hook === "string" && creative.hook.length >= 8 && creative.hook.length <= 100, expectedFormat + " hook must be 8-100 characters.");
   assert(typeof creative.problem === "string" && creative.problem.length >= 12 && creative.problem.length <= 220, expectedFormat + " problem text is missing or too long.");
@@ -33,11 +33,12 @@ function validateCreative(creative, expectedFormat) {
   });
   assert(typeof creative.cta === "string" && creative.cta.length >= 4 && creative.cta.length <= 90, "CTA is missing.");
   assert(Array.isArray(creative.sources) && creative.sources.length >= 2, "Creative must cite at least two research sources.");
-  creative.sources.forEach((source) => assert(/^https?:\/\//i.test(source.url || ""), "Invalid source URL in " + expectedFormat + " creative."));
+  creative.sources.forEach((source) => {
+    assert(/^https?:\/\//i.test(source.url || ""), "Invalid source URL in " + expectedFormat + " creative.");
+    assert(groundedUrls.has(source.url), "Creative cited a URL not returned by Gemini grounding: " + source.url);
+  });
   const combined = [creative.hook, creative.problem, creative.solution, ...(creative.proofPoints || []), creative.cta].join(" ").toLowerCase();
-  if (/trendyol|hepsiburada|shopify|ar[aâ]s kargo|yurti[cç]i kargo|mng kargo/.test(combined)) {
-    assert(creative.sources.some((source) => /api|developer|entegrasyon/i.test(source.title || "")), "Creative appears to claim a third-party integration without provider-specific proof.");
-  }
+  assert(!/trendyol|hepsiburada|shopify|ar[aâ]s kargo|yurti[cç]i kargo|mng kargo/.test(combined), "Unverified third-party integrations are not allowed in the Reels script.");
   assert(!/garanti eder|%100 verim|sıfır hata|kesinlikle kâr|ciro(nuzu)? ikiye katla/i.test(combined), "Creative contains an absolute or unsupported marketing promise.");
 }
 
@@ -222,14 +223,19 @@ async function main() {
     maxOutputTokens: 10000,
   });
   const plan = JSON.parse(planning.text);
+  assert(planning.sources.length >= 2, "Gemini did not return enough grounded web sources. No script or voiceover was generated.");
   assert(Array.isArray(plan.creatives) && plan.creatives.length === 2, "Gemini must return two separate Reels creatives.");
   const organic = plan.creatives.find((item) => item.format === "organic");
   const paid = plan.creatives.find((item) => item.format === "paid");
   assert(organic && paid, "Missing organic or paid creative.");
-  validateCreative(organic, "organic");
-  validateCreative(paid, "paid");
+  const groundedUrls = new Set(planning.sources.map((source) => source.url));
+  validateCreative(organic, "organic", groundedUrls);
+  validateCreative(paid, "paid", groundedUrls);
 
   const allTexts = [...organic.voiceScenes, ...paid.voiceScenes];
+  const spokenCharacters = allTexts.reduce((sum, text) => sum + String(text).replace(/\[[^\]]+\]/g, "").length, 0);
+  const estimatedSeconds = spokenCharacters / 15.5;
+  assert(estimatedSeconds >= 22 && estimatedSeconds <= 43, "Combined narration estimate is " + estimatedSeconds.toFixed(1) + " sec; rewrite before spending ElevenLabs credits.");
   const usageBefore = await preflightCharacters(allTexts);
   const voiceProfile = await resolveVoiceProfile();
   const finalUsage = await getElevenLabsUsage();
