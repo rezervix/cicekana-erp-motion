@@ -25,7 +25,7 @@
     "longTraining": {
       "day": "sunday",
       "readyBy": "08:30",
-      "startAt": "00:30"
+      "startAt": "manual"
     }
   },
   "reels": {
