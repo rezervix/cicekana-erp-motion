@@ -24,6 +24,7 @@ async function main() {
     { path: "out/training/subtitles.srt", mimeType: "application/x-subrip" },
     { path: "out/training/module-manifest.json", mimeType: "application/json" },
     { path: "out/training/source-report.md", mimeType: "text/markdown" },
+    { path: "out/training/capture-report.md", mimeType: "text/markdown" },
     { path: "out/training/discovery.json", mimeType: "application/json" },
     { path: "out/training/captures.json", mimeType: "application/json" },
     { path: "out/training/narration.json", mimeType: "application/json" },
