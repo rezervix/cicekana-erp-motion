@@ -369,6 +369,8 @@ async function main() {
       const nestedSource = await collectSourceBundle(nestedFile);
       nestedPages.push({
         ...nested,
+        adminOnly: item.adminOnly,
+        devOnly: item.devOnly,
         sourcePageFound: true,
         source: nestedSource,
       });
