@@ -97,6 +97,7 @@ function buildPrompt(discovery, capture, claims, usage) {
     sourceTabs: page.sourceEvidence?.tabs || [],
     sourceModalTitles: page.sourceEvidence?.modalTitles || [],
     sourceModalTriggers: page.sourceEvidence?.modalTriggers || [],
+    sourceWorkflowHandlers: (page.sourceEvidence?.workflowEvidence || []).slice(0, 24),
     sourceFiles: (page.sourceEvidence?.sourceFiles || []).slice(0, 35),
     visibleFormFields: page.facts?.formFields || [],
     buttons: (page.facts?.buttons || []).slice(0, 45),
@@ -133,7 +134,7 @@ function buildPrompt(discovery, capture, claims, usage) {
         title: "Eğitim bölümü başlığı",
         subtitle: "Kısa açıklama",
         badge: "Kısa kategori etiketi",
-        narration: "Yaklaşık 75-130 kelimelik, ilgili sayfa ve bütün yakalanmış sekme/modalları kapsayan seslendirme",
+        narration: "Yaklaşık 130-220 kelimelik; sayfa, tüm yakalanmış sekmeler/modallar/formlar ve kaynakla doğrulanabilen iş akışlarını adım adım açıklayan seslendirme",
       }],
       outro: {
         headline: "Kapanış başlığı",
