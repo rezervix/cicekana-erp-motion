@@ -21,6 +21,7 @@ async function check(name, operation) {
 await check("Gemini API key and configured model", async () => {
   const result = await generateGroundedJson("Return exactly: OK", {
     googleSearch: false, temperature: 0, maxOutputTokens: 1024,
+    thinkingConfig: { thinkingLevel: "low" },
     system: "Return only the exact word OK."
   });
   if (!result.text) throw new Error("Gemini returned no text. finishReason=" + (result.finishReason || "unknown") + "; model=" + result.model + ".");
