@@ -1,6 +1,6 @@
 # Sunum ERP Automated Content Studio
 
-Bu repo, Sunum ERP için tek seferlik render projesinden sürekli çalışan içerik üretim sistemine dönüştürülmektedir. Geçerli ürün kaynağı rezarvix/sunumerp reposudur; eski Çiçekana ERP bilgi belgesi kullanılmaz.
+Bu repo, Sunum ERP için tek seferlik render projesinden sürekli çalışan içerik üretim sistemine dönüştürülmektedir. Geçerli ürün kaynağı rezervix/sunumerp reposudur; eski Çiçekana ERP bilgi belgesi kullanılmaz.
 
 ## Üretim takvimi (Europe/Istanbul)
 
