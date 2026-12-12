@@ -56,7 +56,11 @@
         "/dashboard/customers",
         "/dashboard/leads",
         "/dashboard/cargo"
-      ]
+      ],
+      "sidebarCategoryId": "satis",
+      "automation": "sunum-erp-module-training.yml",
+      "captureMode": "read-only-demo",
+      "narrationMode": "Gemini evidence-based script + ElevenLabs voice synthesis"
     },
     {
       "order": 3,
@@ -70,7 +74,11 @@
         "/dashboard/satinalma",
         "/dashboard/omnichannel",
         "/dashboard/stok-ai"
-      ]
+      ],
+      "sidebarCategoryId": "stok",
+      "automation": "sunum-erp-module-training.yml",
+      "captureMode": "read-only-demo",
+      "narrationMode": "Gemini evidence-based script + ElevenLabs voice synthesis"
     },
     {
       "order": 4,
@@ -85,7 +93,11 @@
         "/dashboard/personel-denetim/gun-sonu",
         "/dashboard/personel-denetim/musteri-talepleri",
         "/dashboard/files"
-      ]
+      ],
+      "sidebarCategoryId": "proje",
+      "automation": "sunum-erp-module-training.yml",
+      "captureMode": "read-only-demo",
+      "narrationMode": "Gemini evidence-based script + ElevenLabs voice synthesis"
     },
     {
       "order": 5,
@@ -98,7 +110,11 @@
         "/dashboard/icerik-takvimi",
         "/dashboard/ajans-kutuphanesi",
         "/dashboard/icerik-magazasi"
-      ]
+      ],
+      "sidebarCategoryId": "pazarlama",
+      "automation": "sunum-erp-module-training.yml",
+      "captureMode": "read-only-demo",
+      "narrationMode": "Gemini evidence-based script + ElevenLabs voice synthesis"
     },
     {
       "order": 6,
@@ -109,7 +125,11 @@
       "routes": [
         "/dashboard/finance",
         "/dashboard/hesaplama-araci"
-      ]
+      ],
+      "sidebarCategoryId": "finans",
+      "automation": "sunum-erp-module-training.yml",
+      "captureMode": "read-only-demo",
+      "narrationMode": "Gemini evidence-based script + ElevenLabs voice synthesis"
     },
     {
       "order": 7,
@@ -120,7 +140,11 @@
       "routes": [
         "/dashboard/hr",
         "/dashboard/personel-talepleri"
-      ]
+      ],
+      "sidebarCategoryId": "ik",
+      "automation": "sunum-erp-module-training.yml",
+      "captureMode": "read-only-demo",
+      "narrationMode": "Gemini evidence-based script + ElevenLabs voice synthesis"
     },
     {
       "order": 8,
@@ -132,7 +156,11 @@
         "/dashboard/chat",
         "/dashboard/announcements",
         "/dashboard/sss"
-      ]
+      ],
+      "sidebarCategoryId": "iletisim",
+      "automation": "sunum-erp-module-training.yml",
+      "captureMode": "read-only-demo",
+      "narrationMode": "Gemini evidence-based script + ElevenLabs voice synthesis"
     },
     {
       "order": 9,
@@ -148,18 +176,53 @@
         "/dashboard/developer-console",
         "/dashboard/settings"
       ],
-      "notes": "Admin/developer-only pages are included only when the authenticated demo account has permission. Logout is excluded."
+      "notes": "Admin/developer-only pages are included only when the authenticated demo account has permission. Logout is excluded.",
+      "sidebarCategoryId": "sistem",
+      "automation": "sunum-erp-module-training.yml",
+      "captureMode": "read-only-demo",
+      "narrationMode": "Gemini evidence-based script + ElevenLabs voice synthesis"
     }
   ],
   "futureEpisodeProductionPipeline": [
-    "Read the latest sidebar category and all child links from the current Sunum ERP source repository.",
-    "Inspect every route's source code, tabs, modals, nested drawers and workflows.",
-    "Use Playwright in the authenticated demo session to capture every meaningful real UI state without modifying business data.",
-    "Compare source implementation with live demo behaviour; flag unsupported or demo-only behaviour.",
-    "Generate a complete Turkish training outline and narration with evidence references.",
-    "Generate narration audio through ElevenLabs using the saved voice profile after quota preflight.",
-    "Generate modular Remotion scene JSON and render a white-background master course.",
-    "Validate video, audio, captions, scene coverage and demo claims.",
-    "Deliver video, chapters, subtitles, source report and course files to Google Drive."
-  ]
+    "Check out the latest public rezervix/sunumerp main branch into the GitHub Actions runner.",
+    "Parse the live sidebar category and discover page routes, nested pages and imported UI components from the current source code.",
+    "Use an authenticated demo session and read-only Playwright browsing to capture page states, scroll positions, tabs and source-verified modal/panel openers.",
+    "Compare captured interface labels and content with source evidence; record unavailable pages and coverage gaps.",
+    "Generate one complete Turkish training section for every successfully captured page, preserving all captured tabs, modal states and route coverage.",
+    "Run ElevenLabs quota preflight, synthesize the Turkish voiceover clips and create subtitle/script files.",
+    "Assemble a Remotion VideoFactory project with one scene per route and all captured UI states.",
+    "Render and validate the MP4, audio, subtitles, manifest and capture report.",
+    "Optionally upload the video and supporting course package to Google Drive; always retain the GitHub Actions artifact as backup.",
+    "Mark the episode complete in the series registry only after a successful video render."
+  ],
+  "productionEngine": {
+    "workflow": ".github/workflows/sunum-erp-module-training.yml",
+    "productSourceRepository": "https://github.com/rezervix/sunumerp",
+    "sourceCheckoutDirectory": "sunumerp-source",
+    "demoBaseUrl": "https://sunumerp.vercel.app",
+    "discovery": "TypeScript AST reads current sidebar categories, page routes, local imports, visible tab/modal labels and safe state-only openers.",
+    "capture": "Playwright Chromium opens the public demo session, verifies auth, blocks all non-GET requests, captures page states, scrolls, tabs and source-verified state-only modals.",
+    "narration": "Gemini generates Turkish teaching narration from source and captured DOM evidence; ElevenLabs synthesizes the selected voice after live quota preflight.",
+    "rendering": "Remotion VideoFactory using the SunumERPModuleTraining composition and evidence-backed screenshots.",
+    "delivery": "GitHub Actions artifact; optional Google Drive OAuth upload.",
+    "schedule": "Sunday 00:30 Europe/Istanbul",
+    "requiredGithubSecrets": [
+      "GEMINI_API_KEY",
+      "ELEVENLABS_API_KEY"
+    ],
+    "optionalGithubSecrets": [
+      "GEMINI_MODEL",
+      "ELEVENLABS_VOICE_ID",
+      "GOOGLE_DRIVE_CLIENT_ID",
+      "GOOGLE_DRIVE_CLIENT_SECRET",
+      "GOOGLE_DRIVE_REFRESH_TOKEN",
+      "GOOGLE_DRIVE_ROOT_FOLDER_ID"
+    ],
+    "safeguards": [
+      "No automatic social publishing",
+      "No form submissions or business-data mutations during capture",
+      "Unavailable routes recorded in a coverage report",
+      "Demo metrics must never be presented as real customer results"
+    ]
+  }
 }
