@@ -10,9 +10,9 @@ const TRAINING_DIR_FOR_REPORT = path.join(ROOT, "out/training");
 const SCREEN_ROOT = path.join(ROOT, "public/screens/training");
 const BASE_URL = (process.env.SUNUM_ERP_BASE_URL || "https://sunumerp.vercel.app").replace(/\/+$/, "");
 const VIEWPORT = { width: 1920, height: 1080 };
-const MAX_TABS_PER_ROUTE = Number(process.env.TRAINING_MAX_TABS_PER_ROUTE || 24);
-const MAX_MODAL_OPENERS_PER_ROUTE = Number(process.env.TRAINING_MAX_MODAL_OPENERS_PER_ROUTE || 40);
-const MAX_SCROLL_STATES_PER_ROUTE = Number(process.env.TRAINING_MAX_SCROLL_STATES_PER_ROUTE || 5);
+const MAX_TABS_PER_ROUTE = Number(process.env.TRAINING_MAX_TABS_PER_ROUTE || 64);
+const MAX_MODAL_OPENERS_PER_ROUTE = Number(process.env.TRAINING_MAX_MODAL_OPENERS_PER_ROUTE || 100);
+const MAX_SCROLL_STATES_PER_ROUTE = Number(process.env.TRAINING_MAX_SCROLL_STATES_PER_ROUTE || 6);
 const PAGE_TIMEOUT = Number(process.env.TRAINING_PAGE_TIMEOUT_MS || 35000);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -265,7 +265,8 @@ async function main() {
         const candidate = page.getByRole("button", { name: label, exact: false }).first();
         if (!(await candidate.isVisible().catch(() => false))) continue;
         const beforeDialogs = await page.locator('[role="dialog"],[role="alertdialog"]').count().catch(() => 0);
-        await candidate.click({ timeout: 5000 }).catch(() => null);
+        const didClick = await candidate.click({ timeout: 5000 }).then(() => true).catch(() => false);
+        if (!didClick) continue;
         await sleep(450);
         const dialog = page.locator('[role="dialog"]:visible,[role="alertdialog"]:visible').first();
         const dialogVisible = await dialog.isVisible().catch(() => false);
@@ -297,14 +298,18 @@ async function main() {
           );
         } else {
           const afterDialogs = await page.locator('[role="dialog"],[role="alertdialog"]').count().catch(() => 0);
-          if (afterDialogs > beforeDialogs) {
-            await saveScreenshot(
-              page, episodeId, safeRouteKey, "panel-" + (i + 1) + "-" + safeSlug(label),
-              "Panel: " + label,
-              (await collectPageFacts(page)).bodyText.slice(0, 320),
-              captureItems, "panel"
-            );
-          }
+          const bodyText = normalize(await page.locator("body").innerText().catch(() => ""));
+          const visibleFields = await collectPageFacts(page).then((value) => value.formFields || []).catch(() => []);
+          const fieldSummary = visibleFields.length
+            ? " | Görünen alanlar: " + JSON.stringify(visibleFields.slice(-24))
+            : "";
+          await saveScreenshot(
+            page, episodeId, safeRouteKey, "panel-" + (i + 1) + "-" + safeSlug(label),
+            (afterDialogs > beforeDialogs ? "Pencere / Panel: " : "Açılan arayüz durumu: ") + label,
+            (bodyText.slice(-520) + fieldSummary).slice(0, 900),
+            captureItems,
+            afterDialogs > beforeDialogs ? "modal" : "panel"
+          );
         }
         await page.keyboard.press("Escape").catch(() => {});
         await sleep(180);
@@ -314,7 +319,7 @@ async function main() {
       const childLinks = (facts.links || [])
         .filter((link) => link.href.startsWith(route.replace(/\/$/, "") + "/"))
         .filter((link) => !/\b(delete|remove|logout|sil|cikis)\b/i.test(link.href + " " + link.label))
-        .slice(0, 4);
+        .slice(0, 20);
       for (let i = 0; i < childLinks.length; i++) {
         const childUrl = new URL(childLinks[i].href, BASE_URL);
         if (childUrl.origin !== new URL(BASE_URL).origin) continue;
