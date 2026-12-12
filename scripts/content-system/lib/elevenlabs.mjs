@@ -44,19 +44,26 @@ async function findVoiceId() {
   if (configured && configured.trim()) return configured.trim();
 
   const exactName = process.env.ELEVENLABS_VOICE_NAME || DEFAULT_VOICE_NAME;
-  let page = 0;
+  let nextPageToken = null;
   const matches = [];
-  while (page < 5) {
-    const response = await api("/v2/voices?page_size=100&page=" + page);
+  let pageCount = 0;
+
+  while (pageCount < 20) {
+    const query = new URLSearchParams({ page_size: "100" });
+    if (nextPageToken) query.set("next_page_token", nextPageToken);
+    const response = await api("/v2/voices?" + query.toString());
     const data = await response.json();
     const voices = Array.isArray(data.voices) ? data.voices : [];
+
     for (const voice of voices) {
       if (String(voice.name || "").trim().toLocaleLowerCase("tr-TR") === exactName.toLocaleLowerCase("tr-TR")) {
         matches.push(voice);
       }
     }
-    if (!data.has_more || voices.length === 0) break;
-    page++;
+
+    if (!data.has_more || !data.next_page_token || voices.length === 0) break;
+    nextPageToken = data.next_page_token;
+    pageCount++;
   }
 
   if (matches.length === 0) {
