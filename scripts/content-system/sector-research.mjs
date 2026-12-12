@@ -1,0 +1,55 @@
+import path from "node:path";
+import { generateGroundedJson } from "./lib/gemini.mjs";
+import { readJson, writeJson, ensureDir, safeSlug, nowIsoInTimezone } from "./lib/common.mjs";
+
+const ROOT = process.cwd();
+const candidates = [
+  { id: "wholesale-distribution", name: "Toptan ticaret, distribütörler ve bölgesel toptancılar", codeFit: 9.5, fitEvidence: ["Stok kartları, lot/seri, maliyet katmanları, çoklu depo, WMS, satın alma, ROP, tedarikçi, depo transferi"] },
+  { id: "warehouse-ecommerce", name: "Kendi deposu olan e-ticaret markaları ve çok kanallı satıcılar", codeFit: 8.5, fitEvidence: ["Stok, satın alma, WMS, omnichannel sipariş, iade/RMA, stok rezervasyonu; sağlayıcı API bağlantıları canlı olarak henüz doğrulanmadı"] },
+  { id: "agencies-services", name: "Reklam ajansları ve proje bazlı hizmet işletmeleri", codeFit: 8.2, fitEvidence: ["CRM, lead, proje, görev, personel, içerik takvimi, sosyal medya, finans"] },
+  { id: "hospitality-hotels", name: "Otel, pansiyon ve konaklama işletmeleri", codeFit: 6.5, fitEvidence: ["Turizm/hospitality modül ekranları ve demo akışları var; production PMS/KBS/kanal entegrasyonlarının kapsamı ayrıca teyit edilmeli"] },
+  { id: "tourism-rentacar", name: "Tur operatörleri ve rent-a-car işletmeleri", codeFit: 7.0, fitEvidence: ["Turizm dashboard, tur planlama, araç/fleet, rezervasyon ve operasyon tanıtım modülleri; gerçek entegrasyonlar ve yasal akışlar ayrıca doğrulanmalı"] },
+];
+
+const claims = await readJson(path.join(ROOT, "content-system/knowledge/product-claims.json"));
+const prompt = [
+  "Türkiye pazarı için Sunum ERP'nin ilk satış nişini seçmeye yönelik kapsamlı, güncel ve kaynaklı bir araştırma yap.",
+  "Bugünün tarihi: " + nowIsoInTimezone("Europe/Istanbul") + " (Europe/Istanbul). Pazar verilerinde yayın tarihi ile verinin kapsadığı dönemi ayrı ayrı belirt.",
+  "Sunum ERP'nin en güncel yazılım kaynağı rezarvix/sunumerp deposudur. Eski Çiçekana ERP ürün bilgi belgesini kaynak alma.",
+  "Aday sektörler:",
+  JSON.stringify(candidates, null, 2),
+  "Ürünün doğrulanmış alanları:",
+  JSON.stringify(claims.verifiedAreas, null, 2),
+  "Engellenen/teyitsiz iddialar:",
+  JSON.stringify(claims.blockedClaims, null, 2),
+  "Şu konuları sektör başına araştır: Türkiye'deki işletme sayısı ve segment dağılımı; müşteri problemlerinin somut kanıtı; problem sıklığı ve maddi etkisi; mevcut yazılım alternatifleri ve rekabet; işletmenin yazılıma ödeme gücü veya ödeme davranışı için kanıtlar; satış döngüsünün tahmini ve satın alma karar vericisi; Türkiye'de ulaşılabilir müşteri kanalları ve Instagram/Meta içerik potansiyeli; Sunum ERP'nin hazır olan özellikleri ve satış öncesi kapatılması gereken ürün boşlukları.",
+  "Tercihen Ticaret Bakanlığı, TÜİK, TOBB, KOSGEB, sektör birlikleri, resmî entegrasyon dokümanları, güvenilir araştırma şirketleri ve doğrudan müşteri yorumları kullan. Reddit/forum/şikayet içeriklerini yalnızca nitel bulgu olarak kullan; örneklem temsiliyetini abartma.",
+  "Her somut pazar iddiası için URL, kaynak başlığı, yayın tarihi (bulunamazsa null) ve verinin ait olduğu dönem/ölçüm açıklaması ver. Aynı kaynağın yayın tarihini olay/veri tarihi yerine yazma. Kaynakları uydurma.",
+  "Her sektör için 0-10 puanları üret: painUrgency, abilityToPay, competitiveWhitespace (10 = daha iyi boşluk/farklılaşma), timeToFirstSale (10 = daha kısa satış), reachableOnMeta. codeFit puanı verdiğim kod eşleşme seviyesinden türet ama 10 üzerinden 10 vermek zorunda değilsin. Her puanı kaynak veya açık çıkarımla gerekçelendir.",
+  "Hızlı satış hedefi için ağırlıklı skor: codeFit 30%, painUrgency 20%, abilityToPay 15%, competitiveWhitespace 15%, timeToFirstSale 15%, reachableOnMeta 5%. Ağırlıkları aşikâr biçimde hesapla. Eksik kanıt varsa confidence düşür; sayısal veriyi tahmin diye işaretle.",
+  "Sonuçta sadece 'en büyük pazar'ı değil, Sunum ERP'nin bugün güçlü olduğu ve ilk 1-3 müşteriyi gerçekçi biçimde kapatabileceği alt segmenti seç. Tek bir ilk hedef, bir yedek hedef, gerekçe, olmazsa olmaz ürün boşlukları, 30 günlük kanıtlama planı ve ilk 10 Reels müşteri problemi üret.",
+  "Çıktıyı yalnızca geçerli JSON olarak ver. Şema: {executiveSummary:string, marketContext:string, sectors:[{id:string,name:string,codeFit:number,painUrgency:number,abilityToPay:number,competitiveWhitespace:number,timeToFirstSale:number,reachableOnMeta:number,weightedScore:number,confidence:'high'|'medium'|'low',targetSubsegment:string,buyer:string,painPoints:string[],productFit:string[],productGaps:string[],competitors:[{name:string,positioning:string,evidenceUrl:string}],salesMotion:string,metaAngles:string[],scoreRationale:string,sources:[{title:string,url:string,publishedAt:string|null,dataPeriod:string,claim:string}]}],primaryTarget:{sectorId:string,subsegment:string,why:string,firstOffer:string,firstBuyer:string},secondaryTarget:{sectorId:string,why:string},productRisks:string[],30DayValidationPlan:[{week:number,actions:string[],successCriteria:string[]}],firstReelsProblems:[{problem:string,hookIdea:string,format:'organic'|'paid',reason:string}],openQuestions:string[] }",
+].join("\n\n");
+
+const result = await generateGroundedJson(prompt, { temperature: 0.2, maxOutputTokens: 16000 });
+let json;
+try { json = JSON.parse(result.text); } catch {
+  const { parseJsonFromModel } = await import("./lib/common.mjs");
+  json = parseJsonFromModel(result.text);
+}
+json.researchMeta = {
+  generatedAt: nowIsoInTimezone("Europe/Istanbul"),
+  model: result.model,
+  groundingSources: result.sources,
+  searchQueries: result.searchQueries,
+  tokenUsage: result.usage,
+  candidateList: candidates,
+};
+const outputDir = path.join(ROOT, "content-system/research");
+await ensureDir(outputDir);
+const outputPath = path.join(outputDir, "sector-selection-research.json");
+await writeJson(outputPath, json);
+console.log("Sector research report saved:", outputPath);
+console.log("Recommended primary target:", json.primaryTarget && json.primaryTarget.sectorId);
+console.log("Gemini model:", result.model, "| grounded source links:", result.sources.length);
+console.log("Review the scored evidence and product gaps before changing production.json selectedSector.");
