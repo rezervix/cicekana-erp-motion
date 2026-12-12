@@ -73,6 +73,8 @@ GitHub'da şu adresi aç: https://github.com/rezervix/cicekana-erp-motion/settin
 
 ## E. İlk çalıştırma sırası
 
+İlk sektör araştırmasını başlatmak için şimdilik yalnızca GEMINI_API_KEY gerekir. Mevcut 28 dakikalık eğitim videosunu Drive'a göndermek için Google Drive OAuth bilgileri gerekir. Günlük Reels üretimi ise Gemini, ElevenLabs ve Drive bağlantılarının üçünü de ister.
+
 1. GitHub Actions → Sunum ERP Turkey Sector Research → Run workflow. Bu adım yalnızca Gemini API anahtarını kullanır ve Türkiye'de ilk satış için aday sektörleri karşılaştıran kaynaklı raporu üretir.
 2. Çalışma bitince SunumERP-Turkey-Sector-Research artifact'ını indirip raporu incele. İlk hedef sektörü sen belirle.
 3. GitHub Actions → Approve Sunum ERP First Target Sector workflow'unu aç; rapordaki seçtiğin sector_id değerini girip çalıştır. Bu onay verilmeden günlük Reels üretimi başlamaz.
