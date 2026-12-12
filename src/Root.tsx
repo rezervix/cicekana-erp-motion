@@ -125,6 +125,17 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
+        id="SunumERPModuleTraining"
+        component={VideoFactory}
+        durationInFrames={genelMasterFrames}
+        fps={GENEL_MASTER_PROJECT.meta.fps}
+        width={1920}
+        height={1080}
+        schema={factorySchema}
+        defaultProps={{ project: GENEL_MASTER_PROJECT }}
+        calculateMetadata={calculateVideoFactoryMetadata}
+      />
+      <Composition
         id="SunumERPGenelYouTube"
         component={VideoFactory}
         durationInFrames={genelMasterFrames}
