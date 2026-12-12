@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "timezone": "Europe/Istanbul",
+  "brand": {
+    "name": "Sunum ERP",
+    "market": "Türkiye",
+    "language": "tr-TR",
+    "publishingMode": "manual"
+  },
+  "schedule": {
+    "reels": {
+      "days": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+      ],
+      "organicPerDay": 1,
+      "paidPerDay": 1,
+      "readyBy": "08:30",
+      "startAt": "02:00"
+    },
+    "longTraining": {
+      "day": "sunday",
+      "readyBy": "08:30",
+      "startAt": "00:30"
+    }
+  },
+  "reels": {
+    "aspectRatio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "targetDurationSeconds": {
+      "min": 20,
+      "max": 45,
+      "preferred": 35
+    },
+    "outputs": [
+      "organic",
+      "paid"
+    ],
+    "includeCaptions": true,
+    "includeCover": true
+  },
+  "organicStrategy": {
+    "primaryGoal": "qualified_followers",
+    "secondaryGoal": "story_link_clicks",
+    "ctaStyle": "follow_or_save"
+  },
+  "paidStrategy": {
+    "primaryGoal": "qualified_demo_interest",
+    "ctaStyle": "demo_or_website"
+  },
+  "voice": {
+    "provider": "elevenlabs",
+    "name": "Mustafa Silici - Energetic Commercial",
+    "model": "eleven_v4",
+    "language": "tr",
+    "stability": 0.5,
+    "similarityBoost": 0.75,
+    "cloneStrength": 0.25,
+    "cloneStrengthOnlyForV4TunedPVC": true
+  },
+  "ai": {
+    "provider": "google-gemini",
+    "defaultModel": "gemini-3.8-flash",
+    "researchGrounding": "google_search",
+    "maxResearchSourcesPerVideo": 5
+  },
+  "sectorFocus": {
+    "status": "PENDING_RESEARCH",
+    "selectedSector": null,
+    "candidateSectors": [
+      "toptan-ticaret-ve-distributorler",
+      "stoklu-e-ticaret",
+      "reklam-ve-hizmet-ajanslari",
+      "otel-konaklama",
+      "turizm-ve-rent-a-car"
+    ]
+  },
+  "delivery": {
+    "provider": "google-drive",
+    "rootFolderName": "Sunum ERP İçerik Stüdyosu",
+    "structure": [
+      "01-Uzun-Egitim",
+      "02-Reels",
+      "03-Reels/Organik",
+      "03-Reels/Meta-Reklam",
+      "04-Senaryolar-ve-Metinler",
+      "05-Kaynak-ve-Kalite-Raporlari"
+    ]
+  },
+  "safety": {
+    "requireGroundedProductClaims": true,
+    "blockUnverifiedIntegrations": true,
+    "blockAutoPublishing": true,
+    "failOnMissingSources": true,
+    "failOnMissingVoiceover": true,
+    "failOnRenderValidation": true
+  }
+}
