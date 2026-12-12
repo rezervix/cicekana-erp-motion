@@ -1,17 +1,13 @@
-name: Sunum ERP Weekly Training Render
+name: Sunum ERP Long Training Render
 
 on:
   workflow_dispatch:
-  schedule:
-    # Sunday 00:30, Türkiye time. Start early so the final video is ready for review in the morning.
-    - cron: "30 0 * * 0"
-      timezone: "Europe/Istanbul"
 
 permissions:
   contents: read
 
 concurrency:
-  group: sunum-erp-weekly-training
+  group: sunum-erp-training
   cancel-in-progress: false
 
 jobs:
