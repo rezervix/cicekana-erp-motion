@@ -57,6 +57,11 @@ jobs:
           node --check scripts/content-system/deliver-module-training.mjs
           node --check scripts/content-system/complete-training-module.mjs
 
+      - name: Install FFmpeg media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
       - name: Install Chromium for read-only demo capture
         run: npx playwright install --with-deps chromium
 
@@ -81,9 +86,9 @@ jobs:
         if: steps.discover.outputs.render == 'true'
         env:
           SUNUM_ERP_BASE_URL: https://sunumerp.vercel.app
-          TRAINING_MAX_TABS_PER_ROUTE: "16"
-          TRAINING_MAX_MODAL_OPENERS_PER_ROUTE: "8"
-          TRAINING_MAX_SCROLL_STATES_PER_ROUTE: "3"
+          TRAINING_MAX_TABS_PER_ROUTE: "24"
+          TRAINING_MAX_MODAL_OPENERS_PER_ROUTE: "40"
+          TRAINING_MAX_SCROLL_STATES_PER_ROUTE: "5"
         run: npm run content:training:capture
 
       - name: Generate evidence-based Turkish course and narration audio
@@ -163,7 +168,7 @@ jobs:
           GOOGLE_DRIVE_ROOT_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID }}
         run: node scripts/content-system/deliver-module-training.mjs "${{ steps.render.outputs.video_path }}"
 
-      - name: Mark this episode complete in the series registry
+      - name: Mark this episode complete or partial in the series registry
         if: steps.discover.outputs.render == 'true' && steps.render.outcome == 'success'
         env:
           TRAINING_MODULE_ID: ${{ steps.discover.outputs.module_id }}
