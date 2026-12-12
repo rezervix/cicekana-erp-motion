@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "fps": 30,
+    "voiceoverFile": "",
+    "musicFile": "assets/audio/v4/music/bg_tech_full.mp3",
+    "musicVolume": 0.055,
+    "backdrop": "light",
+    "accentColor": "#1267E6",
+    "transitionDurationFrames": 15,
+    "logoFile": "assets/logo/cicekana-erp-logo.png",
+    "title": "Sunum ERP Genel Modülü — Bölüm 6: Uçtan Uca Senaryo ve Kapanış"
+  },
+  "scenes": [
+    {
+      "id": "S38-uctan-uca-senaryo",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1671,
+      "transition": "crossZoom",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S38 — Uçtan Uca Gerçek Senaryo Bir Müşteri Kampanyasının 5 Adımlı Akışı.mp3",
+      "badge": "UÇTAN UCA GERÇEK İŞ AKIŞI",
+      "title": "Tek Müşteri Kampanyasında 5 Modülün Kusursuz Senkronu",
+      "subtitle": "Özet Kontrolü → Takvim & Dış RSVP → Wiki Tutanak → Görev & Gantt → Canlı Sunum",
+      "screenshot": "screens/genel/01-genel-gosterge-paneli-ozet.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com",
+      "steps": [
+        {
+          "screenshot": "screens/genel/01-genel-gosterge-paneli-ozet.png",
+          "label": "1. Adım · Gösterge Paneli (Sabah Kontrolü)",
+          "detail": "Şube cirosu, gider oranı ve sektörel özetlerle güne hızlı başlangıç.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.36,
+            "scale": 1.12
+          },
+          "tilt": 0,
+          "weight": 0.9
+        },
+        {
+          "screenshot": "screens/genel/13-takvim-etkinlik-detay-rsvp-gundem.png",
+          "label": "2. Adım · Takvim & Dış Katılımcı RSVP Onayı",
+          "detail": "Müsait odaya toplantı planlama, dış RSVP onayı ve tek tıkla tutanak başlatma.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.24
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/39-notlar-kurumsal-wiki-ana-ekran.png",
+          "label": "3. Adım · Notlar & Kurumsal Wiki (Tutanak + PDF)",
+          "detail": "Ziraat Bankası kaydına bağlı v5 sürüm kontrollü toplantı notu ve brifing PDF'i.",
+          "focus": {
+            "x": 0.65,
+            "y": 0.5,
+            "scale": 1.18
+          },
+          "tilt": 0,
+          "weight": 1
+        },
+        {
+          "screenshot": "screens/genel/44-notlar-goreve-donustur-modali.png",
+          "label": "4. Adım · Kontrol Listesinden Göreve & Gantt Kritik Yol",
+          "detail": "Müşteri ve takipçilerle tek tık görev üretimi; Kanban & Gantt üzerinden teslim.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.26
+          },
+          "tilt": 0,
+          "weight": 1
+        },
+        {
+          "screenshot": "screens/genel/28-yapilacaklar-gantt-kritik-yol.png",
+          "label": "4b. Adım · Gantt Kritik Yol & Zaman Takibi",
+          "detail": "Bağımlı görev zincirinde kritik adımların zamanında ve bütçe içinde tamamlanması.",
+          "focus": {
+            "x": 0.44,
+            "y": 0.65,
+            "scale": 1.24
+          },
+          "tilt": 0,
+          "weight": 0.9
+        },
+        {
+          "screenshot": "screens/genel/52-beyaz-tahta-proje-panosu-tuval.png",
+          "label": "5. Adım · Akıllı Beyaz Tahta & Canlı Sunum Modu",
+          "detail": "Tüm canlı ERP görevleri ve bütçeyi tek panoda toplayıp doğrudan yönetime sunma.",
+          "focus": {
+            "x": 0.48,
+            "y": 0.52,
+            "scale": 1.08
+          },
+          "tilt": 0,
+          "weight": 1
+        },
+        {
+          "screenshot": "screens/genel/58-beyaz-tahta-sunum-modu.png",
+          "label": "Sonuç: Sıfır Veri Tekrarı, Tam Operasyonel Kontrol",
+          "detail": "Tek bir veri iki kez girilmez, tek bir karar havada kalmaz.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.54,
+            "scale": 1.06
+          },
+          "tilt": -1.5,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S39-kazanimlar-metrikler",
+      "type": "MetricsCounterScene",
+      "durationFrames": 565,
+      "transition": "blurSlide",
+      "sfx": "ping",
+      "voiceoverFile": "audio/genel/S39 — Genel Modülünün İşletmeye Kazandırdığı Bütünlük.mp3",
+      "badge": "TEK PLATFORMDA TAM KONTROL",
+      "title": "Sunum ERP Genel Modülü Rakamlarla",
+      "subtitle": "Günlük kurumsal operasyonun tamamını birbirine bağlayan doğrulanmış mimari.",
+      "metrics": [
+        {
+          "value": 5,
+          "label": "Bütünleşik Çalışma Alanı"
+        },
+        {
+          "value": 12,
+          "label": "Otomatik Takvim Senkron Modülü"
+        },
+        {
+          "value": 19,
+          "label": "Bağlanabilir ERP Kayıt Türü"
+        },
+        {
+          "value": 24,
+          "label": "Hazır Beyaz Tahta Şablonu"
+        }
+      ]
+    },
+    {
+      "id": "S40-kapanis-cta",
+      "type": "BrandOutroScene",
+      "durationFrames": 714,
+      "transition": "blurSlide",
+      "sfx": "chime",
+      "voiceoverFile": "audio/genel/S40 — Kapanış ve Canlı Demo Çağrısı.mp3",
+      "headline": "Günlük Operasyonunuzu Tek Merkezden Yönetin",
+      "subheadline": "Sunum ERP Genel modülünü canlı demo ortamında hemen deneyimleyin; bölüm başlıklarından dilediğiniz ekrana dönün.",
+      "ctaText": "Canlı Demoyu İnceleyin",
+      "websiteUrl": "cicekanaerpdemo.cicekanatechmedia.com",
+      "contactInfo": "Sunum ERP · Çiçekana Teknoloji & Medya"
+    }
+  ]
+}

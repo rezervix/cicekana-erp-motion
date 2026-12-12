@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "fps": 30,
+    "voiceoverFile": "",
+    "musicFile": "assets/audio/v4/music/bg_tech_full.mp3",
+    "musicVolume": 0.055,
+    "backdrop": "light",
+    "accentColor": "#1267E6",
+    "transitionDurationFrames": 15,
+    "logoFile": "assets/logo/cicekana-erp-logo.png",
+    "title": "Sunum ERP Genel Modülü — Bölüm 1: Giriş ve Gösterge Paneli"
+  },
+  "scenes": [
+    {
+      "id": "S01-hook-problem",
+      "type": "HookProblemScene",
+      "durationFrames": 774,
+      "transition": "blurSlide",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/s01.mp3",
+      "badge": "KURUMSAL VERİMLİLİK",
+      "headline": "İşletmenizin Günlük Akışı Parçalara Bölünmesin",
+      "highlightWord": "Parçalara",
+      "subheadline": "Toplantılar, görevler, müşteri notları ve görsel planlar ayrı araçlara dağıldığında kararlar operasyona yansımaz.",
+      "painPoints": [
+        "Farklı uygulamalara dağılmış ekip ve kaynak takvimleri",
+        "Mesajlaşma gruplarında kaybolan, gecikmesi geç fark edilen görevler",
+        "Kişisel bilgisayarlarda unutulan müşteri notları ve prosedürler",
+        "Gerçek ERP verisiyle bağlantısı kopuk strateji ve süreç çizimleri"
+      ]
+    },
+    {
+      "id": "S02-vaat-mimari",
+      "type": "FeatureSpotlightScene",
+      "durationFrames": 771,
+      "transition": "crossZoom",
+      "sfx": "chime",
+      "voiceoverFile": "audio/genel/s02.mp3",
+      "badge": "SUNUM ERP · GENEL MODÜLÜ",
+      "title": "Beş Çalışma Alanı, Tek Bütünleşik Merkez",
+      "description": "Gösterge Paneli, Takvim, Yapılacaklar, Notlar, Akıllı Beyaz Tahta ve her ekranda çalışan Alt+K Hızlı Çekmece tek çatı altında.",
+      "features": [
+        {
+          "icon": "LayoutDashboard",
+          "title": "Gösterge Paneli (Özet)",
+          "detail": "Şube KPI'ları, gelir-gider analizi ve rol bazlı sektörel özetler."
+        },
+        {
+          "icon": "Calendar",
+          "title": "Kurumsal Takvim",
+          "detail": "5 görünüm, canlı kaynak müsaitliği, dış RSVP ve 12 ERP modülü senkronu."
+        },
+        {
+          "icon": "CheckSquare",
+          "title": "Yapılacaklar & Görevler",
+          "detail": "Kanban, CPM Kritik Yollu Gantt, zaman takibi, iş yükü ve otomasyonlar."
+        },
+        {
+          "icon": "FileText",
+          "title": "Notlar & Kurumsal Wiki",
+          "detail": "Klasörlü bilgi tabanı, sürüm farkı, gizli not ve tek tık göreve dönüşüm."
+        },
+        {
+          "icon": "Layers",
+          "title": "Akıllı Beyaz Tahta",
+          "detail": "Sonsuz tuval, 17 ERP modülü çift yönlü senkronu, zihin haritası ve Sunum Modu."
+        },
+        {
+          "icon": "Zap",
+          "title": "Alt+K Hızlı Çekmece",
+          "detail": "Açık ERP ekranından ayrılmadan not alma, görev açma ve birleşik arama."
+        }
+      ]
+    },
+    {
+      "id": "S03-gosterge-paneli-kpi-finans",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1619,
+      "transition": "blurSlide",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/s03.mp3",
+      "badge": "GENEL > ÖZET",
+      "title": "Gösterge Paneli: Şubenizin Anlık Finansal Nabzı",
+      "subtitle": "Merkez Şube bağlamında 4 temel KPI ve çift katmanlı Gelir / Gider analizi.",
+      "screenshot": "screens/genel/01-genel-gosterge-paneli-ozet.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard",
+      "steps": [
+        {
+          "screenshot": "screens/genel/01-genel-gosterge-paneli-ozet.png",
+          "label": "Merkez Şube · Gösterge Paneli",
+          "detail": "Giriş yaptığınızda sol menüde Genel > Özet ekranı şube bağlamıyla açılır.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1
+          },
+          "tilt": -2.2,
+          "weight": 1
+        },
+        {
+          "screenshot": "screens/genel/01-genel-gosterge-paneli-ozet.png",
+          "label": "4 Temel Yönetici KPI Göstergesi",
+          "detail": "142 Toplam Müşteri · 28 Aktif Proje · 45 Potansiyel · ₺1.250.000 Aylık Gelir",
+          "focus": {
+            "x": 0.52,
+            "y": 0.21,
+            "scale": 1.48
+          },
+          "tilt": 0,
+          "weight": 1.2
+        },
+        {
+          "screenshot": "screens/genel/01-genel-gosterge-paneli-ozet.png",
+          "label": "Gelir / Gider Analizi · ₺770.000 Net Bilanço",
+          "detail": "Çift katmanlı eğri grafikle dönemsel nakit akışı ve net fark takibi.",
+          "focus": {
+            "x": 0.39,
+            "y": 0.48,
+            "scale": 1.52
+          },
+          "tilt": 0,
+          "weight": 1.3
+        }
+      ]
+    },
+    {
+      "id": "S04-harcama-dagilimi-tam-sayfa",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 661,
+      "transition": "crossZoom",
+      "sfx": "ping",
+      "voiceoverFile": "audio/genel/s04.mp3",
+      "badge": "GENEL > ÖZET",
+      "title": "Harcama Dağılımı ve Bütünleşik Sayfa Akışı",
+      "subtitle": "%38 Gider/Ciro radyal göstergesi ve 20 segmentli kategori LED çubukları.",
+      "screenshot": "screens/genel/01-genel-gosterge-paneli-ozet.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard",
+      "steps": [
+        {
+          "screenshot": "screens/genel/01-genel-gosterge-paneli-ozet.png",
+          "label": "%38 Gider / Ciro Oranı & Kategori Dağılımı",
+          "detail": "₺480.000 aylık harcamanın en büyük 4 gider kalemine dağılımı.",
+          "focus": {
+            "x": 0.77,
+            "y": 0.48,
+            "scale": 1.72
+          },
+          "tilt": 0,
+          "weight": 1.3
+        },
+        {
+          "screenshot": "screens/genel/02-genel-gosterge-paneli-tam-sayfa.png",
+          "label": "Tam Sayfa Yönetim Akışı",
+          "detail": "Finansal göstergelerden Lojistik, Turizm ve Son Aktivitelere kesintisiz özet.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1
+          },
+          "scrollToBottom": true,
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S05-rol-bazli-lojistik-turizm-aktiviteler",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1578,
+      "transition": "blurSlide",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/s05.mp3",
+      "badge": "ROL BAZLI ÖZETLER",
+      "title": "Lojistik, Turizm Yönetim Özetleri ve Son Aktiviteler",
+      "subtitle": "Yetkili olduğunuz operasyon kartlarından tek tıkla ilgili modüle geçiş.",
+      "screenshot": "screens/genel/03-genel-gosterge-paneli-sektor-ve-aktiviteler.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard",
+      "steps": [
+        {
+          "screenshot": "screens/genel/03-genel-gosterge-paneli-sektor-ve-aktiviteler.png",
+          "label": "Lojistik Yönetim Özeti (5 Canlı Kart)",
+          "detail": "Depo & WMS · Satınalma · %100 OTIF Sevkiyat · 35 Araç Filo · İade & RMA",
+          "focus": {
+            "x": 0.52,
+            "y": 0.23,
+            "scale": 1.36
+          },
+          "tilt": 0,
+          "weight": 1.3
+        },
+        {
+          "screenshot": "screens/genel/03-genel-gosterge-paneli-sektor-ve-aktiviteler.png",
+          "label": "Turizm & Ağırlama Sektörel Panosu (4 Kart)",
+          "detail": "Araç Kiralama · Otel Mini PMS · Tur Operatörlüğü · B2B Partner Ağı",
+          "focus": {
+            "x": 0.52,
+            "y": 0.5,
+            "scale": 1.36
+          },
+          "tilt": 0,
+          "weight": 1.2
+        },
+        {
+          "screenshot": "screens/genel/03-genel-gosterge-paneli-sektor-ve-aktiviteler.png",
+          "label": "Operasyon Günlüğü · Son Aktiviteler",
+          "detail": "Kronolojik şube hareketleri ve Yapılacaklar'a bağlanan Tümünü Gör köprüsü.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.8,
+            "scale": 1.32
+          },
+          "cursor": {
+            "fromX": 0.55,
+            "fromY": 0.85,
+            "toX": 0.81,
+            "toY": 0.72,
+            "label": "Tümünü Gör"
+          },
+          "tilt": 0,
+          "weight": 1.2
+        }
+      ]
+    },
+    {
+      "id": "S06-rapor-indir-csv",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 690,
+      "transition": "blurSlide",
+      "sfx": "click",
+      "voiceoverFile": "audio/genel/s06.mp3",
+      "badge": "TEKTIK RAPORLAMA",
+      "title": "Excel Uyumlu Şube Özet CSV Raporu",
+      "subtitle": "KPI, harcama dağılımı ve son aktiviteleri Türkçe karakter destekli dışa aktarın.",
+      "screenshot": "screens/genel/04-genel-gosterge-paneli-rapor-modali.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard",
+      "steps": [
+        {
+          "screenshot": "screens/genel/04-genel-gosterge-paneli-rapor-modali.png",
+          "label": "Rapor İndir (UTF-8 BOM CSV)",
+          "detail": "Şubenizin tüm performans ve finansal özetini tek tıkla Excel uyumlu indirin.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.32
+          },
+          "cursor": {
+            "fromX": 0.38,
+            "fromY": 0.65,
+            "toX": 0.585,
+            "toY": 0.575,
+            "label": "İndir (CSV)"
+          },
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S07-calisma-kabugu-bildirim-sube",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 920,
+      "transition": "zoomBlur",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/s07.mp3",
+      "badge": "ÇALIŞMA KABUĞU",
+      "title": "Bildirim Merkezi, Çoklu Şube ve 5 Arayüz Teması",
+      "subtitle": "Üst çubuk bildirim filtreleri ve sol menü altı Sistem & Çalışma Alanı kontrolü.",
+      "screenshot": "screens/genel/05-genel-bildirim-merkezi.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard",
+      "steps": [
+        {
+          "screenshot": "screens/genel/05-genel-bildirim-merkezi.png",
+          "label": "Merkezi Bildirim Paneli & 7 Bildirim Tercihi",
+          "detail": "Not & Görev bildirimlerini ayrı süzün, hangi olaylarda uyarı alacağınızı seçin.",
+          "focus": {
+            "x": 0.78,
+            "y": 0.28,
+            "scale": 1.48
+          },
+          "tilt": 0,
+          "weight": 1
+        },
+        {
+          "screenshot": "screens/genel/06-genel-sistem-sube-dil-menusu.png",
+          "label": "Şube Geçişi · Çoklu Dil · 5 Arayüz Teması",
+          "detail": "Tek tıkla şube izolasyonu ve Görünüm & Arayüz üzerinden kurumsal tema seçimi.",
+          "focus": {
+            "x": 0.16,
+            "y": 0.78,
+            "scale": 1.55
+          },
+          "tilt": 0,
+          "weight": 1.1
+        }
+      ]
+    },
+    {
+      "id": "T1_2-gecis-takvim",
+      "type": "KineticTextScene",
+      "durationFrames": 263,
+      "transition": "crossZoom",
+      "sfx": "chime",
+      "voiceoverFile": "audio/genel/Bir Sonraki Bölüme Geçiş Cümlesi (Bölüm 1'den Bölüm 2'ye).mp3",
+      "words": [
+        "Sırada:",
+        "Kurumsal",
+        "Takvim",
+        "Modülü"
+      ],
+      "accentWords": [
+        "Takvim",
+        "Modülü"
+      ],
+      "subtitle": "Ekip planlama, kaynak rezervasyonu, dış RSVP ve 12 ERP modülü otomatik senkronu."
+    }
+  ]
+}

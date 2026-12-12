@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "title": "Çiçekana ERP — Tur Firmaları ve Tur Operatörleri Tanıtım",
+    "fps": 30,
+    "voiceoverFile": "audio/cicekana-erp-v5/turfirması.mp3",
+    "musicFile": "assets/audio/v4/music/bg_tech_full.mp3",
+    "musicVolume": 0.05,
+    "backdrop": "navy",
+    "accentColor": "#06B6D4",
+    "transitionDurationFrames": 18,
+    "logoFile": "assets/logo/cicekana-erp-logo.png"
+  },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "type": "HookProblemScene",
+      "durationFrames": 180,
+      "transition": "blurSlide",
+      "sfx": "whoosh",
+      "badge": "TUR OPERASYONLARINDA YENİ DÖNEM",
+      "headline": "Dağınık Excel Tablolarıyla Tur Yönetmeye Son Verin",
+      "highlightWord": "Son Verin",
+      "subheadline": "Rezervasyon, filo, rehber ataması ve finansı tek bir kurumsal platformda birleştirin.",
+      "painPoints": [
+        "Kontenjan ve koltuk çakışmaları",
+        "Takip edilemeyen araç & şoför maliyetleri",
+        "Geciken B2B acenta mutabakatları",
+        "Saha ile merkez arasındaki kopukluk"
+      ]
+    },
+    {
+      "id": "02-dashboard",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 210,
+      "transition": "crossZoom",
+      "sfx": "whoosh",
+      "badge": "SEKTÖREL YÖNETİM PANOSU",
+      "title": "Tüm Turizm Operasyonunuz Tek Ekranda",
+      "subtitle": "Anlık doluluk oranları, aktif turlar, yaklaşan transferler ve kârlılık analizleri tek bakışta elinizin altında.",
+      "screenshot": "assets/icerikler/Turizm & Ağırlama Sektörel Yönetim Panosu.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/tourism",
+      "highlights": [
+        "Gerçek zamanlı kontenjan ve koltuk takibi",
+        "Otomatik rehber ve araç görevlendirme",
+        "Anlık kâr-zarar ve döviz bazlı raporlama"
+      ]
+    },
+    {
+      "id": "03-features",
+      "type": "FeatureSpotlightScene",
+      "durationFrames": 210,
+      "transition": "zoomBlur",
+      "sfx": "chime",
+      "badge": "MODÜLER GÜÇ",
+      "title": "Tur Firmaları İçin Uçtan Uca Yetenekler",
+      "description": "Operasyonunuzun her adımını otomatikleştiren entegre modüllerle hız kazanın.",
+      "features": [
+        {
+          "icon": "MapPin",
+          "title": "Tur & Kontenjan Planlama",
+          "detail": "Günübirlik ve paket turlarda dinamik koltuk, oda ve ekstra aktivite yönetimi."
+        },
+        {
+          "icon": "Car",
+          "title": "Filo & Rent-a-Car Merkezi",
+          "detail": "Müsaitlik Gantt takvimi, HGS/ceza takibi ve KABİS entegrasyonu."
+        },
+        {
+          "icon": "Users",
+          "title": "B2B İş Ortağı Havuzu",
+          "detail": "Alt acentalar ve tedarikçilerle anlık komisyon ve bakiye mutabakatı."
+        }
+      ]
+    },
+    {
+      "id": "04-cursor",
+      "type": "CursorActionScene",
+      "durationFrames": 180,
+      "transition": "blurSlide",
+      "sfx": "click",
+      "badge": "AKILLI REZERVASYON AKIŞI",
+      "title": "Saniyeler İçinde Araç ve Tur Ataması Yapın",
+      "screenshot": "assets/icerikler/Araç Kiralama (Rent-a-Car) Operasyon & Sözleşme Merkezi Araç Müsaitlik Takvimi.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/fleet/gantt",
+      "cursorFrom": { "x": 220, "y": 540 },
+      "cursorTo": { "x": 740, "y": 300 },
+      "cursorLabel": "Sözleşmeyi Onayla",
+      "actionResultText": "✓ Araç ve Rehber Başarıyla Atandı"
+    },
+    {
+      "id": "05-metrics",
+      "type": "MetricsCounterScene",
+      "durationFrames": 180,
+      "transition": "crossZoom",
+      "sfx": "ping",
+      "badge": "ÖLÇÜLEBİLİR VERİMLİLİK",
+      "title": "Operasyonel Hızınızı Katlayın",
+      "subtitle": "Çiçekana ERP kullanan turizm işletmelerinin ilk 90 gündeki ortalama kazanımları.",
+      "metrics": [
+        { "value": 68, "prefix": "%", "label": "Daha Hızlı Operasyon Planlama" },
+        { "value": 99.4, "prefix": "%", "decimals": 1, "label": "Rezervasyon Doğruluğu" },
+        { "value": 42, "suffix": " Saat", "label": "Haftalık Ekip Tasarrufu" }
+      ]
+    },
+    {
+      "id": "06-split",
+      "type": "MobileDesktopSplitScene",
+      "durationFrames": 195,
+      "transition": "zoomBlur",
+      "sfx": "whoosh",
+      "badge": "MERKEZ VE SAHA SENKRONİZASYONU",
+      "title": "Ofiste ve Sahada Kesintisiz Kontrol",
+      "subtitle": "Rehberleriniz ve şoförleriniz mobil ekrandan yolcu listelerini ve teslim formlarını anında günceller.",
+      "desktopScreenshot": "assets/icerikler/Araç Kiralama (Rent-a-Car) Operasyon & Sözleşme Merkezi.png",
+      "mobileScreenshot": "assets/icerikler/Ekran Görüntüsü (262).png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/field"
+    },
+    {
+      "id": "07-kinetic",
+      "type": "KineticTextScene",
+      "durationFrames": 150,
+      "transition": "blurSlide",
+      "sfx": "pop",
+      "words": ["Tek", "Platform.", "Sıfır", "Karmaşa.", "Tam", "Kontrol."],
+      "accentWords": ["Sıfır", "Tam", "Kontrol."],
+      "subtitle": "Turizm, filo, CRM ve kurumsal finans tek çatı altında."
+    },
+    {
+      "id": "08-outro",
+      "type": "BrandOutroScene",
+      "durationFrames": 180,
+      "transition": "blurSlide",
+      "sfx": "chime",
+      "headline": "Turizm Operasyonunuzu Geleceğe Taşıyın",
+      "subheadline": "Canlı demo ile Çiçekana ERP'nin işletmenize özel çözümlerini hemen keşfedin.",
+      "ctaText": "Ücretsiz Demo Talep Edin",
+      "websiteUrl": "cicekanaerpdemo.cicekanatechmedia.com",
+      "contactInfo": "Çiçekana Tech Media"
+    }
+  ]
+}

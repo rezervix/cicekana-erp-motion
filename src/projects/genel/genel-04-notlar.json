@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "fps": 30,
+    "voiceoverFile": "",
+    "musicFile": "assets/audio/v4/music/bg_tech_full.mp3",
+    "musicVolume": 0.055,
+    "backdrop": "light",
+    "accentColor": "#1267E6",
+    "transitionDurationFrames": 15,
+    "logoFile": "assets/logo/cicekana-erp-logo.png",
+    "title": "Sunum ERP Genel Modülü — Bölüm 4: Notlar & Hızlı Çekmece"
+  },
+  "scenes": [
+    {
+      "id": "S24-notlar-ana-ekran-editor",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1931,
+      "transition": "blurSlide",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S24 — Notlar & Kurumsal Wiki 3 Sütunlu Çalışma Alanı ve Zengin Editör.mp3",
+      "badge": "GENEL > NOTLAR & WİKİ",
+      "title": "3 Sütunlu Kurumsal Wiki ve Zengin Metin Editörü",
+      "subtitle": "Sürükle-bırak klasör ağacı, bağlı ERP kaydı, @/# etiketleri ve AI Yardımcısı.",
+      "screenshot": "screens/genel/39-notlar-kurumsal-wiki-ana-ekran.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/notes",
+      "steps": [
+        {
+          "screenshot": "screens/genel/39-notlar-kurumsal-wiki-ana-ekran.png",
+          "label": "Notlar & Kurumsal Wiki (3 Sütunlu Mimari)",
+          "detail": "6 Görünüm, sınırsız alt klasörlü Wiki ağacı ve kullanım sayaçlı 12 renkli etiket.",
+          "focus": {
+            "x": 0.25,
+            "y": 0.54,
+            "scale": 1.44
+          },
+          "tilt": -1.5,
+          "weight": 1.2
+        },
+        {
+          "screenshot": "screens/genel/39-notlar-kurumsal-wiki-ana-ekran.png",
+          "label": "Zengin Metin Editörü, Bağlı ERP Kaydı & AI Yardımcısı",
+          "detail": "Tablo, interaktif kontrol listesi, @/# çağrısı, PDF eki ve PII maskeli AI özetleme.",
+          "focus": {
+            "x": 0.72,
+            "y": 0.52,
+            "scale": 1.48
+          },
+          "tilt": 0,
+          "weight": 1.4
+        }
+      ]
+    },
+    {
+      "id": "S25-notlar-arama-gelismis-filtre",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 767,
+      "transition": "crossZoom",
+      "sfx": "ping",
+      "voiceoverFile": "audio/genel/S25 — 5 Alanda Vurgulu Arama ve Gelişmiş Filtreler.mp3",
+      "badge": "TAM METİN ARAMA",
+      "title": "5 Alanda Vurgulu Arama ve Gelişmiş Filtreler",
+      "subtitle": "Başlık, içerik, etiket, klasör ve ek dosya adında anlık eşleşme vurgusu.",
+      "screenshot": "screens/genel/40-notlar-arama-ve-gelismis-filtreler.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/notes",
+      "steps": [
+        {
+          "screenshot": "screens/genel/40-notlar-arama-ve-gelismis-filtreler.png",
+          "label": "Vurgulu Arama & 5'li Gelişmiş Filtre Paneli",
+          "detail": "Kayıt türü, yazar, görünürlük seviyesi ve tarih aralığıyla nokta atışı arama.",
+          "focus": {
+            "x": 0.45,
+            "y": 0.48,
+            "scale": 1.46
+          },
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S26-notlar-sablonlar",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1081,
+      "transition": "blurSlide",
+      "sfx": "pop",
+      "voiceoverFile": "audio/genel/S26 — 8 Kurumsal Not Şablonu ve Otomatik Parametre Doldurma.mp3",
+      "badge": "KURUMSAL ŞABLONLAR",
+      "title": "8 Hazır Şablon ve Otomatik Parametre Doldurma",
+      "subtitle": "Bağlı ERP kaydından otomatik dolan {{parametre}} alanları ve Canlı Önizleme.",
+      "screenshot": "screens/genel/41-notlar-sablon-secici-modali.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/notes",
+      "steps": [
+        {
+          "screenshot": "screens/genel/41-notlar-sablon-secici-modali.png",
+          "label": "Şablondan Yeni Not Oluştur (8 Hazır Şablon)",
+          "detail": "Bağlı müşteri veya araç seçildiğinde parametreler otomatik dolar, Canlı Önizleme güncellenir.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.34
+          },
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S27-notlar-surum-gecmisi-diff",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 982,
+      "transition": "crossZoom",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S27 — Sürüm Geçmişi ve Satır Bazlı Fark (Diff).mp3",
+      "badge": "SÜRÜM KONTROLÜ",
+      "title": "Sürüm Geçmişi ve Satır Bazlı Fark (Diff) Görünümü",
+      "subtitle": "v1–v5 revizyonları arasında yeşil (+7) / kırmızı (-3) satır karşılaştırması ve Geri Dön.",
+      "screenshot": "screens/genel/42-notlar-surum-gecmisi-diff-modali.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/notes",
+      "steps": [
+        {
+          "screenshot": "screens/genel/42-notlar-surum-gecmisi-diff-modali.png",
+          "label": "v4 → v5 Satır Bazlı Fark (+7 Eklenen / -3 Kaldırılan)",
+          "detail": "Değişiklikleri satır satır inceleyin ve tek tıkla eski sürüme güvenle geri dönün.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.44
+          },
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S28-notlar-gizlilik-cop-kutusu",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1131,
+      "transition": "blurSlide",
+      "sfx": "ping",
+      "voiceoverFile": "audio/genel/S28 — Katmanlı Gizlilik (403 Korumalı Gizli Not) ve Çöp Kutusu Saklama.mp3",
+      "badge": "GÜVENLİK & KURTARMA",
+      "title": "403 Korumalı Gizli Not ve 30 Günlük Çöp Kutusu",
+      "subtitle": "6 görünürlük kapsamı, süreli özel paylaşım ve geri sayımlı güvenli silme.",
+      "screenshot": "screens/genel/43-notlar-paylasim-ve-gizlilik-modali.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/notes",
+      "steps": [
+        {
+          "screenshot": "screens/genel/43-notlar-paylasim-ve-gizlilik-modali.png",
+          "label": "Paylaşım & Gizlilik · Gizli Not (403 Koruması)",
+          "detail": "Gizli işaretlenen nota bağlı kayıt izni olsa dahi yalnızca açık paylaşılanlar erişir.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.38
+          },
+          "tilt": 0,
+          "weight": 1.2
+        },
+        {
+          "screenshot": "screens/genel/45-notlar-cop-kutusu-saklama.png",
+          "label": "Çöp Kutusu · Ayarlanabilir 30 Günlük Saklama",
+          "detail": "Her silinmiş not kalan gün sayacıyla bekler, tek tıkla geri yüklenebilir.",
+          "focus": {
+            "x": 0.48,
+            "y": 0.36,
+            "scale": 1.26
+          },
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S29-notlar-goreve-donusturme",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 971,
+      "transition": "crossZoom",
+      "sfx": "click",
+      "voiceoverFile": "audio/genel/S29 — Nottan ve Kontrol Listesinden Tek Tıkla Göreve Dönüşüm.mp3",
+      "badge": "NOT → GÖREV KÖPRÜSÜ",
+      "title": "Nottan ve Kontrol Listesinden Tek Tıkla Göreve Dönüşüm",
+      "subtitle": "Bağlı ERP kaydı ve not takipçileri yeni Yapılacaklar görevine otomatik aktarılır.",
+      "screenshot": "screens/genel/44-notlar-goreve-donustur-modali.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/notes",
+      "steps": [
+        {
+          "screenshot": "screens/genel/44-notlar-goreve-donustur-modali.png",
+          "label": "Kontrol Listesini Toplu Göreve Çevir",
+          "detail": "Ziraat Bankası A.Ş. kaydı ve 2 not takipçisi çift yönlü bağla göreve devredilir.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.46
+          },
+          "cursor": {
+            "fromX": 0.42,
+            "fromY": 0.72,
+            "toX": 0.57,
+            "toY": 0.665,
+            "label": "Seçilenleri Göreve Çevir"
+          },
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S30-hizli-cekmece-birlesik-arama-kisayollar",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1684,
+      "transition": "zoomBlur",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S30 — ERP Geneli Hızlı Çekmece (Alt+K), Birleşik Arama ve Kısayollar.mp3",
+      "badge": "ERP GENELİ HIZLI ÇEKMECE (ALT+K)",
+      "title": "Ekrandan Ayrılmadan Not, Görev ve Birleşik Arama",
+      "subtitle": "Otomatik aktif kayıt bağlamı, Doğal Dilde Sor (AI) ve özelleştirilebilir kısayollar.",
+      "screenshot": "screens/genel/46-hizli-cekmece-ozet-ve-baglam.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard",
+      "steps": [
+        {
+          "screenshot": "screens/genel/46-hizli-cekmece-ozet-ve-baglam.png",
+          "label": "Alt+K · Hızlı Notlar & Görevler Çekmecesi (Özet)",
+          "detail": "Bana Atanan Görevler, Son Notlar ve @Bahsetmeler her ERP ekranında sağda hazır.",
+          "focus": {
+            "x": 0.8,
+            "y": 0.5,
+            "scale": 1.36
+          },
+          "tilt": 0,
+          "weight": 1.2
+        },
+        {
+          "screenshot": "screens/genel/47-hizli-cekmece-birlesik-arama.png",
+          "label": "Alt+/ · Birleşik Arama & Doğal Dilde Sor (AI)",
+          "detail": "Notlar (4) ve Görevler (4) tek sonuç listesinde; yetki korumalı doğal dil sorgusu.",
+          "focus": {
+            "x": 0.8,
+            "y": 0.5,
+            "scale": 1.38
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/48-hizli-cekmece-klavye-kisayollari.png",
+          "label": "? · Özelleştirilebilir Klavye Kısayolları",
+          "detail": "Alt+K Çekmece · Alt+N Hızlı Not · Alt+G Hızlı Görev · Alt+/ Arama · ? Yardım",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.36
+          },
+          "tilt": 0,
+          "weight": 0.9
+        }
+      ]
+    },
+    {
+      "id": "T4_5-gecis-beyaz-tahta",
+      "type": "KineticTextScene",
+      "durationFrames": 448,
+      "transition": "crossZoom",
+      "sfx": "chime",
+      "voiceoverFile": "audio/genel/Bölüm 4 - Bölüm 5 Geçiş Cümlesi.mp3",
+      "words": [
+        "Sırada:",
+        "Akıllı",
+        "Beyaz",
+        "Tahta",
+        "&",
+        "Zihin",
+        "Haritası"
+      ],
+      "accentWords": [
+        "Beyaz",
+        "Tahta",
+        "Zihin",
+        "Haritası"
+      ],
+      "subtitle": "Sonsuz tuval, 24 kurumsal şablon, 17 ERP modüllü çift yönlü senkron ve tam ekran Sunum Modu."
+    }
+  ]
+}

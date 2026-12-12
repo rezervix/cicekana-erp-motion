@@ -5,3 +5,27 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+node_modules/
+dist/
+build/
+.next/
+out/
+output/
+coverage/
+.cache/
+.temp/
+.tmp/
+.env.*
+!.env.example
+!.env.template
+**/credentials.json
+**/*credentials*.json
+**/*service-account*.json
+**/*secret*.json
+**/*.pem
+**/*.key
+**/id_rsa*
+Thumbs.db
+*.log
+playwright-report/
+test-results/

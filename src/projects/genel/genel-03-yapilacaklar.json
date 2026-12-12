@@ -1,0 +1,391 @@
+{
+  "meta": {
+    "fps": 30,
+    "voiceoverFile": "",
+    "musicFile": "assets/audio/v4/music/bg_tech_full.mp3",
+    "musicVolume": 0.055,
+    "backdrop": "light",
+    "accentColor": "#1267E6",
+    "transitionDurationFrames": 15,
+    "logoFile": "assets/logo/cicekana-erp-logo.png",
+    "title": "Sunum ERP Genel Modülü — Bölüm 3: Yapılacaklar & Görev Yönetimi"
+  },
+  "scenes": [
+    {
+      "id": "S16-yapilacaklar-genel-bakis",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1086,
+      "transition": "blurSlide",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S16 — Yapılacaklar — Genel Bakış (Hub) Güne Başlangıç Merkezi.mp3",
+      "badge": "GENEL > YAPILACAKLAR",
+      "title": "Genel Bakış (Hub): Güne Başlangıç Komuta Merkezi",
+      "subtitle": "6 özet KPI, Bana Atanan / Geciken / Yaklaşan görevler, Son Notlar ve Ekip İş Yükü.",
+      "screenshot": "screens/genel/31-yapilacaklar-genel-bakis-hub.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/todos?tab=overview",
+      "steps": [
+        {
+          "screenshot": "screens/genel/31-yapilacaklar-genel-bakis-hub.png",
+          "label": "5 Çalışma Alanı Sekmesi & 6 Kişisel KPI",
+          "detail": "Bana Atanan (6) · Geciken (29) · Bugün (7) · Yaklaşan 7 Gün (40) · Erişilebilir Not (63)",
+          "focus": {
+            "x": 0.5,
+            "y": 0.24,
+            "scale": 1.28
+          },
+          "tilt": -1.8,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/31-yapilacaklar-genel-bakis-hub.png",
+          "label": "Bana Atanan, Geciken, Yaklaşan & Son @Bahsetmeler",
+          "detail": "Sabah işe başlarken öncelikli işlerinizi ve ekip bahsetmelerini tek ekranda görün.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.64,
+            "scale": 1.18
+          },
+          "tilt": 0,
+          "weight": 1.2
+        }
+      ]
+    },
+    {
+      "id": "S17-yapilacaklar-liste-ai-filtreler",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1748,
+      "transition": "crossZoom",
+      "sfx": "ping",
+      "voiceoverFile": "audio/genel/S17 — Görevler — Liste Görünümü, Doğal Dil AI Çubuğu ve Kayıtlı Görünümler.mp3",
+      "badge": "GÖREVLER > LİSTE",
+      "title": "Liste Görünümü, Doğal Dil AI Çubuğu ve Kayıtlı Görünümler",
+      "subtitle": "Tıklanabilir KPI filtreleri, onaylı doğal dil önerisi ve 19 ERP türü süzgeci.",
+      "screenshot": "screens/genel/24-yapilacaklar-liste-gorunumu.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/todos",
+      "steps": [
+        {
+          "screenshot": "screens/genel/24-yapilacaklar-liste-gorunumu.png",
+          "label": "Tıklanabilir KPI Kartları & Doğal Dil AI Çubuğu",
+          "detail": "Doğal Türkçe cümleyle sorumlu, öncelik ve vade önerisi alın — onaylamadan kayıt açılmaz.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.28,
+            "scale": 1.38
+          },
+          "tilt": 0,
+          "weight": 1.3
+        },
+        {
+          "screenshot": "screens/genel/25-yapilacaklar-detayli-filtreler.png",
+          "label": "Detaylı Filtreler (19 ERP Türü) & Kayıtlı Görünümler",
+          "detail": "Sık kullandığınız filtreleri tek tıkla çağırmak için kişisel görünüm olarak kaydedin.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.44,
+            "scale": 1.32
+          },
+          "tilt": 0,
+          "weight": 1.2
+        }
+      ]
+    },
+    {
+      "id": "S18-yapilacaklar-kanban-takvim",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1612,
+      "transition": "blurSlide",
+      "sfx": "click",
+      "voiceoverFile": "audio/genel/S18 — Kanban Panosu (WIP Limitli) ve Görev Takvimi.mp3",
+      "badge": "KANBAN & GÖREV TAKVİMİ",
+      "title": "6 Sütunlu WIP Limitli Kanban ve Görev Takvimi",
+      "subtitle": "Kırmızı WIP kapasite uyarısı (36/6), bağlı ERP kayıtları ve bağımlılık koruması.",
+      "screenshot": "screens/genel/26-yapilacaklar-kanban-panosu.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/todos",
+      "steps": [
+        {
+          "screenshot": "screens/genel/26-yapilacaklar-kanban-panosu.png",
+          "label": "6 Aşamalı Sürükle-Bırak Kanban Panosu",
+          "detail": "Yapılacak · Planlandı · Devam Ediyor · Beklemede · İncelemede · Tamamlandı",
+          "focus": {
+            "x": 0.52,
+            "y": 0.62,
+            "scale": 1.12
+          },
+          "tilt": 0,
+          "weight": 1
+        },
+        {
+          "screenshot": "screens/genel/26-yapilacaklar-kanban-panosu.png",
+          "label": "WIP Limiti Uyarısı (36/6) & ERP Bağlı Görev Kartları",
+          "detail": "Aşırı biriken işleri kırmızı sayaçla görün; her kartta bağlı müşteri/araç/sipariş rozeti.",
+          "focus": {
+            "x": 0.54,
+            "y": 0.64,
+            "scale": 1.54
+          },
+          "tilt": 0,
+          "weight": 1.2
+        },
+        {
+          "screenshot": "screens/genel/27-yapilacaklar-takvim-gorunumu.png",
+          "label": "Görev Takvimi · Vade Bazlı Sürükle-Bırak",
+          "detail": "Görevlerin teslim tarihlerini aylık veya haftalık ızgarada sürükleyerek yeniden planlayın.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.62,
+            "scale": 1.12
+          },
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S19-yapilacaklar-gantt-kritik-yol",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1244,
+      "transition": "crossZoom",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S19 — Gantt Zaman Çizelgesi ve Kritik Yol Analizi (CPM).mp3",
+      "badge": "GANTT & KRİTİK YOL (CPM)",
+      "title": "Gantt Zaman Çizelgesi ve Kritik Yol Analizi",
+      "subtitle": "Kırmızı kritik yol vurgusu, 4 tür bağımlılık oku ve tarih kısıtı koruması.",
+      "screenshot": "screens/genel/28-yapilacaklar-gantt-kritik-yol.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/todos",
+      "steps": [
+        {
+          "screenshot": "screens/genel/28-yapilacaklar-gantt-kritik-yol.png",
+          "label": "Kritik Yol (6) & Yalnızca Bağımlı Zincirler",
+          "detail": "Gün/Hafta/Ay ölçeği ve projenin bitiş tarihini belirleyen kırmızı kritik yol zinciri.",
+          "focus": {
+            "x": 0.45,
+            "y": 0.65,
+            "scale": 1.15
+          },
+          "tilt": 0,
+          "weight": 1
+        },
+        {
+          "screenshot": "screens/genel/28-yapilacaklar-gantt-kritik-yol.png",
+          "label": "FS / SS / FF / SF Bağımlılık Okları & Kısıt Koruması",
+          "detail": "Çubukları sürükleyin veya uzatın; öncül ihlalinde sistem sizi anında uyarır.",
+          "focus": {
+            "x": 0.4,
+            "y": 0.72,
+            "scale": 1.56
+          },
+          "tilt": 0,
+          "weight": 1.3
+        }
+      ]
+    },
+    {
+      "id": "S20-yapilacaklar-detay-drawer-zaman-takibi",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1971,
+      "transition": "blurSlide",
+      "sfx": "click",
+      "voiceoverFile": "audio/genel/S20 — Görev Detay Çekmecesi ve Canlı Zaman Takibi.mp3",
+      "badge": "GÖREV DETAYI & CANLI ZAMANLAYICI",
+      "title": "4 Sekmeli Görev Detayı ve Canlı Kronometre",
+      "subtitle": "19 ERP kaydı, AI Öneri Al, alt görevler, bağımlılıklar ve tek aktif zamanlayıcı.",
+      "screenshot": "screens/genel/29-yapilacaklar-gorev-detay-drawer.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/todos",
+      "steps": [
+        {
+          "screenshot": "screens/genel/29-yapilacaklar-gorev-detay-drawer.png",
+          "label": "Görev Detay Çekmecesi · Detaylar & Alt İşler",
+          "detail": "Bağlı Araç (34 SNR 808), AI Öneri Al, Tekrarlama, Alt Görevler, Kontrol Listesi ve Bağımlılıklar.",
+          "focus": {
+            "x": 0.8,
+            "y": 0.48,
+            "scale": 1.48
+          },
+          "cursor": {
+            "fromX": 0.72,
+            "fromY": 0.25,
+            "toX": 0.96,
+            "toY": 0.18,
+            "label": "AI Öneri Al"
+          },
+          "tilt": 0,
+          "weight": 1.4
+        },
+        {
+          "screenshot": "screens/genel/30-yapilacaklar-gorev-zaman-takibi.png",
+          "label": "Canlı Zamanlayıcı & Tahmini/Gerçek Sapma (480 / 720 dk)",
+          "detail": "Aynı anda tek aktif kronometre kuralı, faturalanabilir manuel süre ve kayıt geçmişi.",
+          "focus": {
+            "x": 0.8,
+            "y": 0.48,
+            "scale": 1.48
+          },
+          "tilt": 0,
+          "weight": 1.2
+        }
+      ]
+    },
+    {
+      "id": "S21-yapilacaklar-zaman-cizelgesi",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 896,
+      "transition": "blurSlide",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S21 — Haftalık Zaman Çizelgesi (Timesheet).mp3",
+      "badge": "ZAMAN ÇİZELGESİ (TIMESHEET)",
+      "title": "Haftalık Zaman Çizelgesi ve Bütçe Sapma Analizi",
+      "subtitle": "Kronometre ve manuel kayıtların haftalık dökümü, Excel ve PDF çıktısı.",
+      "screenshot": "screens/genel/32-yapilacaklar-zaman-cizelgesi.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/todos?tab=timesheet",
+      "steps": [
+        {
+          "screenshot": "screens/genel/32-yapilacaklar-zaman-cizelgesi.png",
+          "label": "Günlük / Haftalık Efor & Tahmini / Gerçek Sapma",
+          "detail": "Ekip üyesi seçimi, hızlı süre girişi ve tek tık Excel (.xlsx) / PDF (.pdf) dışa aktarım.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.52,
+            "scale": 1.16
+          },
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S22-yapilacaklar-performans-is-yuku",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1172,
+      "transition": "crossZoom",
+      "sfx": "ping",
+      "voiceoverFile": "audio/genel/S22 — Performans & İş Yükü (Workload) ve KPI Eşikleri.mp3",
+      "badge": "PERFORMANS & KAPASİTE DENGESİ",
+      "title": "Performans, KPI Eşikleri ve Ekip İş Yükü Tablosu",
+      "subtitle": "Kırmızı KPI ihlal uyarısı ve aşırı yüklü (%206 / %180) personel tespiti.",
+      "screenshot": "screens/genel/33-yapilacaklar-performans-is-yuku.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/todos?tab=reports",
+      "steps": [
+        {
+          "screenshot": "screens/genel/33-yapilacaklar-performans-is-yuku.png",
+          "label": "KPI Eşiği Uyarı Bandı & 6 Yönetici Metriği",
+          "detail": "Ayarlanabilir tamamlanma, zamanında teslim ve haftalık 40 saatlik kapasite hedefleri.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.34,
+            "scale": 1.34
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/33-yapilacaklar-performans-is-yuku.png",
+          "label": "Personel İş Yükü ve Kapasite Dengesi (Workload)",
+          "detail": "Aşırı Yüklü (%206 / %180), Dengeli ve Düşük Yük personel ayrımıyla adil iş dağılımı.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.66,
+            "scale": 1.38
+          },
+          "tilt": 0,
+          "weight": 1.2
+        },
+        {
+          "screenshot": "screens/genel/34-yapilacaklar-performans-tam-sayfa.png",
+          "label": "Departman İş Yükü & Aylık Verimlilik Eğilimi",
+          "detail": "Departman bazlı kapasite karşılaştırması ve Not & Görev kullanım istatistikleri.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1
+          },
+          "scrollToBottom": true,
+          "tilt": 0,
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "S23-yapilacaklar-otomasyonlar",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1470,
+      "transition": "zoomBlur",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S23 — Kural Tabanlı Otomasyonlar ve 3 Adımlı Kural Sihirbazı.mp3",
+      "badge": "KODSUZ ERP OTOMASYONU",
+      "title": "Kural Tabanlı Otomasyonlar ve 3 Adımlı Sihirbaz",
+      "subtitle": "Araç hasarı, fatura vadesi, RMA ve arıza olaylarından otomatik görev üretimi.",
+      "screenshot": "screens/genel/35-yapilacaklar-otomasyonlar-kurallar.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/todos?tab=automations",
+      "steps": [
+        {
+          "screenshot": "screens/genel/35-yapilacaklar-otomasyonlar-kurallar.png",
+          "label": "Aktif Otomasyon Kuralları (6 Kural)",
+          "detail": "Hasar, vadesi aşan fatura, RMA onayı ve filo arızasında otomatik görev, not ve bildirim.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.48,
+            "scale": 1.18
+          },
+          "tilt": 0,
+          "weight": 1.2
+        },
+        {
+          "screenshot": "screens/genel/36-yapilacaklar-otomasyonlar-sablonlar.png",
+          "label": "8 Hazır Sektör Şablonu",
+          "detail": "Tek tıkla kurumsal otomasyon kurallarını devreye alın.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.52,
+            "scale": 1.15
+          },
+          "tilt": 0,
+          "weight": 0.9
+        },
+        {
+          "screenshot": "screens/genel/38-yapilacaklar-otomasyon-sihirbazi.png",
+          "label": "3 Adımlı Kural Sihirbazı (11 Tetikleyici + Kuru Test)",
+          "detail": "1. Tetikleyici → 2. Koşullar → 3. Aksiyonlar & veritabanına yazmayan önizleme.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.52,
+            "scale": 1.28
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/37-yapilacaklar-otomasyonlar-gunluk.png",
+          "label": "Çalışma Günlüğü · Çift Kayıt & Döngü Koruması",
+          "detail": "Her otomasyon çalışması denetlenir; üretilen göreve tek tıkla gidilir.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.52,
+            "scale": 1.18
+          },
+          "tilt": 0,
+          "weight": 0.9
+        }
+      ]
+    },
+    {
+      "id": "T3_4-gecis-notlar",
+      "type": "KineticTextScene",
+      "durationFrames": 450,
+      "transition": "crossZoom",
+      "sfx": "chime",
+      "voiceoverFile": "audio/genel/Bölüm 3 - Bölüm 4 geçiş cümlesi.mp3",
+      "words": [
+        "Sırada:",
+        "Notlar",
+        "&",
+        "Kurumsal",
+        "Wiki"
+      ],
+      "accentWords": [
+        "Notlar",
+        "Wiki"
+      ],
+      "subtitle": "Hiyerarşik bilgi tabanı, sürüm farkı, 403 korumalı gizli not ve Alt+K Hızlı Çekmece."
+    }
+  ]
+}

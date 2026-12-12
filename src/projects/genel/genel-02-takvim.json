@@ -1,0 +1,429 @@
+{
+  "meta": {
+    "fps": 30,
+    "voiceoverFile": "",
+    "musicFile": "assets/audio/v4/music/bg_tech_full.mp3",
+    "musicVolume": 0.055,
+    "backdrop": "light",
+    "accentColor": "#1267E6",
+    "transitionDurationFrames": 15,
+    "logoFile": "assets/logo/cicekana-erp-logo.png",
+    "title": "Sunum ERP Genel Modülü — Bölüm 2: Takvim Modülü"
+  },
+  "scenes": [
+    {
+      "id": "S08-takvim-ana-ekran",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 2161,
+      "transition": "blurSlide",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S08 — Takvim Ana Ekranı ve Sol Kenar Araçları.mp3",
+      "badge": "GENEL > TAKVİM",
+      "title": "Takvim Ana Ekranı ve Sol Kenar Araçları",
+      "subtitle": "İstanbul zaman dilimi, 5 görünüm, Mini Ay, saha Harita kartı ve hatırlatıcılar.",
+      "screenshot": "screens/genel/07-takvim-hafta-gorunumu.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/takvim",
+      "steps": [
+        {
+          "screenshot": "screens/genel/07-takvim-hafta-gorunumu.png",
+          "label": "Takvim Çalışma Alanı (Hafta Görünümü)",
+          "detail": "Takvim & Analiz sekmeleri, Şablonlar, Paylaşım & Onay (3), ICS, Tercihler ve Yönetici.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1
+          },
+          "tilt": -2,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/07-takvim-hafta-gorunumu.png",
+          "label": "ISO Hafta Numaralı Mini Ay & Hızlı Arama",
+          "detail": "Etkinlikli günler mavi nokta, resmi tatiller sarı zeminle anında ayırt edilir.",
+          "focus": {
+            "x": 0.24,
+            "y": 0.42,
+            "scale": 1.65
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/07-takvim-hafta-gorunumu.png",
+          "label": "Bugünkü Programım (Harita), Paylaşılan Takvimler & Hatırlatıcılar",
+          "detail": "Saha ziyaretlerinde tek tık Google Haritalar ve +15 dk hatırlatıcı erteleme.",
+          "focus": {
+            "x": 0.24,
+            "y": 0.76,
+            "scale": 1.65
+          },
+          "tilt": 0,
+          "weight": 1.4
+        }
+      ]
+    },
+    {
+      "id": "S09-takvim-bes-gorunum",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1213,
+      "transition": "crossZoom",
+      "sfx": "ping",
+      "voiceoverFile": "audio/genel/S09 — Beş Farklı Görünüm Gün, Hafta, Ay ve Gündem.mp3",
+      "badge": "TAKVİM GÖRÜNÜMLERİ",
+      "title": "Gün, Hafta, Ay ve Gündem Görünümleri",
+      "subtitle": "Sürükle-bırak taşıma, alt kenardan 15 dk süre ayarı ve 30 günlük ajanda listesi.",
+      "screenshot": "screens/genel/08-takvim-gun-gorunumu.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/takvim",
+      "steps": [
+        {
+          "screenshot": "screens/genel/08-takvim-gun-gorunumu.png",
+          "label": "Gün Görünümü · 30 Dakikalık Slotlar",
+          "detail": "Çalışma saatleri beyaz, mesai dışı soluk; sürükle-bırak ve kenardan süre uzatma.",
+          "focus": {
+            "x": 0.56,
+            "y": 0.52,
+            "scale": 1.08
+          },
+          "tilt": 0,
+          "weight": 1.2
+        },
+        {
+          "screenshot": "screens/genel/09-takvim-ay-gorunumu.png",
+          "label": "Ay Görünümü · 6 Haftalık Kuşbakışı Plan",
+          "detail": "ISO hafta numaraları, resmi tatiller, personel izinleri ve çok günlü şeritler.",
+          "focus": {
+            "x": 0.56,
+            "y": 0.52,
+            "scale": 1.06
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/10-takvim-gundem-gorunumu.png",
+          "label": "Gündem Görünümü · 30 Günlük Kronolojik Liste",
+          "detail": "Toplantılar, tahsilat ve fatura ödemeleri tek sıralı akışta.",
+          "focus": {
+            "x": 0.56,
+            "y": 0.52,
+            "scale": 1.08
+          },
+          "tilt": 0,
+          "weight": 1.1
+        }
+      ]
+    },
+    {
+      "id": "S10-takvim-kaynak-kisi-cizelgesi",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 841,
+      "transition": "blurSlide",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S10 — Kaynak ve KişiEkip Zaman Çizelgesi.mp3",
+      "badge": "KAYNAK & EKİP ÇİZELGESİ",
+      "title": "Oda, Filo Aracı ve Ekip Zaman Çizelgesi",
+      "subtitle": "Fiziksel kaynakların saatlik doluluğu ve ekibin 7 günlük programı yan yana.",
+      "screenshot": "screens/genel/11-takvim-kaynak-zaman-cizelgesi.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/takvim",
+      "steps": [
+        {
+          "screenshot": "screens/genel/11-takvim-kaynak-zaman-cizelgesi.png",
+          "label": "Kaynaklar (Saatlik): Odalar, Filo Araçları & Ekipman",
+          "detail": "Toplantı odaları ve 34 SNR 808 gibi filo araçlarının anlık doluluk tablosu.",
+          "focus": {
+            "x": 0.56,
+            "y": 0.55,
+            "scale": 1.12
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/12-takvim-kisi-ekip-zaman-cizelgesi.png",
+          "label": "Kişi / Ekip (Haftalık 7 Gün)",
+          "detail": "Tüm ekibin haftalık yoğunluğu ve izinli günleri tek karşılaştırma matrisinde.",
+          "focus": {
+            "x": 0.56,
+            "y": 0.55,
+            "scale": 1.12
+          },
+          "tilt": 0,
+          "weight": 1.1
+        }
+      ]
+    },
+    {
+      "id": "S11-takvim-yeni-etkinlik-formu",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 2027,
+      "transition": "crossZoom",
+      "sfx": "click",
+      "voiceoverFile": "audio/genel/S11 — Yeni Etkinlik Formu ve Canlı Kaynak Müsaitlik Koruması.mp3",
+      "badge": "YENİ ETKİNLİK (ALT+E)",
+      "title": "Çakışma Korumalı Etkinlik ve Kaynak Rezervasyonu",
+      "subtitle": "Canlı Müsait/Dolu rozetleri, tekrar kuralları ve 21 ERP modülü bağlantısı.",
+      "screenshot": "screens/genel/14-takvim-yeni-etkinlik-ve-musaitlik-asistani.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/takvim",
+      "steps": [
+        {
+          "screenshot": "screens/genel/14-takvim-yeni-etkinlik-ve-musaitlik-asistani.png",
+          "label": "Yeni Takvim Etkinliği (Alt+E)",
+          "detail": "Şablon Uygula, zorunlu Başlık * alanı ve 11 zaman dilimi desteği.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.34,
+            "scale": 1.32
+          },
+          "cursor": {
+            "fromX": 0.35,
+            "fromY": 0.3,
+            "toX": 0.48,
+            "toY": 0.2,
+            "label": "Başlık *"
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/14-takvim-yeni-etkinlik-ve-musaitlik-asistani.png",
+          "label": "Canlı Kaynak Müsaitliği · Çifte Rezervasyon Koruması",
+          "detail": "Yeşil 'Müsait' ve kırmızı 'Dolu' rozetleri; dolu kaynakta kayıt otomatik engellenir.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.52,
+            "scale": 1.56
+          },
+          "tilt": 0,
+          "weight": 1.3
+        },
+        {
+          "screenshot": "screens/genel/14-takvim-yeni-etkinlik-ve-musaitlik-asistani.png",
+          "label": "Tekrar Kuralı, Konum/Video, Katılımcılar & 21 ERP Kaydı",
+          "detail": "Tekrarlı seriler, iç/dış katılımcılar ve 5 adede kadar çok kanallı hatırlatıcı.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.78,
+            "scale": 1.42
+          },
+          "tilt": 0,
+          "weight": 1.2
+        }
+      ]
+    },
+    {
+      "id": "S12-takvim-detay-rsvp-dis-davet",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1989,
+      "transition": "blurSlide",
+      "sfx": "chime",
+      "voiceoverFile": "audio/genel/S12 — Etkinlik Detayı, Toplantıdan İş Üretme ve Dış Katılımcı RSVP.mp3",
+      "badge": "TOPLANTIDAN İŞ ÜRETİMİ & DIŞ RSVP",
+      "title": "Etkinlik Detayı ve Giriş Gerektirmeyen Dış RSVP",
+      "subtitle": "Tutanak oluşturma, gündemi göreve çevirme, zaman kaydı ve müşteri onay sayfası.",
+      "screenshot": "screens/genel/13-takvim-etkinlik-detay-rsvp-gundem.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/takvim",
+      "steps": [
+        {
+          "screenshot": "screens/genel/13-takvim-etkinlik-detay-rsvp-gundem.png",
+          "label": "Etkinlik Detayı: RSVP, Tutanak, Görev & Zaman Kaydı",
+          "detail": "Kabul/Belki/Reddet/Yeni Zaman Öner · Tutanak Oluştur · 90 dk Zaman Kaydı · Teklif Hazırla",
+          "focus": {
+            "x": 0.5,
+            "y": 0.52,
+            "scale": 1.46
+          },
+          "cursor": {
+            "fromX": 0.4,
+            "fromY": 0.62,
+            "toX": 0.585,
+            "toY": 0.59,
+            "label": "Tutanak Oluştur"
+          },
+          "tilt": 0,
+          "weight": 1.6
+        },
+        {
+          "screenshot": "screens/genel/23-takvim-dis-davetli-rsvp-sayfasi.png",
+          "label": "Dış Katılımcı RSVP Sayfası (/takvim/davet/[token])",
+          "detail": "Müşteri ERP hesabı açmadan .ics indirir, yeni saat önerir veya katılımı onaylar.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.38
+          },
+          "cursor": {
+            "fromX": 0.45,
+            "fromY": 0.78,
+            "toX": 0.42,
+            "toY": 0.7,
+            "label": "Kabul Et"
+          },
+          "tilt": 0,
+          "weight": 1.2
+        }
+      ]
+    },
+    {
+      "id": "S13-takvim-sablon-onay-delegasyon",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1273,
+      "transition": "blurSlide",
+      "sfx": "pop",
+      "voiceoverFile": "audio/genel/S13 — Toplantı Şablonları, Paylaşım, Delegasyon ve Onay Akışı.mp3",
+      "badge": "KURUMSAL YÖNETİŞİM",
+      "title": "Toplantı Şablonları, Bekleyen Onaylar ve Delegasyon",
+      "subtitle": "Standart toplantılar, salon onay kuyruğu ve 4 yetkili Yönetici–Asistan delegasyonu.",
+      "screenshot": "screens/genel/15-takvim-sablonlar-modali.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/takvim",
+      "steps": [
+        {
+          "screenshot": "screens/genel/15-takvim-sablonlar-modali.png",
+          "label": "Hazır Toplantı Şablonları",
+          "detail": "Süresi, kaynağı ve gündem maddeleri hazır toplantıları tek tıkla başlatın.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.28
+          },
+          "tilt": 0,
+          "weight": 1
+        },
+        {
+          "screenshot": "screens/genel/16-takvim-bekleyen-onaylar-modali.png",
+          "label": "Bekleyen Onaylar (3 Talep)",
+          "detail": "Yönetim Kurulu Salonu gibi onay kuralına bağlı rezervasyonları karar notuyla onaylayın.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.38
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/17-takvim-paylasim-delegasyon-modali.png",
+          "label": "Paylaşım ve Yönetici–Asistan Delegasyonu",
+          "detail": "4 yetki seviyesi: Meşgul/Müsait · Detay Gör · Düzenle · Tam Yetkili Delege.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.35
+          },
+          "tilt": 0,
+          "weight": 1.1
+        }
+      ]
+    },
+    {
+      "id": "S14-takvim-ics-tercihler",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1072,
+      "transition": "crossZoom",
+      "sfx": "ping",
+      "voiceoverFile": "audio/genel/S14 — ICS  WebCal Abonelik ve Kişisel Takvim Tercihleri.mp3",
+      "badge": "ICS / WEBCAL & TERCİHLER",
+      "title": "Harici Takvim Aboneliği ve Kişisel Çalışma Saatleri",
+      "subtitle": "Özel etkinlikleri maskeleyen WebCal bağlantısı ve kişisel zaman dilimi ayarları.",
+      "screenshot": "screens/genel/18-takvim-ics-abonelik-modali.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/takvim",
+      "steps": [
+        {
+          "screenshot": "screens/genel/18-takvim-ics-abonelik-modali.png",
+          "label": "Salt Okunur WebCal Aboneliği & .ics Aktarım",
+          "detail": "Google, Apple ve Outlook entegrasyonu; özel etkinlikler daima 'Meşgul' maskelenir.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.34
+          },
+          "tilt": 0,
+          "weight": 1.1
+        },
+        {
+          "screenshot": "screens/genel/19-takvim-tercihler-calisma-saatleri.png",
+          "label": "Zaman Dilimi, Alt+E Kısayol & Haftalık Mesai Saatleri",
+          "detail": "Çalışma saatlerinizi ve günlük özet bildirim saatinizi kişiselleştirin.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1.34
+          },
+          "tilt": 0,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "id": "S15-takvim-analiz-ve-12-modul-senkron",
+      "type": "BrowserShowcaseScene",
+      "durationFrames": 1564,
+      "transition": "zoomBlur",
+      "sfx": "whoosh",
+      "voiceoverFile": "audio/genel/S15 — Takvim Analizi ve 12 ERP Modülü Otomatik Senkronu.mp3",
+      "badge": "ANALİTİK & 12 ERP MODÜLÜ SENKRONU",
+      "title": "Takvim Analizi ve Otomatik Modül Senkronu",
+      "subtitle": "317 etkinliklik ekip/kaynak raporu ve 12 ERP modülünü birleştiren yönetici matrisi.",
+      "screenshot": "screens/genel/20-takvim-analiz-raporlar.png",
+      "url": "cicekanaerpdemo.cicekanatechmedia.com/dashboard/takvim",
+      "steps": [
+        {
+          "screenshot": "screens/genel/20-takvim-analiz-raporlar.png",
+          "label": "Takvim Analiz: 317 Etkinlik · 1166.5 Saat · %78.3 Kabul",
+          "detail": "Personel toplantı yükü, oda/araç doluluk oranı ve tek tık Excel / PDF raporu.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.44,
+            "scale": 1.18
+          },
+          "tilt": 0,
+          "weight": 1
+        },
+        {
+          "screenshot": "screens/genel/21-takvim-analiz-tam-sayfa.png",
+          "label": "Kategori, İlişkili Modül ve En Yoğun Gün/Saat Grafikleri",
+          "detail": "Hangi gün ve saatlerde yoğunluk yaşandığını net biçimde görün.",
+          "focus": {
+            "x": 0.5,
+            "y": 0.5,
+            "scale": 1
+          },
+          "scrollToBottom": true,
+          "tilt": 0,
+          "weight": 0.8
+        },
+        {
+          "screenshot": "screens/genel/22-takvim-yonetici-otomatik-senkron.png",
+          "label": "12 ERP Modülü Otomatik Senkron Matrisi",
+          "detail": "Görev ve Siparişlerde kontrollü Geri Yazma İzni; diğer 10 modül daima Salt Okunur.",
+          "focus": {
+            "x": 0.52,
+            "y": 0.62,
+            "scale": 1.24
+          },
+          "tilt": 0,
+          "weight": 1.4
+        }
+      ]
+    },
+    {
+      "id": "T2_3-gecis-yapilacaklar",
+      "type": "KineticTextScene",
+      "durationFrames": 354,
+      "transition": "crossZoom",
+      "sfx": "chime",
+      "voiceoverFile": "audio/genel/Bölüm 2 - Bölüm 3 geçiş cümlesi.mp3",
+      "words": [
+        "Sırada:",
+        "Yapılacaklar",
+        "&",
+        "Görev",
+        "Yönetimi"
+      ],
+      "accentWords": [
+        "Yapılacaklar",
+        "Görev"
+      ],
+      "subtitle": "Kanban, CPM Kritik Yollu Gantt, canlı kronometre, iş yükü dengesi ve kodsuz otomasyonlar."
+    }
+  ]
+}

@@ -9,16 +9,36 @@
   },
   "private": true,
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/captions": "4.0.541",
     "@remotion/cli": "4.0.541",
+    "@remotion/effects": "4.0.541",
+    "@remotion/google-fonts": "4.0.541",
+    "@remotion/install-whisper-cpp": "4.0.541",
+    "@remotion/lottie": "4.0.541",
+    "@remotion/media": "4.0.541",
+    "@remotion/media-utils": "4.0.541",
+    "@remotion/motion-blur": "4.0.541",
+    "@remotion/noise": "4.0.541",
+    "@remotion/paths": "4.0.541",
+    "@remotion/sfx": "4.0.541",
+    "@remotion/three": "4.0.541",
+    "@remotion/transitions": "4.0.541",
+    "@types/three": "0.187.0",
+    "lucide-react": "^1.89.0",
+    "mediabunny": "1.64.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.541"
+    "remotion": "4.0.541",
+    "three": "0.187.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.541",
     "@types/react": "19.3.0",
     "@types/web": "0.0.166",
     "eslint": "10.12.0",
+    "playwright": "^1.65.2",
     "prettier": "3.8.1",
     "typescript": "5.9.3"
   },
@@ -26,7 +46,10 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "transcribe": "node scripts/transcribe.mjs",
+    "capture": "node scripts/capture-screens.mjs",
+    "render:all": "npx remotion render VideoFactory-16x9 out/video-16x9.mp4 && npx remotion render VideoFactory-1x1 out/video-1x1.mp4 && npx remotion render VideoFactory-9x16 out/video-9x16.mp4"
   },
   "allowScripts": {
     "esbuild": false
