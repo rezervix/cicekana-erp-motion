@@ -143,6 +143,10 @@ async function main() {
 
   const meResponse = await context.request.get(BASE_URL + "/api/auth/me", { timeout: 20000 });
   if (!meResponse.ok()) throw new Error("Demo cookie doğrulanamadı: /api/auth/me HTTP " + meResponse.status());
+  const meData = await meResponse.json().catch(() => ({}));
+  if (!meData.user || String(meData.user.id) !== String(loginData.user.id)) {
+    throw new Error("Demo oturumu /api/auth/me üzerinden doğrulanamadı veya kullanıcı kimliği eşleşmiyor.");
+  }
 
   // The authenticated session is deliberately read-only. Any API mutation after login is blocked.
   await context.route("**/api/**", async (route) => {
@@ -167,8 +171,8 @@ async function main() {
           route: nested.route,
           sidebarName: item.sidebarName + " — alt sayfa",
           sourcePage: nested.pageFile,
-          sourcePageFound: true,
-          source: item.source,
+          sourcePageFound: Boolean(nested.sourcePageFound),
+          source: nested.source || null,
           nestedPages: [],
         });
       }
@@ -196,11 +200,9 @@ async function main() {
       await sleep(850);
       await page.evaluate(() => document.fonts?.ready?.then(() => true)).catch(() => {});
       if (responseStatus >= 400) throw new Error(statusLabel(responseStatus));
-      if (page.url().includes("/")) {
-        const loginVisible = await page.getByRole("textbox").count().catch(() => 0);
-        if (loginVisible > 0 && /login|giriş|sign in/i.test(await page.locator("body").innerText().catch(() => ""))) {
-          throw new Error("Demo oturumu bu sayfada geçerli değil; giriş ekranına yönlendirildi.");
-        }
+      const currentPath = new URL(page.url()).pathname;
+      if (/\/(login|giris|signin)\/?$/i.test(currentPath)) {
+        throw new Error("Demo oturumu bu sayfada geçerli değil; giriş ekranına yönlendirildi.");
       }
 
       facts = await collectPageFacts(page);
