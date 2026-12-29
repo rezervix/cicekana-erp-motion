@@ -5,7 +5,7 @@ This directory is the cloud render worker. It runs on Kaggle infrastructure; it 
 ## One-time setup
 
 Add one repository Actions secret (never commit the value):
-- `KAGGLE_KEY`: Kaggle API token value. The Kaggle username is already configured as `rezervix`.
+- `KAGGLE_API_TOKEN`: the token value generated in Kaggle account settings → API → Generate New Token.
 
 The workflow pushes this private Kaggle kernel, starts it, and checks it asynchronously. A separate scheduled collector downloads the finished MP4 and publishes the `SunumERPGenel-Full-YouTube` GitHub Actions artifact. Google Drive delivery is optional and only runs when the existing Drive secrets are configured.
 
