@@ -43,7 +43,7 @@ jobs:
       - name: Check Kaggle render status
         id: status
         env:
-                    KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         shell: bash
         run: |
           set -euo pipefail
@@ -79,7 +79,7 @@ jobs:
       - name: Download completed Kaggle output
         if: steps.status.outputs.state == 'complete'
         env:
-                    KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: kaggle kernels output rezervix/sunum-erp-master-render -p out --force
       - name: Verify final MP4 and manifest
         if: steps.status.outputs.state == 'complete'
