@@ -1,0 +1,81 @@
+name: Sunum ERP Kaggle Cloud Render
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly Sunday run. GitHub Actions schedules use UTC.
+    - cron: "0 0 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sunum-erp-kaggle-launch
+  cancel-in-progress: false
+
+jobs:
+  launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check --no-input kaggle
+      - name: Check Kaggle credentials
+        id: auth
+        env:
+          KAGGLE_USERNAME: rezervix
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          if [[ -n "$KAGGLE_KEY" ]]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Add KAGGLE_KEY as a repository secret to enable cloud rendering. No compute was started."
+          fi
+      - name: Avoid starting a duplicate Kaggle render
+        if: steps.auth.outputs.ready == 'true'
+        id: status
+        env:
+          KAGGLE_USERNAME: rezervix
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        shell: bash
+        run: |
+          set +e
+          STATUS="$(kaggle kernels status rezervix/sunum-erp-master-render 2>&1)"
+          CODE=$?
+          set -e
+          echo "$STATUS"
+          if [ "$CODE" -eq 0 ] && echo "$STATUS" | grep -Eqi 'RUNNING|QUEUED|PENDING'; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "An existing Kaggle render is still active; no duplicate was launched."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Prepare request metadata
+        if: steps.auth.outputs.ready == 'true' && steps.status.outputs.skip != 'true'
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          data = {"request_id": os.environ["GITHUB_RUN_ID"], "git_sha": sha}
+          with open("kaggle/render-request.json", "w", encoding="utf-8") as f:
+              json.dump(data, f)
+          PY
+        env:
+          GITHUB_RUN_ID: ${{ github.run_id }}
+      - name: Push and start the private Kaggle render worker
+        if: steps.auth.outputs.ready == 'true' && steps.status.outputs.skip != 'true'
+        env:
+          KAGGLE_USERNAME: rezervix
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: kaggle kernels push -p kaggle --timeout 43200
+      - name: Publish run link
+        if: always()
+        run: |
+          echo "Kaggle worker: https://www.kaggle.com/code/rezervix/sunum-erp-master-render" >> "$GITHUB_STEP_SUMMARY"
+          echo "Collector checks the worker every 15 minutes and downloads only a verified complete video." >> "$GITHUB_STEP_SUMMARY"
