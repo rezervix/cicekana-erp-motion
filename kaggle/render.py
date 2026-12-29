@@ -110,7 +110,7 @@ def main():
         print("Chunk", label, "bytes:", part.stat().st_size,
               "elapsed hours:", round((time.time() - started) / 3600, 2), flush=True)
 
-    final_file = OUT / "SunumERPGenel-Full.mp4"
+    final_file = ROOT / "SunumERPGenel-Full.mp4"
     if final_file.exists():
         final_file.unlink()
     run([ffmpeg, "-hide_banner", "-y", "-f", "concat", "-safe", "0",
@@ -144,7 +144,7 @@ def main():
         "created_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "file": final_file.name,
     }
-    write_json(OUT / "render-manifest.json", manifest)
+    write_json(ROOT / "render-manifest.json", manifest)
     shutil.rmtree(parts_dir, ignore_errors=True)
     concat_file.unlink(missing_ok=True)
     print("\nRENDER COMPLETE", json.dumps(manifest, indent=2), flush=True)
@@ -154,7 +154,7 @@ if __name__ == "__main__":
         main()
     except Exception as exc:
         OUT.mkdir(parents=True, exist_ok=True)
-        write_json(OUT / "render-error.json", {
+        write_json(ROOT / "render-error.json", {
             "status": "error", "error": str(exc),
             "created_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         })
