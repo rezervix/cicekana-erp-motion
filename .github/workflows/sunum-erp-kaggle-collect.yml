@@ -32,8 +32,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$KAGGLE_USERNAME" || { echo "::error::Missing KAGGLE_USERNAME repository secret"; exit 1; }
-          test -n "$KAGGLE_KEY" || { echo "::error::Missing KAGGLE_KEY repository secret"; exit 1; }
+          if [[ -z "$KAGGLE_USERNAME" || -z "$KAGGLE_KEY" ]]; then
+            echo "state=unconfigured" >> "$GITHUB_OUTPUT"
+            echo "::notice::Kaggle credentials are not configured yet. No render was started."
+            exit 0
+          fi
           set +e
           STATUS="$(kaggle kernels status rezervix/sunum-erp-master-render 2>&1)"
           CODE=$?
@@ -79,6 +82,10 @@ jobs:
             out/ffprobe-verification.json
           if-no-files-found: error
           retention-days: 30
+      - name: Report credentials not configured
+        if: steps.status.outputs.state == 'unconfigured'
+        run: echo "Add KAGGLE_USERNAME and KAGGLE_KEY to repository Actions secrets to activate the cloud renderer."
+
       - name: Report pending state
         if: steps.status.outputs.state == 'running'
         run: echo "Kaggle render is still queued or running. The next scheduled check will collect it after completion."
