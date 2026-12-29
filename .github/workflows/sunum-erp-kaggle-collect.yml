@@ -93,6 +93,40 @@ jobs:
           sudo apt-get install -y ffmpeg
           ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames -show_entries format=duration,size -of json out/SunumERPGenel-Full.mp4 > out/ffprobe-verification.json
           node -e "const p=require('./out/ffprobe-verification.json'); const s=p.streams[0]; if(Number(s.nb_read_frames)!==50979||s.width!==1920||s.height!==1080) process.exit(1); console.log('Final MP4 verification passed.')"
+      - name: Check optional Google Drive delivery
+        id: drive
+        if: steps.status.outputs.state == 'complete'
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -n "$GOOGLE_DRIVE_CLIENT_ID" && -n "$GOOGLE_DRIVE_CLIENT_SECRET" && -n "$GOOGLE_DRIVE_REFRESH_TOKEN" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Google Drive is not connected; the verified GitHub artifact remains the delivery target."
+          fi
+      - name: Set up Node.js for Google Drive delivery
+        if: steps.drive.outputs.configured == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install delivery dependencies
+        if: steps.drive.outputs.configured == 'true'
+        run: npm ci --no-audit --no-fund
+      - name: Upload the verified master video to Google Drive
+        if: steps.drive.outputs.configured == 'true'
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
+          GOOGLE_DRIVE_REFRESH_TOKEN: ${{ secrets.GOOGLE_DRIVE_REFRESH_TOKEN }}
+          GOOGLE_DRIVE_ROOT_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_ROOT_FOLDER_ID }}
+        run: node scripts/content-system/deliver-training.mjs out/SunumERPGenel-Full.mp4
       - name: Upload the finished master video
         if: steps.status.outputs.state == 'complete'
         uses: actions/upload-artifact@v4
