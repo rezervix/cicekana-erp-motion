@@ -27,19 +27,19 @@ jobs:
       - name: Check Kaggle credentials
         id: auth
         env:
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_USERNAME: rezervix
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: |
-          if [[ -n "$KAGGLE_USERNAME" && -n "$KAGGLE_KEY" ]]; then
+          if [[ -n "$KAGGLE_KEY" ]]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Add KAGGLE_USERNAME and KAGGLE_KEY repository secrets to enable cloud rendering. No compute was started."
+            echo "::notice::Add KAGGLE_KEY as a repository secret to enable cloud rendering. No compute was started."
           fi
       - name: Avoid starting a duplicate Kaggle render
         id: status
         env:
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_USERNAME: rezervix
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         shell: bash
         run: |
@@ -70,7 +70,7 @@ jobs:
       - name: Push and start the private Kaggle render worker
         if: steps.status.outputs.skip != 'true'
         env:
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_USERNAME: rezervix
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: kaggle kernels push -p kaggle --timeout 43200
       - name: Publish run link
