@@ -43,12 +43,12 @@ jobs:
       - name: Check Kaggle render status
         id: status
         env:
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_USERNAME: rezervix
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -z "$KAGGLE_USERNAME" || -z "$KAGGLE_KEY" ]]; then
+          if [[ -z "$KAGGLE_KEY" ]]; then
             echo "state=unconfigured" >> "$GITHUB_OUTPUT"
             echo "::notice::Kaggle credentials are not configured yet. No render was started."
             exit 0
@@ -80,7 +80,7 @@ jobs:
       - name: Download completed Kaggle output
         if: steps.status.outputs.state == 'complete'
         env:
-          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_USERNAME: rezervix
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
         run: kaggle kernels output rezervix/sunum-erp-master-render -p out --force
       - name: Verify final MP4 and manifest
@@ -119,7 +119,7 @@ jobs:
           key: kaggle-render-collected-${{ steps.launch.outputs.run_id }}
       - name: Report credentials not configured
         if: steps.status.outputs.state == 'unconfigured'
-        run: echo "Add KAGGLE_USERNAME and KAGGLE_KEY to repository Actions secrets to activate the cloud renderer."
+        run: echo "Add KAGGLE_KEY to repository Actions secrets to activate the cloud renderer."
       - name: Report pending state
         if: steps.status.outputs.state == 'running'
         run: echo "Kaggle render is still queued or running. The next scheduled check will collect it after completion."
