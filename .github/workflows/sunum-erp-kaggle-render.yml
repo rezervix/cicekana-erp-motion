@@ -43,7 +43,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          STATUS="$(kaggle kernels status rezervix/sunum-erp-master-render 2>&1)"
+          STATUS="$(kaggle kernels status rezervix/sunum-erp-master-training-render 2>&1)"
           CODE=$?
           set -e
           echo "$STATUS"
@@ -74,5 +74,5 @@ jobs:
       - name: Publish run link
         if: always()
         run: |
-          echo "Kaggle worker: https://www.kaggle.com/code/rezervix/sunum-erp-master-render" >> "$GITHUB_STEP_SUMMARY"
+          echo "Kaggle worker: https://www.kaggle.com/code/rezervix/sunum-erp-master-training-render" >> "$GITHUB_STEP_SUMMARY"
           echo "Collector checks the worker every 15 minutes and downloads only a verified complete video." >> "$GITHUB_STEP_SUMMARY"
