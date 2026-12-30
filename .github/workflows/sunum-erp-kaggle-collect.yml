@@ -2,6 +2,10 @@ name: Sunum ERP Kaggle Render Collector
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sunum-erp-kaggle-collect.yml"
   schedule:
     - cron: "*/15 * * * *"
 
