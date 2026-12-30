@@ -80,6 +80,25 @@ jobs:
           else
             echo "state=running" >> "$GITHUB_OUTPUT"
           fi
+      - name: Capture Kaggle execution logs after a failed or cancelled run
+        if: steps.status.outputs.state == 'failed'
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        shell: bash
+        run: |
+          set +e
+          kaggle kernels logs rezervix/sunum-erp-master-training-render 2>&1 | tee kaggle-kernel-failure.log
+          echo '### Kaggle kernel execution log' >> "$GITHUB_STEP_SUMMARY"
+          tail -n 120 kaggle-kernel-failure.log >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Upload Kaggle failure diagnostics
+        if: steps.status.outputs.state == 'failed'
+        uses: actions/upload-artifact@v4
+        with:
+          name: SunumERP-Kaggle-Failure-Diagnostics
+          path: kaggle-kernel-failure.log
+          if-no-files-found: warn
+          retention-days: 7
       - name: Download completed Kaggle output
         if: steps.status.outputs.state == 'complete'
         env:
