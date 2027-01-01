@@ -20,11 +20,11 @@ Workflow: .github/workflows/sunum-erp-weekly-training.yml
 - Composition: SunumERPGenelYouTube
 - 1920×1080, 30 FPS, H.264
 - 50.979 kare, yaklaşık 28 dakika 19 saniye
-- Altı render parçası, en fazla iki eşzamanlı runner
+- 16 küçük render parçası, en fazla dört standart GitHub runner'ı eşzamanlı çalışır; eski 6 parçalı tasarımın zaman aşımı sorunu giderildi.
 - Önceden hazırlanmış altı bölüm, 45 ses dosyası ve 60 ekran görüntüsü
-- Google Drive yapılandırılmamış olsa bile MP4 GitHub Actions artifact'ı olarak saklanır (7 gün).
+- Render öncesi 60 ekran görüntüsü, 45 seslendirme, 6 proje JSON'u ve 50.979 kare zaman çizelgesi otomatik doğrulanır.\n- Altı bölüm tek ana videoya birleştirilir; kare sayısı, 1080p çözünürlük, 30 FPS ve H.264 codec doğrulanmadan teslim yapılmaz.\n- Google Drive yapılandırılmışsa MP4 oraya da yüklenir; ayrıca GitHub Actions artifact'ı olarak 3 gün indirilebilir kalır. Geçici 16 parça birleştirme sonrası silinir.
 
-Bu workflow manuel başlatılır; aynı Genel videosunun sonraki pazarlar otomatik tekrar etmesi engellenmiştir.
+Bu workflow yalnızca manuel başlatılır; tekrar eden otomatik render ve bildirim üretmez. Kaggle deneme işçisi bu Genel videosunun nihai render yolu değildir.
 
 ### Sonraki bölümler — otomatik modül üretimi
 
