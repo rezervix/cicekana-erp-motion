@@ -155,7 +155,7 @@ jobs:
           for i in $(seq -w 1 16); do
             FILE="out/parts/SunumERPGenel-part-${i}.mp4"
             test -s "$FILE"
-            printf "file '%s/%s'\\n" "$PWD" "$FILE" >> out/concat-list.txt
+            printf "file '%s/%s'\n" "$PWD" "$FILE" >> out/concat-list.txt
           done
           ffmpeg -hide_banner -y -f concat -safe 0 -i out/concat-list.txt -c copy -movflags +faststart out/SunumERPGenel-Full.mp4
           test -s out/SunumERPGenel-Full.mp4
@@ -164,10 +164,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ffprobe -v error -count_frames -select_streams v:0 \\
-            -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames \\
-            -show_entries format=duration,size -of json \\
-            out/SunumERPGenel-Full.mp4 > out/ffprobe-verification.json
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate,nb_read_frames -show_entries format=duration,size -of json out/SunumERPGenel-Full.mp4 > out/ffprobe-verification.json
           node --input-type=module - <<'NODE'
           import fs from "node:fs";
           const probe = JSON.parse(fs.readFileSync("out/ffprobe-verification.json", "utf8"));
@@ -210,7 +207,7 @@ jobs:
             projectParts: 6,
             createdAtUtc: new Date().toISOString()
           };
-          fs.writeFileSync("out/SunumERPGenel-training-manifest.json", JSON.stringify(manifest, null, 2) + "\\n");
+          fs.writeFileSync("out/SunumERPGenel-training-manifest.json", JSON.stringify(manifest, null, 2) + "\n");
           console.log(JSON.stringify(manifest, null, 2));
           NODE
 
@@ -267,7 +264,7 @@ jobs:
             });
             const chunks = data.artifacts.filter((artifact) =>
               artifact.name.startsWith("SunumERPGenel-part-") &&
-              artifact.workflow_run?.id === context.runId
+              String(artifact.workflow_run?.id) === String(context.runId)
             );
             for (const artifact of chunks) {
               await github.rest.actions.deleteArtifact({
