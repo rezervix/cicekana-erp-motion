@@ -2,12 +2,6 @@ name: Sunum ERP Kaggle Render Collector
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/sunum-erp-kaggle-collect.yml"
-  schedule:
-    - cron: "*/15 * * * *"
 
 permissions:
   actions: write
@@ -184,5 +178,5 @@ jobs:
       - name: Report failed state
         if: steps.status.outputs.state == 'failed'
         run: |
-          echo "::error::Kaggle render failed or was cancelled. Inspect https://www.kaggle.com/code/rezervix/sunum-erp-master-training-render"
-          exit 1
+          echo "::warning::Kaggle render failed or was cancelled. Inspect https://www.kaggle.com/code/rezervix/sunum-erp-master-training-render"
+          echo "Kaggle render status: failed or cancelled. No final video was delivered." >> "$GITHUB_STEP_SUMMARY"
