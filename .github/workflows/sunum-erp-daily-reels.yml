@@ -2,10 +2,6 @@ name: Sunum ERP Daily Reels Production
 
 on:
   workflow_dispatch:
-  schedule:
-    # 02:00 every Monday-Saturday, Europe/Istanbul. Delivery target is before 08:30.
-    - cron: "0 2 * * 1-6"
-      timezone: "Europe/Istanbul"
 
 permissions:
   contents: read
