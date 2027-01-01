@@ -2,10 +2,6 @@ name: Sunum ERP Genel Master Training Render
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".ops/run-genel-master-render.trigger"
 
 permissions:
   actions: write
